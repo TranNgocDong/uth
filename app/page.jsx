@@ -1,4 +1,5 @@
 "use client";
+import { usePageMotion, useBanner, useSwap, useTabIndicator } from "./motion";
 import AutoScroll from "embla-carousel-auto-scroll";
 import useEmblaCarousel from "embla-carousel-react";
 import archive from "./archive.json";
@@ -198,7 +199,10 @@ function Header() {
               <Search size={19} />
             </button>
             {q.trim() && (
-              <div className="panel absolute top-full right-0 w-full lg:w-96 z-50 max-h-[50vh] overflow-auto shadow-xl p-2">
+              <div
+                data-lenis-prevent
+                className="panel absolute top-full right-0 w-full lg:w-96 z-50 max-h-[50vh] overflow-auto shadow-xl p-2"
+              >
                 {results.length ? (
                   results.map(([n, u]) => (
                     <a className="block p-3 menu-link" key={u} href={u}>
@@ -213,6 +217,7 @@ function Header() {
           </form>
         </div>
         <nav
+          data-mobile={mobile}
           onPointerLeave={(event) => {
             if (desktopMouse(event)) set(-1);
           }}
@@ -253,35 +258,38 @@ function Header() {
                         className={i === open ? "rotate-180" : ""}
                       />
                     </button>
-                    {i === open && (
-                      <div
-                        className={
-                          "lg:absolute lg:top-full lg:w-max lg:min-w-56 lg:max-w-80 bg-white lg:rounded-b-lg lg:shadow-lg lg:border lg:border-line max-h-[min(65dvh,calc(100dvh-12rem))] overflow-y-auto overscroll-contain " +
-                          (i >= 5 ? "lg:right-0" : "lg:left-0")
-                        }
-                      >
-                        <div className="grid grid-cols-1 p-1.5">
-                          {i === 7 && (
-                            <a
-                              className="p-3 menu-link rounded-md"
-                              href="#services"
-                              onClick={close}
-                            >
-                              Tất cả tiện ích
-                            </a>
-                          )}
-                          {links.slice(start, end).map(([label, url]) => (
-                            <a
-                              key={label}
-                              href={url}
-                              className="p-3 menu-link rounded-md"
-                            >
-                              {label}
-                            </a>
-                          ))}
-                        </div>
+                    <div
+                      data-closed={i !== open}
+                      inert={i !== open}
+                      data-lenis-prevent
+                      data-dropdown
+                      className={
+                        "lg:absolute lg:top-full lg:w-max lg:min-w-56 lg:max-w-80 bg-white lg:rounded-b-lg lg:shadow-lg lg:border lg:border-line max-h-[min(65dvh,calc(100dvh-12rem))] overflow-y-auto overscroll-contain " +
+                        (i >= 5 ? "lg:right-0" : "lg:left-0")
+                      }
+                    >
+                      <div className="grid grid-cols-1 p-1.5">
+                        {i === 7 && (
+                          <a
+                            className="p-3 menu-link rounded-md"
+                            href="#services"
+                            onClick={close}
+                          >
+                            Tất cả tiện ích
+                          </a>
+                        )}
+                        {links.slice(start, end).map(([label, url], j) => (
+                          <a
+                            key={label}
+                            style={{ "--delay": Math.min(j, 5) * 26 + "ms" }}
+                            href={url}
+                            className="p-3 menu-link rounded-md"
+                          >
+                            {label}
+                          </a>
+                        ))}
                       </div>
-                    )}
+                    </div>
                   </>
                 ) : (
                   <a className="block py-3.5 nav-action" href={links[start][1]}>
@@ -336,8 +344,7 @@ function useSlidePause() {
   return [
     hover || focus || touching || reduced,
     {
-      onPointerEnter: (e) =>
-        setHover(e.pointerType === "mouse"),
+      onPointerEnter: (e) => setHover(e.pointerType === "mouse"),
       onPointerLeave: () => setHover(false),
       onFocus: (e) => setFocus(e.target.matches(":focus-visible")),
       onBlur: () => setFocus(false),
@@ -352,13 +359,18 @@ function Hero() {
   const [index, setIndex] = useState(0);
   const [paused, pauseEvents] = useSlidePause();
   const touch = useRef(null);
+  const banner = useBanner(index, slides.length);
   useEffect(() => {
     if (paused) return;
     const timer = setInterval(() => {
-      if (!document.hidden) setIndex((i) => (i + 1) % slides.length);
+      if (
+        !document.hidden &&
+        banner.current?.getBoundingClientRect().bottom > 0
+      )
+        setIndex((i) => (i + 1) % slides.length);
     }, 8000);
     return () => clearInterval(timer);
-  }, [paused]);
+  }, [paused, banner]);
   function choose(i) {
     setIndex((i + slides.length) % slides.length);
   }
@@ -378,16 +390,25 @@ function Hero() {
           touch.current = null;
         }}
       >
-        <div className="relative aspect-[25/8] overflow-hidden md:rounded-md">
+        <div
+          ref={banner}
+          className="hero-window relative aspect-[25/8] overflow-hidden md:rounded-md"
+        >
           {slides.map((slide, i) => (
-            <img
+            <div
               key={slide.img}
-              src={slide.img}
-              alt={slide.title}
-              fetchPriority={i === 0 ? "high" : "low"}
-              hidden={index !== i}
-              className="w-full h-full object-contain"
-            />
+              hidden={i !== 0}
+              aria-hidden={index !== i}
+              className="hero-slide absolute inset-0 overflow-hidden"
+            >
+              <img
+                decoding="async"
+                src={slide.img}
+                alt={slide.title}
+                fetchPriority={i === 0 ? "high" : "low"}
+                className="w-full h-full object-contain"
+              />
+            </div>
           ))}
           {[-1, 1].map((dir) => (
             <button
@@ -419,7 +440,7 @@ const notices = [...links.slice(66, 73), ...archive.notices];
 const noticeDates = ["18/12", "11/12", "06/12", "27/11", "23/11", "21/11"];
 
 function Feed({ notice = false }) {
-  const [page, set] = useState(0);
+  const [page, set, feedRef] = useSwap("feed");
   const title = notice ? "Thông báo mới" : "Tin tức – Sự kiện";
   const featuredPages = Math.ceil(news.length / 2);
   const pages = notice
@@ -471,89 +492,101 @@ function Feed({ notice = false }) {
       <span className="sr-only" aria-live="polite">
         {title}, trang {page + 1} trên {pages}
       </span>
-      {notice ? (
-        <div className="grid gap-3">
-          {notices.slice(3 * page, 3 * page + 3).map(([n, u], i) => (
-            <a key={u} href={u} className="panel p-4 hover:border-brand">
-              <div className="between">
-                {noticeDates[page * 3 + i] && (
-                  <time className="meta">{noticeDates[page * 3 + i]}/2026</time>
-                )}
-                <span className="text-xs px-2 bg-mist rounded text-brand">
-                  Thông báo
-                </span>
-              </div>
-              <h3 className="my-2 text-base">{n}</h3>
-              <span className="link row text-xs">
-                {u.endsWith(".pdf")
-                  ? "Tài liệu đính kèm (PDF)"
-                  : "Xem chi tiết"}
-                <ArrowRight size={14} />
-              </span>
-            </a>
-          ))}
+      <div ref={feedRef} className="motion-box">
+        <div key={page}>
+          {notice ? (
+            <div className="grid gap-3">
+              {notices.slice(3 * page, 3 * page + 3).map(([n, u], i) => (
+                <a key={u} href={u} className="panel p-4 hover:border-brand">
+                  <div className="between">
+                    {noticeDates[page * 3 + i] && (
+                      <time className="meta">
+                        {noticeDates[page * 3 + i]}/2026
+                      </time>
+                    )}
+                    <span className="text-xs px-2 bg-mist rounded text-brand">
+                      Thông báo
+                    </span>
+                  </div>
+                  <h3 className="my-2 text-base">{n}</h3>
+                  <span className="link row text-xs">
+                    {u.endsWith(".pdf")
+                      ? "Tài liệu đính kèm (PDF)"
+                      : "Xem chi tiết"}
+                    <ArrowRight size={14} />
+                  </span>
+                </a>
+              ))}
+            </div>
+          ) : page >= featuredPages ? (
+            <div className="grid gap-3">
+              {moreNews.slice(start, start + 5).map(([headline, url], i) => (
+                <a
+                  href={url}
+                  key={url}
+                  className="panel flex items-center gap-3 p-4 hover:border-brand"
+                >
+                  <span
+                    className="grid place-items-center shrink-0 size-9 rounded-full bg-mist text-brand font-bold text-sm"
+                    aria-hidden="true"
+                  >
+                    {String(news.length + start + i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="text-base">{headline}</h3>
+                  <ArrowUpRight size={18} className="ml-auto text-brand" />
+                </a>
+              ))}
+            </div>
+          ) : (
+            <div className="grid sm:grid-cols-2 gap-4">
+              {news
+                .slice(page * 2, page * 2 + 2)
+                .map(([id, pic, tag, date]) => (
+                  <a
+                    key={id}
+                    href={links[id][1]}
+                    className="panel overflow-hidden hover:border-brand flex flex-col"
+                  >
+                    <div className="news-image h-44 overflow-hidden">
+                      <img
+                        decoding="async"
+                        loading="lazy"
+                        src={"/uth" + pic + ".webp"}
+                        alt=""
+                        className="h-44 object-cover w-full"
+                      />
+                    </div>
+                    <div className="p-4 flex flex-col gap-3 flex-1">
+                      <div className="between">
+                        <b className="text-brand uppercase text-xs">{tag}</b>
+                        <time className="meta">{date}/2026</time>
+                      </div>
+                      <h3 className="text-lg">{links[id][0]}</h3>
+                      <p className="text-muted">
+                        {
+                          [
+                            "Thành tích của đoàn sinh viên UTH tại đấu trường thể thao khu vực.",
+                            "Nhìn lại hành trình tranh tài của các đội tuyển lập trình UTH.",
+                            "Góc nhìn của chuyên gia quốc tế về phát triển hàng hải bền vững.",
+                            "Những kết quả nổi bật của sinh viên tại giải thưởng nghiên cứu khoa học.",
+                          ][pic]
+                        }
+                      </p>
+                      <span className="link row mt-auto pt-3">
+                        Xem chi tiết <ArrowRight size={16} />
+                      </span>
+                    </div>
+                  </a>
+                ))}
+            </div>
+          )}
         </div>
-      ) : page >= featuredPages ? (
-        <div className="grid gap-3">
-          {moreNews.slice(start, start + 5).map(([headline, url], i) => (
-            <a
-              href={url}
-              key={url}
-              className="panel flex items-center gap-3 p-4 hover:border-brand"
-            >
-              <span
-                className="grid place-items-center shrink-0 size-9 rounded-full bg-mist text-brand font-bold text-sm"
-                aria-hidden="true"
-              >
-                {String(news.length + start + i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="text-base">{headline}</h3>
-              <ArrowUpRight size={18} className="ml-auto text-brand" />
-            </a>
-          ))}
-        </div>
-      ) : (
-        <div className="grid sm:grid-cols-2 gap-4">
-          {news.slice(page * 2, page * 2 + 2).map(([id, pic, tag, date]) => (
-            <a
-              key={id}
-              href={links[id][1]}
-              className="panel overflow-hidden hover:border-brand flex flex-col"
-            >
-              <img
-                src={"/uth" + pic + ".webp"}
-                alt=""
-                className="h-44 object-cover w-full"
-              />
-              <div className="p-4 flex flex-col gap-3 flex-1">
-                <div className="between">
-                  <b className="text-brand uppercase text-xs">{tag}</b>
-                  <time className="meta">{date}/2026</time>
-                </div>
-                <h3 className="text-lg">{links[id][0]}</h3>
-                <p className="text-muted">
-                  {
-                    [
-                      "Thành tích của đoàn sinh viên UTH tại đấu trường thể thao khu vực.",
-                      "Nhìn lại hành trình tranh tài của các đội tuyển lập trình UTH.",
-                      "Góc nhìn của chuyên gia quốc tế về phát triển hàng hải bền vững.",
-                      "Những kết quả nổi bật của sinh viên tại giải thưởng nghiên cứu khoa học.",
-                    ][pic]
-                  }
-                </p>
-                <span className="link row mt-auto pt-3">
-                  Xem chi tiết <ArrowRight size={16} />
-                </span>
-              </div>
-            </a>
-          ))}
-        </div>
-      )}
+      </div>
     </section>
   );
 }
 function Services() {
-  const [filter, set] = useState(0);
+  const [filter, set, serviceRef] = useSwap("services");
   const visible = services.filter(
     ([, , , group]) => !filter || group === filter,
   );
@@ -587,74 +620,78 @@ function Services() {
             ))}
           </div>
         </div>
-        <div className="grid lg:grid-cols-4 gap-6">
-          <div className="lg:col-span-3 grid sm:grid-cols-6 auto-rows-fr gap-3">
-            {visible.map(([n, url, Icon], k) => (
-              <a
-                key={n}
-                href={url}
-                className={
-                  "service-item between min-h-16 px-3 py-2 rounded-full font-semibold bg-sea " +
-                  (visible.length === 4 || k < 2
-                    ? "sm:col-span-3"
-                    : "sm:col-span-2")
-                }
-              >
-                <div className="row">
-                  <span className="p-2 rounded-full bg-brand text-white">
-                    <Icon size={20} />
-                  </span>
-                  <span>
-                    {n}
-                    {!filter && k < 2 && (
-                      <small className="block text-xs font-normal">
-                        {k
-                          ? "Đại học & Sau đại học"
-                          : "Đăng ký học phần & học phí"}
-                      </small>
-                    )}
-                  </span>
-                </div>
-                <ArrowUpRight size={16} />
-              </a>
-            ))}
-          </div>
-          <a
-            href={app}
-            className={
-              "panel text-center text-brand mx-auto w-full flex items-center justify-center " +
-              (filter ? "gap-3 p-3 max-w-sm" : "flex-col p-5 max-w-sm")
-            }
-          >
-            {!filter && (
-              <b className="text-muted text-xs uppercase">APP UTH Di động</b>
-            )}
-            <img
-              src="/app.svg"
-              width="156"
-              height="156"
-              className={filter ? "w-28 max-w-[48%] h-auto" : "mx-auto my-2"}
-              alt="QR tải ứng dụng UTH"
-            />
-            <div>
-              <h3 className={filter ? "text-base mb-2" : "text-lg"}>
-                {filter ? "APP UTH" : "Mã QR ứng dụng UTH"}
-              </h3>
-              {!filter && (
-                <p className="text-muted mt-2 mb-4 text-sm">
-                  Quét mã để cài đặt APP UTH trên điện thoại
-                </p>
-              )}
-              <span
-                className={
-                  "pill bg-brand text-white " + (filter ? "text-xs !px-3" : "")
-                }
-              >
-                {filter ? "Tải app" : "Tải trực tiếp APP UTH"}{" "}
-                <ArrowRight size={16} />
-              </span>
+        <div ref={serviceRef} className="motion-box">
+          <div key={filter} className="grid lg:grid-cols-4 gap-6">
+            <div className="lg:col-span-3 grid sm:grid-cols-6 auto-rows-fr gap-3">
+              {visible.map(([n, url, Icon], k) => (
+                <a
+                  key={n}
+                  href={url}
+                  className={
+                    "service-item between min-h-16 px-3 py-2 rounded-full font-semibold bg-sea " +
+                    (visible.length === 4 || k < 2
+                      ? "sm:col-span-3"
+                      : "sm:col-span-2")
+                  }
+                >
+                  <div className="row">
+                    <span className="p-2 rounded-full bg-brand text-white">
+                      <Icon size={20} />
+                    </span>
+                    <span>
+                      {n}
+                      {!filter && k < 2 && (
+                        <small className="block text-xs font-normal">
+                          {k
+                            ? "Đại học & Sau đại học"
+                            : "Đăng ký học phần & học phí"}
+                        </small>
+                      )}
+                    </span>
+                  </div>
+                  <ArrowUpRight size={16} />
+                </a>
+              ))}
             </div>
-          </a>
+            <a
+              href={app}
+              className={
+                "panel text-center text-brand mx-auto w-full flex items-center justify-center " +
+                (filter ? "gap-3 p-3 max-w-sm" : "flex-col p-5 max-w-sm")
+              }
+            >
+              {!filter && (
+                <b className="text-muted text-xs uppercase">APP UTH Di động</b>
+              )}
+              <img
+                loading="lazy"
+                src="/app.svg"
+                width="156"
+                height="156"
+                className={filter ? "w-28 max-w-[48%] h-auto" : "mx-auto my-2"}
+                alt="QR tải ứng dụng UTH"
+              />
+              <div>
+                <h3 className={filter ? "text-base mb-2" : "text-lg"}>
+                  {filter ? "APP UTH" : "Mã QR ứng dụng UTH"}
+                </h3>
+                {!filter && (
+                  <p className="text-muted mt-2 mb-4 text-sm">
+                    Quét mã để cài đặt APP UTH trên điện thoại
+                  </p>
+                )}
+                <span
+                  className={
+                    "pill bg-brand text-white " +
+                    (filter ? "text-xs !px-3" : "")
+                  }
+                >
+                  {filter ? "Tải app" : "Tải trực tiếp APP UTH"}{" "}
+                  <ArrowRight size={16} />
+                </span>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -663,32 +700,60 @@ function Services() {
 function DirectoryLogo({ id, large = false }) {
   return (
     <span className={large ? "partner-logo" : "directory-logo"} data-logo={id}>
-      <img src={`/logos/${id}.png`} alt="" loading={large ? "eager" : "lazy"} />
+      <img src={`/logos/${id}.png`} alt="" decoding="async" loading="lazy" />
     </span>
   );
 }
 function Directory() {
-  const [strip, carousel] = useEmblaCarousel(
-    { loop: true, align: "start" },
-    [
-      AutoScroll({
-        speed: 0.5,
-        startDelay: 0,
-        stopOnInteraction: false,
-        breakpoints: { "(prefers-reduced-motion: reduce)": { active: false } },
-      }),
-    ],
-  );
-  const [tab, set] = useState(0);
+  const [strip, carousel] = useEmblaCarousel({ loop: true, align: "start" }, [
+    AutoScroll({
+      speed: 0.5,
+      playOnInit: false,
+      startDelay: 0,
+      stopOnInteraction: false,
+      breakpoints: { "(prefers-reduced-motion: reduce)": { active: false } },
+    }),
+  ]);
+  const [tab, set, groupRef] = useSwap("links");
+  const tabs = useTabIndicator(tab);
+  const inView = useRef(false);
+  useEffect(() => {
+    if (!carousel) return;
+    const sync = () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const plugin = carousel.plugins().autoScroll;
+      if (inView.current && !document.hidden) plugin.play();
+      else plugin.stop();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView.current = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(carousel.rootNode());
+    carousel.on("reInit", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      carousel.off("reInit", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [carousel]);
   function shift(direction) {
     if (!carousel) return;
     const motion = carousel.plugins().autoScroll;
-    const instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const instant = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (!instant && motion.isPlaying()) {
       motion.stop();
       const resume = () => {
         carousel.off("settle", resume);
-        motion.play();
+        if (
+          inView.current &&
+          !document.hidden &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          motion.play();
       };
       carousel.on("settle", resume);
     }
@@ -698,7 +763,7 @@ function Directory() {
   return (
     <>
       <section
-        className="bg-white py-9 border-b border-line"
+        className="partners bg-white py-9 border-b border-line"
         aria-label="Đơn vị và tổ chức"
       >
         <div className="wrap">
@@ -731,9 +796,12 @@ function Directory() {
           </div>
         </div>
       </section>
-      <section className="wrap pad">
+      <section className="other-links wrap pad">
         <h2>Liên kết khác</h2>
-        <div className="flex gap-x-6 flex-wrap my-5 border-b border-line">
+        <div
+          ref={tabs}
+          className="relative flex gap-x-6 flex-wrap my-5 border-b border-line"
+        >
           {groups.map(([n], k) => (
             <button
               key={n}
@@ -749,19 +817,25 @@ function Directory() {
               {n}
             </button>
           ))}
+          <span
+            aria-hidden="true"
+            className="tab-indicator absolute left-0 top-0 h-0.5 w-px bg-brand origin-left pointer-events-none"
+          />
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {links.slice(groups[tab][1], groups[tab][2]).map(([n, url, id]) => (
-            <a
-              key={n}
-              href={url}
-              className="panel row px-3 py-3 font-semibold directory-entry"
-            >
-              <DirectoryLogo id={id} />
-              <span className="grow">{n}</span>
-              <ExternalLink size={14} className="text-muted" />
-            </a>
-          ))}
+        <div ref={groupRef} className="motion-box">
+          <div key={tab} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {links.slice(groups[tab][1], groups[tab][2]).map(([n, url, id]) => (
+              <a
+                key={n}
+                href={url}
+                className="panel row px-3 py-3 font-semibold directory-entry"
+              >
+                <DirectoryLogo id={id} />
+                <span className="grow">{n}</span>
+                <ExternalLink size={14} className="text-muted" />
+              </a>
+            ))}
+          </div>
         </div>
       </section>
     </>
@@ -852,27 +926,28 @@ function Footer() {
   );
 }
 
-function BackToTop() {
-  const [visible, setVisible] = useState(false);
-
+function BackToTop({ onTop }) {
+  const button = useRef(null);
   useEffect(() => {
-    const update = () => setVisible(window.scrollY > 400);
+    const el = button.current;
+    let visible = false;
+    const update = () => {
+      const next = window.scrollY > 400;
+      if (visible === next) return;
+      visible = next;
+      el.toggleAttribute("data-visible", next);
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
-
-  if (!visible) return null;
-
   return (
     <button
+      ref={button}
       type="button"
       aria-label="Quay về đầu trang"
-      onClick={() => {
-        document.getElementById("top")?.focus({ preventScroll: true });
-        window.scrollTo({ top: 0 });
-      }}
-      className="group fixed z-20 right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-6 grid size-12 place-items-center rounded-full border-2 border-white/80 bg-brand text-white shadow-md hover:bg-[#ffb478] hover:text-[#102529]"
+      onClick={onTop}
+      className="back-top group fixed z-20 right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-6 grid size-12 place-items-center rounded-full border-2 border-white/80 bg-brand text-white shadow-md hover:bg-[#ffb478] hover:text-[#102529]"
     >
       <ArrowUp size={24} strokeWidth={2.5} aria-hidden="true" />
       <span
@@ -886,6 +961,7 @@ function BackToTop() {
 }
 
 export default function Home() {
+  const onTop = usePageMotion();
   return (
     <>
       <Header />
@@ -899,7 +975,7 @@ export default function Home() {
         <Directory />
       </main>
       <Footer />
-      <BackToTop />
+      <BackToTop onTop={onTop} />
     </>
   );
 }

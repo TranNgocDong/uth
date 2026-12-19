@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 @theme {
   --color-brand: #003174;
   --color-sea: #1c4893;
@@ -10,7 +11,6 @@
 }
 @layer base {
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 145px;
   }
   body {
@@ -272,5 +272,165 @@ html[data-theme="teal"] {
     [data-logo="vnexpress"]
   ) {
     width: 76px;
+  }
+}
+
+/* Keep the page width stable while cards enter from the side. */
+main,
+footer {
+  overflow-x: clip;
+}
+.motion-box {
+  position: relative;
+  overflow-anchor: none;
+}
+.motion-box.switching {
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}
+.motion-copy {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+.back-top {
+  visibility: hidden;
+  opacity: 0;
+  scale: 0.8;
+  transition:
+    opacity 0.2s,
+    scale 0.24s,
+    visibility 0.24s,
+    background-color 0.15s,
+    color 0.15s;
+}
+.back-top[data-visible] {
+  visibility: visible;
+  opacity: 1;
+  scale: 1;
+}
+.tab-indicator {
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tab-indicator:not([style]) {
+  display: none;
+}
+.other-links
+  > div:has(> .tab-indicator[style])
+  > .directory-tab[aria-pressed="true"] {
+  border-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portal-cta,
+  .service-item,
+  #tin-tuc a.panel,
+  #thong-bao a.panel,
+  .nav-action,
+  .directory-entry {
+    transition-property:
+      background-color, color, border-color, translate, scale;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+  }
+  .portal-cta svg,
+  .service-item svg,
+  .nav-action svg,
+  .motion-box a svg,
+  .partner-logo img,
+  .news-image img {
+    transition:
+      translate 0.24s,
+      rotate 0.22s,
+      scale 0.34s ease-out;
+  }
+  .portal-cta:active {
+    scale: 0.97;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .portal-cta:hover:not(:active) {
+      translate: 0 -2px;
+      scale: 1.04;
+    }
+    .portal-cta:hover svg,
+    .service-item:hover span svg {
+      rotate: -7deg;
+      translate: 0 -1px;
+    }
+    .nav-action:hover {
+      translate: 0 -1px;
+    }
+    .service-item:hover,
+    #tin-tuc a.panel:hover {
+      translate: 0 -3px;
+    }
+    .service-item:hover {
+      scale: 1.015;
+    }
+    .motion-box a:hover > svg,
+    .motion-box a:hover .link svg {
+      translate: 3px 0;
+    }
+    .partners a:hover img,
+    .panel:hover .news-image img {
+      scale: 1.045;
+    }
+  }
+  [data-dropdown] {
+    transition:
+      opacity 0.2s,
+      translate 0.24s ease-out,
+      display 0.2s allow-discrete;
+  }
+  [data-dropdown][data-closed="true"] {
+    opacity: 0;
+    translate: 0 -6px;
+    pointer-events: none;
+  }
+  [data-dropdown][data-closed="false"] .menu-link {
+    animation: menu-in 0.22s ease-out var(--delay, 0ms) backwards;
+  }
+  @starting-style {
+    [data-dropdown][data-closed="false"] {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+  @media (width < 64rem) {
+    header nav,
+    header form {
+      transition:
+        opacity 0.2s,
+        translate 0.22s,
+        display 0.2s allow-discrete;
+    }
+    header nav.hidden,
+    header form.hidden {
+      opacity: 0;
+      translate: 0 -8px;
+      pointer-events: none;
+    }
+    @starting-style {
+      header nav[data-mobile="true"],
+      header form.flex {
+        opacity: 0;
+        translate: 0 -8px;
+      }
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+}
+
+[data-dropdown][data-closed="true"] {
+  display: none;
+}
+@media (min-width: 64rem) {
+  nav:has([data-dropdown][data-closed="false"])
+    [data-dropdown][data-closed="true"] {
+    transition: none;
   }
 }
