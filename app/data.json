@@ -1,0 +1,233 @@
+{
+  "slides": [
+    {
+      "title": "Triết lý giáo dục UTH – Kiến thức, Kỹ năng, Sáng tạo, Hội nhập",
+      "img": "/banner-0.webp"
+    },
+    {
+      "title": "Giá trị cốt lõi UTH – Đoàn kết, Nhân văn, Chất lượng, Sáng tạo, Hội nhập",
+      "img": "/banner-1.webp"
+    },
+    {
+      "title": "UTH sẵn sàng bước vào kỷ nguyên mới – Kỷ nguyên vươn mình của dân tộc",
+      "img": "/banner-2.webp"
+    },
+    {
+      "title": "Vững bước trong kỷ nguyên mới – Đào tạo gắn liền thực tiễn, kiến tạo nhân lực quốc gia",
+      "img": "/banner-3.webp"
+    },
+    {
+      "title": "Thông tin tuyển sinh đại học 2026 – Mã trường GTS",
+      "img": "/banner-4.webp"
+    },
+    {
+      "title": "Tuyển sinh trình độ thạc sĩ 2026",
+      "img": "/banner-5.webp"
+    },
+    {
+      "title": "Tuyển sinh trình độ đại học – Phương thức đào tạo từ xa",
+      "img": "/banner-6.webp"
+    }
+  ],
+  "links": [
+    ["Tổng quan", "https://ut.edu.vn/articles/tong-quan-7.html"],
+    [
+      "Lịch sử hình thành",
+      "https://ut.edu.vn/articles/lich-su-hinh-thanh-8.html"
+    ],
+    [
+      "Sứ mệnh - Tầm nhìn",
+      "https://ut.edu.vn/articles/su-menh---tam-nhin-13.html"
+    ],
+    [
+      "Triết lý giáo dục",
+      "https://ut.edu.vn/articles/triet-ly-giao-duc-119.html"
+    ],
+    [
+      "Chức năng - Nhiệm vụ",
+      "https://ut.edu.vn/articles/chuc-nang---nhiem-vu-14.html"
+    ],
+    ["Cơ cấu tổ chức", "https://ut.edu.vn/articles/co-cau-to-chuc-15.html"],
+    [
+      "Hội đồng Chiến lược phát triển",
+      "https://ut.edu.vn/thong-bao-moi/kien-toan-thanh-vien-hoi-dong-truong-truong-dai-hoc-giao-thong-van-tai-tphcm-nhiem-ky-2020-2025-29121.html"
+    ],
+    [
+      "Hiệu trưởng & các Phó HT",
+      "https://ut.edu.vn/articles/ban-giam-hieu-16.html"
+    ],
+    ["Cơ sở vật chất", "https://ut.edu.vn/articles/co-so-vat-chat-17.html"],
+    ["Tạp chí", "https://jtst.ut.edu.vn/"],
+    ["Tuyển sinh", "http://tuyensinh.ut.edu.vn/"],
+    ["Sau đại học", "http://sdh.ut.edu.vn/category/tuyen-sinh/"],
+    ["Đại học chính quy", "http://tuyensinh.ut.edu.vn/"],
+    ["Đào tạo thường xuyên", "https://ptc.ut.edu.vn/"],
+    ["Liên kết quốc tế", "http://iec.ut.edu.vn/"],
+    ["Sau đại học", "http://sdh.ut.edu.vn/"],
+    ["Hệ chính quy", "http://daotao.ut.edu.vn/"],
+    ["Đào tạo thường xuyên", "https://ptc.ut.edu.vn/"],
+    ["Liên kết quốc tế", "http://iec.ut.edu.vn/"],
+    [
+      "Khoa học - Công nghệ",
+      "https://strdd.ut.edu.vn/hoat-dong-khoa-hoc-va-cong-nghe/"
+    ],
+    ["Hợp tác quốc tế", "https://strdd.ut.edu.vn/hop-tac-quoc-te/"],
+    ["Hồ sơ đăng ký mở ngành", "http://daotao.ut.edu.vn/?mid=52"],
+    [
+      "Thông tin công khai",
+      "https://ut.edu.vn/articles/thong-tin-cong-khai_-38.html"
+    ],
+    ["Đảm bảo chất lượng", "http://qm.ut.edu.vn/"],
+    ["ISO 9001:2015", "https://ut.edu.vn/articles/iso-9001-2008-40.html"],
+    [
+      "Thông tin HĐGSCS",
+      "https://ut.edu.vn/articles/thong-tin-hdgscs-120.html"
+    ],
+    ["Viện Đường sắt tốc độ cao", "https://hsr.ut.edu.vn/"],
+    [
+      "Viện Kiến trúc và Xây dựng (xem cơ cấu tổ chức)",
+      "https://ut.edu.vn/articles/co-cau-to-chuc-15.html"
+    ],
+    ["Viện Kinh doanh và Quản lý", "https://ut.edu.vn/articles/-45.html"],
+    [
+      "Viện Kỹ thuật và Công nghệ (xem cơ cấu tổ chức)",
+      "https://ut.edu.vn/articles/co-cau-to-chuc-15.html"
+    ],
+    [
+      "Viện Nghiên cứu & đào tạo Đèo Cả (xem cơ cấu tổ chức)",
+      "https://ut.edu.vn/articles/co-cau-to-chuc-15.html"
+    ],
+    [
+      "Viện Ngôn ngữ, KHCT & xã hội (xem cơ cấu tổ chức)",
+      "https://ut.edu.vn/articles/co-cau-to-chuc-15.html"
+    ],
+    [
+      "Viện Vận tải và Môi trường",
+      "https://ut.edu.vn/articles/khoa-may-tau-thuy-47.html"
+    ],
+    [
+      "Trung tâm GDQP&GDĐC",
+      "https://ut.edu.vn/articles/bo-mon-giao-duc-quoc-phong-%E2%80%93-an-ninh-va-giao-duc-the-chat-99.html"
+    ],
+    ["Văn phòng Trường", "https://ut.edu.vn/articles/phong-ctct-53.html"],
+    ["Phòng Đào tạo", "http://daotao.ut.edu.vn/"],
+    ["Phòng Tổ chức cán bộ", "https://ut.edu.vn/articles/phong-tc-hc-60.html"],
+    [
+      "Phòng Kế hoạch – Tài vụ",
+      "https://ut.edu.vn/articles/phong-ke-hoach-%E2%80%93-tai-vu-57.html"
+    ],
+    ["Phòng KHCN & NCPT", "https://strdd.ut.edu.vn/"],
+    [
+      "Phòng Quản lý dự án & CSVC",
+      "https://ut.edu.vn/articles/phong-quan-tri-thiet-bi-62.html"
+    ],
+    ["Phòng Quản lý chất lượng", "http://qm.ut.edu.vn/"],
+    ["Trung tâm Tư vấn - Tuyển sinh", "https://tuyensinh.ut.edu.vn/"],
+    ["Trung tâm Thông tin - Thư viện", "http://lic.ut.edu.vn/"],
+    ["Viện Đào tạo Sau đại học", "http://sdh.ut.edu.vn/"],
+    ["Tạp chí KHCN và GTVT", "https://tapchi.uth.edu.vn/"],
+    [
+      "Journal of Transportation and Sustainable Technologies",
+      "https://jtst.uth.edu.vn/"
+    ],
+    ["TT Nhân lực và HL hàng hải", "http://mtc.ut.edu.vn/"],
+    [
+      "Trung tâm Dịch vụ & Hỗ trợ SV (xem cơ cấu tổ chức)",
+      "https://ut.edu.vn/articles/co-cau-to-chuc-15.html"
+    ],
+    ["TT NN, CNTT & đào tạo nghiệp vụ", "https://nncntt.ut.edu.vn/"],
+    ["Trung tâm Đào tạo thường xuyên", "https://ptc.ut.edu.vn/"],
+    ["Viện Đào tạo Chất lượng cao", "http://clc.ut.edu.vn/"],
+    ["Viện Năng lượng & Giao thông", "http://ioet.edu.vn/"],
+    ["Viện Đào tạo & Hợp tác quốc tế", "http://iec.ut.edu.vn/"],
+    ["Đảng bộ", "https://ut.edu.vn/articles/-82.html"],
+    ["Công đoàn", "http://congdoan.ut.edu.vn/"],
+    ["Đoàn - Hội sinh viên", "https://youth.ut.edu.vn/"],
+    [
+      "Không gian văn hóa Hồ Chí Minh",
+      "https://congdoan.ut.edu.vn/category/khong-gian-van-hoa/cuoc-doi-va-su-nghiep-chu-tich-ho-chi-minh/"
+    ],
+    ["RSS", "https://ut.edu.vn/rss.php"],
+    ["APP UTH", "https://lic.ut.edu.vn/app/index.html"],
+    ["Trang sinh viên", "https://portal.ut.edu.vn/"],
+    [
+      "Sinh viên UTH giành hai huy chương bạc tại Đại hội Thể thao Sinh viên Đông Nam Á 2026",
+      "https://ut.edu.vn/tin-tuc-su-kien/sinh-vien-uth-gianh-hai-huy-chuong-bac-tai-dai-hoi-the-thao-sinh-vien-dong-nam-a-2026-29702.html"
+    ],
+    [
+      "Sinh viên UTH ghi dấu ấn tại Olympic Tin học Sinh viên Việt Nam và kỳ thi lập trình ICPC quốc tế năm 2026",
+      "https://ut.edu.vn/tin-tuc-su-kien/sinh-vien-uth-ghi-dau-an-tai-olympic-tin-hoc-sinh-vien-viet-nam-va-ky-thi-lap-trinh-icpc-quoc-te-nam-2026-29701.html"
+    ],
+    [
+      "Sinh viên và học viên sau đại học UTH tiếp cận xu hướng chuyển đổi xanh trong ngành hàng hải cùng chuyên gia quốc tế",
+      "https://ut.edu.vn/tin-tuc-su-kien/sinh-vien-va-hoc-vien-sau-dai-hoc-uth-tiep-can-xu-huong-chuyen-doi-xanh-trong-nganh-hang-hai-cung-chuyen-gia-quoc-te-29700.html"
+    ],
+    [
+      "Bản tin số 48: Tổng hợp những tin tức - sự kiện nổi bật diễn ra tại UTH trong tháng 11/2026",
+      "https://ut.edu.vn/tin-tuc-su-kien/ban-tin-so-48:-tong-hop-nhung-tin-tuc---su-kien-noi-bat-dien-ra-tai-uth-trong-thang-112026-29699.html"
+    ],
+    [
+      "UTH khép lại hành trình Euréka 2026 với dấu ấn giải Ba và những thành tích đáng tự hào",
+      "https://ut.edu.vn/tin-tuc-su-kien/uth-khep-lai-hanh-trinh-eureka-2026-voi-dau-an-giai-ba-va-nhung-thanh-tich-dang-tu-hao-29698.html"
+    ],
+    ["Xem thêm >>", "https://ut.edu.vn/tin-tuc-su-kien-1/"],
+    [
+      "Hạ tầng thông tin và 5G/6G sẽ đóng vai trò gì với đường sắt tốc độ cao?",
+      "https://ut.edu.vn/thong-bao-moi/ha-tang-thong-tin-va-5g6g-se-dong-vai-tro-gi-voi-duong-sat-toc-do-cao-29703.html"
+    ],
+    [
+      "Thông báo V/v mời viết bài cho Hội thảo Khoa học chủ đề: “Khoa học và Công nghệ Giao thông vận tải - CTST 2027”",
+      "https://ut.edu.vn/thong-bao-moi/thong-bao-vv-moi-viet-bai-cho-hoi-thao-khoa-hoc-chu-de:-khoa-hoc-va-cong-nghe-giao-thong-van-tai---ctst-2027-29696.html"
+    ],
+    [
+      "Thông báo về việc lựa chọn tổ chức hành nghề đấu giá tài sản",
+      "https://ut.edu.vn/public/img_2025/files/261119_0001.pdf"
+    ],
+    [
+      "Thông báo Về việc Đăng ký tham gia Lễ Vinh danh Tân Tiến sĩ, Thạc sĩ,  Kỹ sư và Cử nhân năm 2026",
+      "https://ut.edu.vn/thong-bao-moi/thong-bao-ve-viec-to-chuc-le-vinh-danh-tan-tien-si-thac-si-ky-su-va-cu-nhan-nam-2026-29687.html"
+    ],
+    [
+      "Thư cảm ơn nhân dịp kỷ niệm 44 năm Ngày Nhà giáo Việt Nam (20/11/1982-20/11/2026)",
+      "https://ut.edu.vn/thong-bao-moi/thu-cam-on-nhan-dip-ky-niem-44-nam-ngay-nha-giao-viet-nam-(20111982-20112026)-29685.html"
+    ],
+    [
+      "Thư chúc mừng nhân dịp kỷ niệm 44 năm Ngày Nhà giáo Việt Nam (20/11/1982-20/11/2026)",
+      "https://ut.edu.vn/thong-bao-moi/thu-chuc-mung-nhan-dip-ky-niem-44-nam-ngay-nha-giao-viet-nam-(20111982-20112026)-29684.html"
+    ],
+    [
+      "Bóng tròn kết nối - UTH và cơ quan báo chí năm 2026",
+      "https://ut.edu.vn/thong-bao-moi/bong-tron-ket-noi---uth-va-co-quan-bao-chi-nam-2026-29664.html"
+    ],
+    ["Xem thêm >>", "https://ut.edu.vn/thong-bao-moi-2/"],
+    ["Đảng Cộng sản Việt Nam", "https://dangcongsan.vn/", "dcs"],
+    ["Chính phủ", "https://chinhphu.vn/", "chinhphu"],
+    ["Bộ Xây dựng", "https://moc.gov.vn/vn/Pages/Trangchu.aspx", "moc"],
+    ["Bộ Giáo dục & Đào tạo", "https://moet.gov.vn/", "moet"],
+    ["Bộ Tài chính", "https://mof.gov.vn/", "mof"],
+    ["Bộ Nội vụ", "https://moha.gov.vn/", "moha"],
+    ["Bộ Khoa học & Công nghệ", "https://mst.gov.vn/", "mst"],
+    ["LuatVietnam", "https://luatvietnam.vn/", "luatvietnam"],
+    ["UBND TP.HCM", "https://hochiminhcity.gov.vn/", "hcm"],
+    [
+      "BHXH TP.HCM",
+      "https://tphcm.baohiemxahoi.gov.vn/Pages/default.aspx",
+      "bhxh"
+    ],
+    ["ĐH Hàng hải", "https://www.vimaru.edu.vn/", "vmu"],
+    ["ĐH Quốc gia Hà Nội", "https://vnu.edu.vn/", "vnu"],
+    ["ĐH GTVT Hà Nội", "https://www.utc.edu.vn/", "utc"],
+    ["ĐH Quốc gia TP.HCM", "https://vnuhcm.edu.vn/", "vnuhcm"],
+    ["ĐH Bách khoa TP.HCM", "https://hcmut.edu.vn/", "hcmut"],
+    ["ĐH Công nghệ Kỹ thuật TP.HCM", "https://hcmute.edu.vn/", "ute"],
+    ["ĐH Cần Thơ", "https://www.ctu.edu.vn/", "ctu"],
+    ["Cục Hàng hải và Đường thủy Việt Nam", "https://vimawa.gov.vn/", "vimawa"],
+    ["Cục Đăng kiểm VN", "https://www.vr.org.vn/", "vr"],
+    ["Tổng công ty Hàng hải VN", "https://vimc.co/", "vimc"],
+    ["Tổ chức Hàng hải Quốc tế", "https://www.imo.org/", "imo"],
+    ["Báo Nhân Dân", "https://nhandan.vn/", "nhandan"],
+    ["Báo Thanh Niên", "https://thanhnien.vn/", "thanhnien"],
+    ["Báo Tuổi Trẻ", "https://tuoitre.vn/", "tuoitre"],
+    ["VnExpress", "https://vnexpress.net/", "vnexpress"]
+  ]
+}

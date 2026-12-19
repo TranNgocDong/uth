@@ -1,0 +1,288 @@
+@import "tailwindcss";
+@theme {
+  --color-brand: #003174;
+  --color-sea: #1c4893;
+  --color-apricot: #ffa657;
+  --color-line: #d1d5df;
+  --color-mist: #f2f4f7;
+  --color-muted: #515e7d;
+  --font-sans: "Plus Jakarta Sans Variable", sans-serif;
+}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 145px;
+  }
+  body {
+    color: #191c1e;
+    background: #f7f9fc;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3,
+  .display {
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-weight: 600;
+    line-height: 1.34;
+  }
+  h2 {
+    font-size: clamp(22px, 2vw, 26px);
+    letter-spacing: -0.025em;
+  }
+  button,
+  a {
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      border-color 0.15s;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-apricot);
+    outline-offset: 2px;
+  }
+  button {
+    font-weight: 600;
+  }
+  svg {
+    flex-shrink: 0;
+  }
+}
+@layer components {
+  .wrap {
+    @apply max-w-7xl mx-auto px-4 md:px-6;
+  }
+  .row {
+    @apply flex items-center gap-2;
+  }
+  .between {
+    @apply flex items-center justify-between gap-3;
+  }
+  .pill {
+    @apply inline-flex items-center justify-center rounded-full gap-2 px-4 py-2 font-semibold;
+  }
+  .panel {
+    @apply bg-white rounded-lg border border-line;
+  }
+  .tag {
+    @apply bg-sea text-white font-bold text-xs rounded px-3 py-1 uppercase tracking-wide;
+  }
+  .pager {
+    @apply size-8 grid place-items-center rounded-full border border-current/30 hover:bg-current/10;
+  }
+  .link {
+    @apply text-brand font-bold hover:underline underline-offset-4;
+  }
+  .pad {
+    @apply py-10 md:py-16;
+  }
+  .meta {
+    @apply font-mono text-xs text-muted;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+.service-filter[aria-pressed="true"] {
+  background: #e3eeff;
+  color: var(--color-brand);
+}
+.slide-dot span,
+.panel :is(.pill, .link, b) {
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+@custom-variant engaged {
+  &:is(:focus-visible, :active) {
+    @slot;
+  }
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+.pill,
+.service-item,
+.pager,
+.page-btn,
+.directory-link,
+.menu-link,
+header form button,
+main > section:first-child a {
+  @variant engaged {
+    background-color: var(--color-apricot);
+    border-color: var(--color-apricot);
+    color: #122c50;
+  }
+}
+.slide-dot {
+  @variant engaged {
+    span {
+      background: var(--color-apricot);
+    }
+  }
+}
+.nav-action,
+.directory-tab,
+a.link {
+  @variant engaged {
+    color: #994407;
+    box-shadow: inset 0 -3px var(--color-apricot);
+  }
+}
+a.panel {
+  @variant engaged {
+    border-color: var(--color-apricot);
+    box-shadow: 0 0 0 1px var(--color-apricot);
+    :is(.link, b) {
+      color: #994407;
+    }
+    .pill {
+      background: var(--color-apricot);
+      color: #122c50;
+    }
+  }
+}
+:is(#top, footer) a:not(.pill) {
+  @variant engaged {
+    color: var(--color-apricot);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide-dot span,
+  .panel :is(.pill, .link, b) {
+    transition: none;
+  }
+}
+.nav-action[aria-expanded="true"] {
+  color: #994407;
+  box-shadow: inset 0 -3px var(--color-apricot);
+}
+
+.theme-swatch {
+  background: linear-gradient(135deg, #01565e 50%, #f77f38 50%);
+}
+html[data-theme="teal"] {
+  --color-brand: #01565e;
+  --color-sea: #296a70;
+  --color-apricot: #f77f38;
+  --color-line: #cedfd5;
+  --color-mist: #e8f3eb;
+  --color-muted: #466464;
+  --color-blue-200: #abd6ce;
+  --color-blue-300: #8fcac0;
+  --color-slate-100: #f7f8f1;
+  --color-slate-200: #e8f3eb;
+  body {
+    background: #f7f8f1;
+    color: #102f32;
+  }
+  .theme-swatch {
+    background: linear-gradient(135deg, #003174 50%, #ffa657 50%);
+  }
+  .tag,
+  .service-filter[aria-pressed="true"] {
+    background: var(--color-apricot);
+    color: #102529;
+  }
+  .slide-dot[aria-pressed="true"] span {
+    background: var(--color-apricot);
+  }
+  .service-filter[aria-pressed="true"] {
+    @variant engaged {
+      background: #ffad72;
+      color: #102529;
+    }
+  }
+  .panel b {
+    color: #994407;
+  }
+}
+
+#top .portal-cta {
+  background: var(--color-apricot);
+  color: #102529;
+}
+#top .portal-cta:hover {
+  background: #ffb478;
+}
+
+.partner-logo,
+.directory-logo {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.partner-logo {
+  height: 76px;
+  padding-inline: 10px;
+  margin: 4px auto 12px;
+}
+.directory-logo {
+  width: 48px;
+  height: 44px;
+}
+.partner-logo img,
+.directory-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+}
+.partner-logo,
+.directory-logo {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+.directory-logo:is([data-logo="moc"], [data-logo="vr"]) img {
+  object-fit: cover;
+  object-position: left;
+  width: 40px;
+  height: 40px;
+}
+.directory-logo[data-logo="vr"] img {
+  width: 46px;
+  height: 37px;
+}
+.directory-logo:is(
+  [data-logo="luatvietnam"],
+  [data-logo="nhandan"],
+  [data-logo="thanhnien"],
+  [data-logo="tuoitre"],
+  [data-logo="vnexpress"]
+) {
+  width: 94px;
+}
+.directory-logo[data-logo="tuoitre"] {
+  padding: 6px;
+  background: #d92028;
+  border-radius: 5px;
+}
+.directory-entry {
+  gap: 12px;
+}
+@media (max-width: 1199px) {
+  .directory-entry {
+    gap: 8px;
+    font-size: 13px;
+  }
+  .directory-logo:is(
+    [data-logo="nhandan"],
+    [data-logo="thanhnien"],
+    [data-logo="tuoitre"],
+    [data-logo="vnexpress"]
+  ) {
+    width: 76px;
+  }
+}

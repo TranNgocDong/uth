@@ -1,0 +1,821 @@
+"use client";
+import { useState, useRef, useEffect } from "react";
+import {
+  ArrowRight,
+  ArrowUp,
+  ArrowUpRight,
+  ChevronDown,
+  Pause,
+  Play,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  Menu,
+  X,
+  GraduationCap,
+  ExternalLink,
+  Phone,
+  Mail,
+  Globe,
+} from "lucide-react";
+import {
+  links,
+  slides,
+  portal,
+  admissions,
+  app,
+  services,
+  menus,
+  groups,
+  orgs,
+  addresses,
+} from "./content";
+
+const name = "TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI THÀNH PHỐ HỒ CHÍ MINH";
+const motto = "Triết lý giáo dục: Kiến thức – Kỹ năng – Sáng tạo – Hội nhập";
+const clean = (s) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replaceAll("đ", "d");
+function Logo({ footer = false }) {
+  return (
+    <a
+      className={footer ? "flex flex-col items-start gap-4" : "row !gap-4"}
+      href="#top"
+      aria-label={name}
+    >
+      <img
+        src="/uth-logo.png"
+        alt="UTH"
+        width="2048"
+        height="390"
+        className={
+          footer
+            ? "w-56 bg-white px-2 py-2 rounded-md"
+            : "w-48 max-w-full shrink-0 sm:w-40 xl:w-52 h-auto"
+        }
+      />
+      <div
+        className={footer ? "" : "hidden sm:block border-l border-line pl-4"}
+      >
+        <div
+          className={
+            "display text-xs md:text-[17px] " + (footer ? "" : "text-brand")
+          }
+        >
+          {name}
+        </div>
+      </div>
+    </a>
+  );
+}
+function ThemeToggle() {
+  const [teal, setTeal] = useState(false);
+  useEffect(() => {
+    setTeal(document.documentElement.dataset.theme === "teal");
+  }, []);
+  function switchTheme() {
+    const root = document.documentElement;
+    const next = root.dataset.theme === "teal" ? "cobalt" : "teal";
+    root.dataset.theme = next;
+    setTeal(next === "teal");
+    try {
+      localStorage.setItem("uth-theme", next);
+    } catch {
+      // The switch still works when browser storage is disabled.
+    }
+  }
+  return (
+    <button
+      type="button"
+      aria-label="Đổi màu giao diện"
+      aria-pressed={teal}
+      title={teal ? "Trở về xanh cobalt" : "Chuyển sang teal và cam ấm"}
+      onClick={switchTheme}
+      className="row border border-line rounded-full p-2 xl:pr-3 text-brand bg-mist hover:border-brand text-xs"
+    >
+      <span className="theme-swatch size-5 rounded-full" aria-hidden="true" />
+      <span className="hidden xl:inline">Đổi màu</span>
+    </button>
+  );
+}
+function Header() {
+  const [open, set] = useState(-1),
+    [mobile, toggle] = useState(false),
+    [q, query] = useState("");
+  const desktopMouse = (event) =>
+    event.pointerType === "mouse" &&
+    window.matchMedia("(min-width: 64rem)").matches;
+  const close = () => {
+    set(-1);
+    toggle(false);
+    query("");
+  };
+  const results = [...services, ...links].filter(
+    ([n, u], i, a) =>
+      clean(n).includes(clean(q.trim())) &&
+      a.findIndex(([k, v]) => v === u) === i,
+  );
+  return (
+    <>
+      <div id="top" className="bg-brand text-white text-xs font-semibold">
+        <div className="wrap between py-2">
+          <span className="hidden md:block">{motto}</span>
+          <div className="row !gap-4 max-md:w-full max-md:justify-between">
+            <a href={admissions}>Tuyển sinh</a>
+            <div className="row rounded-full bg-sea p-1 pr-3">
+              <span className="bg-white text-brand rounded-full px-2 py-0.5">
+                VN
+              </span>
+              <a href="https://ut.edu.vn/en/">EN</a>
+            </div>
+            <a className="portal-cta pill bg-white text-brand" href={portal}>
+              <GraduationCap size={17} />
+              Cổng sinh viên
+            </a>
+          </div>
+        </div>
+      </div>
+      <header
+        className="bg-white sticky top-0 z-40 border-b border-line"
+        onKeyDown={(e) => {
+          if (e.key === "Escape") close();
+        }}
+      >
+        <div className="wrap between py-4 flex-wrap">
+          <div className="flex-1 min-w-0">
+            <Logo />
+          </div>
+          <ThemeToggle />
+          <button
+            aria-label="Menu"
+            aria-expanded={mobile}
+            className="lg:hidden text-brand p-2"
+            onClick={() => {
+              close();
+              toggle(!mobile);
+            }}
+          >
+            {mobile ? <X /> : <Menu />}
+          </button>
+          <form
+            role="search"
+            className={
+              "relative w-full lg:w-72 lg:flex " + (mobile ? "flex" : "hidden")
+            }
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (q.trim() && results.length) location.href = results[0][1];
+            }}
+          >
+            <input
+              aria-label="Tìm kiếm thông tin"
+              type="search"
+              value={q}
+              onChange={(e) => {
+                set(-1);
+                query(e.target.value);
+              }}
+              placeholder="Tìm kiếm thông tin..."
+              className="w-full bg-mist border border-line px-4 py-2.5 rounded-l-md"
+            />
+            <button
+              aria-label="Tìm kiếm"
+              className="px-4 bg-brand text-white rounded-r-md"
+            >
+              <Search size={19} />
+            </button>
+            {q.trim() && (
+              <div className="panel absolute top-full right-0 w-full lg:w-96 z-50 max-h-[50vh] overflow-auto shadow-xl p-2">
+                {results.length ? (
+                  results.map(([n, u]) => (
+                    <a className="block p-3 menu-link" key={u} href={u}>
+                      {n}
+                    </a>
+                  ))
+                ) : (
+                  <p className="p-3">Không tìm thấy kết quả phù hợp.</p>
+                )}
+              </div>
+            )}
+          </form>
+        </div>
+        <nav
+          onPointerLeave={(event) => {
+            if (desktopMouse(event)) set(-1);
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) set(-1);
+          }}
+          className={
+            "bg-mist border-t border-line relative max-lg:max-h-[60vh] max-lg:overflow-auto lg:block " +
+            (mobile ? "" : "hidden")
+          }
+        >
+          <div className="wrap lg:flex justify-between text-brand font-semibold">
+            {menus.map(([n, start, end], i) => (
+              <div
+                key={n}
+                className="lg:relative"
+                onPointerEnter={(event) => {
+                  if (desktopMouse(event) && !q.trim()) set(end ? i : -1);
+                }}
+              >
+                {end ? (
+                  <>
+                    <button
+                      className="row py-3.5 nav-action w-full"
+                      aria-expanded={i === open}
+                      onClick={(event) => {
+                        query("");
+                        set(
+                          open === i && !desktopMouse(event.nativeEvent)
+                            ? -1
+                            : i,
+                        );
+                      }}
+                    >
+                      {n}
+                      <ChevronDown
+                        size={16}
+                        className={i === open ? "rotate-180" : ""}
+                      />
+                    </button>
+                    {i === open && (
+                      <div
+                        className={
+                          "lg:absolute lg:top-full lg:w-max lg:min-w-56 lg:max-w-80 bg-white lg:rounded-b-lg lg:shadow-lg lg:border lg:border-line max-h-[min(65dvh,calc(100dvh-12rem))] overflow-y-auto overscroll-contain " +
+                          (i >= 5 ? "lg:right-0" : "lg:left-0")
+                        }
+                      >
+                        <div className="grid grid-cols-1 p-1.5">
+                          {i === 7 && (
+                            <a
+                              className="p-3 menu-link rounded-md"
+                              href="#services"
+                              onClick={close}
+                            >
+                              Tất cả tiện ích
+                            </a>
+                          )}
+                          {links.slice(start, end).map(([label, url]) => (
+                            <a
+                              key={label}
+                              href={url}
+                              className="p-3 menu-link rounded-md"
+                            >
+                              {label}
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <a className="block py-3.5 nav-action" href={links[start][1]}>
+                    {n}
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </nav>
+      </header>
+      {(open >= 0 || mobile || q.trim()) && (
+        <button
+          aria-label="Đóng"
+          className="fixed inset-0 z-30 bg-black/20"
+          onClick={close}
+        />
+      )}
+    </>
+  );
+}
+function Arrows({ change, label, children }) {
+  return (
+    <div className="row">
+      {[-1, 1].map((dir) => (
+        <div className="row" key={dir}>
+          {dir === 1 && children}
+          <button
+            className="pager"
+            aria-label={label + (dir === 1 ? " tiếp theo" : " trước")}
+            onClick={() => change(dir)}
+          >
+            {dir === 1 ? <ChevronRight size={17} /> : <ChevronLeft size={17} />}
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+function Hero() {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hover, setHover] = useState(false);
+  const touch = useRef(null);
+  useEffect(() => {
+    setPaused(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+  useEffect(() => {
+    if (paused || hover) return;
+    const timer = setInterval(() => {
+      if (!document.hidden) setIndex((i) => (i + 1) % slides.length);
+    }, 8000);
+    return () => clearInterval(timer);
+  }, [paused, hover]);
+  function choose(i) {
+    setPaused(true);
+    setIndex((i + slides.length) % slides.length);
+  }
+  return (
+    <section aria-label="Banner UTH" className="bg-brand text-white">
+      <h1 className="sr-only">{name}</h1>
+      <div
+        className="max-w-7xl mx-auto md:px-6 md:py-5"
+        onMouseEnter={() => setHover(true)}
+        onMouseLeave={() => setHover(false)}
+        onTouchStart={(e) => {
+          touch.current = e.touches[0].clientX;
+        }}
+        onTouchEnd={(e) => {
+          const delta = e.changedTouches[0].clientX - touch.current;
+          if (touch.current !== null && Math.abs(delta) > 45)
+            choose(index + (delta < 0 ? 1 : -1));
+          touch.current = null;
+        }}
+      >
+        <div className="relative aspect-[25/8] overflow-hidden md:rounded-md">
+          {slides.map((slide, i) => (
+            <img
+              key={slide.img}
+              src={slide.img}
+              alt={slide.title}
+              fetchPriority={i === 0 ? "high" : "low"}
+              hidden={index !== i}
+              className="w-full h-full object-contain"
+            />
+          ))}
+          {[-1, 1].map((dir) => (
+            <button
+              key={dir}
+              type="button"
+              aria-label={dir < 0 ? "Banner trước" : "Banner tiếp theo"}
+              onClick={() => choose(index + dir)}
+              className={
+                "absolute top-1/2 -translate-y-1/2 bg-black/35 hover:bg-black/60 grid place-items-center w-6 h-10 md:w-10 md:h-16 " +
+                (dir < 0 ? "left-0 rounded-r" : "right-0 rounded-l")
+              }
+            >
+              {dir < 0 ? <ChevronLeft /> : <ChevronRight />}
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center justify-center gap-2 py-1 md:pt-3 md:pb-0">
+          {slides.map((slide, i) => (
+            <button
+              key={slide.img}
+              aria-label={slide.title}
+              aria-pressed={index === i}
+              onClick={() => choose(i)}
+              className="slide-dot py-3 px-1"
+            >
+              <span
+                className={
+                  "block rounded-full h-1.5 " +
+                  (index === i ? "w-7 bg-white" : "w-3 bg-white/40")
+                }
+              />
+            </button>
+          ))}
+          <button
+            aria-label={
+              paused ? "Tiếp tục trình chiếu" : "Tạm dừng trình chiếu"
+            }
+            className="pager ml-2"
+            onClick={() => setPaused(!paused)}
+          >
+            {paused ? <Play size={15} /> : <Pause size={15} />}
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+const news = [
+  [60, 0, "Thể thao", "16/12"],
+  [61, 1, "Học thuật", "16/12"],
+  [62, 2, "Hàng hải", "16/12"],
+  [64, 3, "Nghiên cứu", "14/12"],
+];
+function Feed({ notice = false }) {
+  const [page, set] = useState(0);
+  return (
+    <section className={notice ? "lg:col-span-5" : "lg:col-span-7"}>
+      <div className="between mb-5 flex-wrap">
+        <h2>{notice ? "Thông báo mới" : "Tin tức – Sự kiện"}</h2>
+        <div className="row text-xs">
+          {[0, 1].map((k) => (
+            <button
+              className={
+                "page-btn rounded size-7 " +
+                (page === k ? "bg-brand text-white" : "panel")
+              }
+              aria-pressed={page === k}
+              onClick={() => set(k)}
+              key={k}
+            >
+              {k + 1}
+            </button>
+          ))}
+          <a className="link row ml-2" href={links[notice ? 73 : 65][1]}>
+            Xem thêm <ArrowRight size={14} />
+          </a>
+        </div>
+      </div>
+      {notice ? (
+        <div className="grid gap-3">
+          {links.slice(66 + 3 * page, 69 + 3 * page).map(([n, u], i) => (
+            <a key={u} href={u} className="panel p-4 hover:border-brand">
+              <div className="between">
+                <time className="meta">
+                  {
+                    ["18/12", "11/12", "06/12", "27/11", "23/11", "21/11"][
+                      3 * page + i
+                    ]
+                  }
+                  /2026
+                </time>
+                <span className="text-xs px-2 bg-mist rounded text-brand">
+                  Thông báo
+                </span>
+              </div>
+              <h3 className="my-2 text-base">{n}</h3>
+              <span className="link row text-xs">
+                {u.endsWith(".pdf")
+                  ? "Tài liệu đính kèm (PDF)"
+                  : "Xem chi tiết"}
+                <ArrowRight size={14} />
+              </span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div className="grid sm:grid-cols-2 gap-4">
+          {news.slice(page * 2, page * 2 + 2).map(([id, pic, tag, date]) => (
+            <a
+              key={id}
+              href={links[id][1]}
+              className="panel overflow-hidden hover:border-brand flex flex-col"
+            >
+              <img
+                src={"/uth" + pic + ".webp"}
+                alt=""
+                className="h-44 object-cover w-full"
+              />
+              <div className="p-4 flex flex-col gap-3 flex-1">
+                <div className="between">
+                  <b className="text-brand uppercase text-xs">{tag}</b>
+                  <time className="meta">{date}/2026</time>
+                </div>
+                <h3 className="text-lg">{links[id][0]}</h3>
+                <p className="text-muted">
+                  {
+                    [
+                      "Thành tích của đoàn sinh viên UTH tại đấu trường thể thao khu vực.",
+                      "Nhìn lại hành trình tranh tài của các đội tuyển lập trình UTH.",
+                      "Góc nhìn của chuyên gia quốc tế về phát triển hàng hải bền vững.",
+                      "Những kết quả nổi bật của sinh viên tại giải thưởng nghiên cứu khoa học.",
+                    ][pic]
+                  }
+                </p>
+                <span className="link row mt-auto pt-3">
+                  Xem chi tiết <ArrowRight size={16} />
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+function Services() {
+  const [filter, set] = useState(0);
+  return (
+    <section id="services" className="bg-brand text-white pad">
+      <div className="wrap">
+        <span className="tag">Hệ sinh thái số UTH</span>
+        <h2 className="mt-3 mb-2 md:text-[34px] font-bold">
+          Tiện ích và dịch vụ truy cập nhanh
+        </h2>
+        <div className="between flex-wrap mb-8">
+          <p className="text-slate-200">
+            Kết nối trực tiếp đến hệ thống đào tạo, tra cứu văn bằng và dịch vụ
+            sinh viên UTH.
+          </p>
+          <div className="row flex-wrap bg-sea p-1 rounded-2xl md:rounded-full text-xs">
+            {[
+              "Tất cả (14)",
+              "Sinh viên",
+              "Đào tạo & Tuyển sinh",
+              "Tra cứu & Nội bộ",
+            ].map((n, k) => (
+              <button
+                key={k}
+                onClick={() => set(k)}
+                aria-pressed={filter === k}
+                className="pill !px-3 service-filter"
+              >
+                {n}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="grid lg:grid-cols-4 gap-6 items-center">
+          <div className="lg:col-span-3 grid sm:grid-cols-6 gap-3">
+            {services.map(([n, url, Icon, group], k) =>
+              filter && filter !== group ? null : (
+                <a
+                  key={n}
+                  href={url}
+                  className={
+                    "service-item between p-3 rounded-full font-semibold " +
+                    (k < 2 ? "sm:col-span-3 bg-sea" : "sm:col-span-2 bg-sea")
+                  }
+                >
+                  <div className="row">
+                    <span className="p-2 rounded-full bg-brand text-white">
+                      <Icon size={k < 2 ? 21 : 16} />
+                    </span>
+                    <span className={k < 2 ? "text-base" : ""}>
+                      {n}
+                      {k < 2 && (
+                        <small className="block text-xs font-normal">
+                          {k
+                            ? "Đại học & Sau đại học"
+                            : "Đăng ký học phần & học phí"}
+                        </small>
+                      )}
+                    </span>
+                  </div>
+                  <ArrowUpRight size={16} />
+                </a>
+              ),
+            )}
+          </div>
+          <a
+            href={app}
+            className="panel p-5 text-center text-brand max-w-sm mx-auto w-full"
+          >
+            <b className="text-muted text-xs uppercase">APP UTH Di động</b>
+            <img
+              src="/app.svg"
+              width="156"
+              height="156"
+              className="mx-auto my-2"
+              alt="QR tải ứng dụng UTH"
+            />
+            <h3 className="text-lg">Mã QR ứng dụng UTH</h3>
+            <p className="text-muted mt-2 mb-4 text-sm">
+              Quét mã để cài đặt APP UTH trên điện thoại
+            </p>
+            <span className="pill bg-brand text-white">
+              Tải trực tiếp APP UTH <ArrowRight size={16} />
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+function DirectoryLogo({ id, large = false }) {
+  return (
+    <span className={large ? "partner-logo" : "directory-logo"} data-logo={id}>
+      <img src={`/logos/${id}.png`} alt="" loading={large ? "eager" : "lazy"} />
+    </span>
+  );
+}
+function Directory() {
+  const strip = useRef(null),
+    [tab, set] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  useEffect(() => {
+    setPaused(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+  useEffect(() => {
+    if (paused || hovering) return;
+    const timer = setInterval(() => {
+      const el = strip.current;
+      if (
+        !document.hidden &&
+        el?.getBoundingClientRect().top < window.innerHeight &&
+        el.getBoundingClientRect().bottom > 0
+      )
+        shift(1);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, [paused, hovering]);
+  function shift(d) {
+    const el = strip.current,
+      max = el.scrollWidth - el.clientWidth;
+    el.scrollTo({
+      left:
+        d > 0 && el.scrollLeft >= max - 2
+          ? 0
+          : d < 0 && el.scrollLeft <= 5
+            ? max
+            : el.scrollLeft + d * (el.firstChild.offsetWidth + 16),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }
+  return (
+    <>
+      <section
+        className="bg-white py-9 border-b border-line"
+        aria-label="Đơn vị và tổ chức"
+      >
+        <div className="wrap">
+          <div className="between mb-5">
+            <h2>Liên kết đơn vị và tổ chức</h2>
+            <div className="row text-brand">
+              <button
+                className="pager"
+                onClick={() => setPaused(!paused)}
+                aria-label={
+                  paused ? "Tiếp tục trượt logo" : "Tạm dừng trượt logo"
+                }
+              >
+                {paused ? <Play size={14} /> : <Pause size={14} />}
+              </button>
+              <Arrows
+                label="Tổ chức"
+                change={(d) => {
+                  setPaused(true);
+                  shift(d);
+                }}
+              />
+            </div>
+          </div>
+          <div
+            ref={strip}
+            onMouseEnter={() => setHovering(true)}
+            onMouseLeave={() => setHovering(false)}
+            onFocus={() => setPaused(true)}
+            onTouchStart={() => setPaused(true)}
+            className="flex gap-4 overflow-auto snap-x snap-mandatory scroll-px-1 p-1 [scrollbar-width:none]"
+          >
+            {orgs.map(([n, sub, url, id]) => (
+              <a
+                href={url}
+                key={n}
+                className="panel relative text-center snap-start shrink-0 w-[80%] sm:w-[calc(50%_-_8px)] lg:w-[calc(25%_-_12px)] p-5"
+              >
+                <ExternalLink
+                  className="absolute top-3 right-3 text-muted"
+                  size={14}
+                />
+                <DirectoryLogo id={id} large />
+                <div className="text-brand text-base font-bold">{n}</div>
+                <p className="mt-1 text-muted text-sm">{sub}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="wrap pad">
+        <h2>Liên kết khác</h2>
+        <div className="flex gap-x-6 flex-wrap my-5 border-b border-line">
+          {groups.map(([n], k) => (
+            <button
+              key={n}
+              aria-pressed={tab === k}
+              onClick={() => set(k)}
+              className={
+                "directory-tab border-b-2 py-3 " +
+                (tab === k
+                  ? "border-brand text-brand"
+                  : "border-transparent text-muted hover:text-brand")
+              }
+            >
+              {n}
+            </button>
+          ))}
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {links.slice(groups[tab][1], groups[tab][2]).map(([n, url, id]) => (
+            <a
+              key={n}
+              href={url}
+              className="panel row px-3 py-3 font-semibold directory-entry"
+            >
+              <DirectoryLogo id={id} />
+              <span className="grow">{n}</span>
+              <ExternalLink size={14} className="text-muted" />
+            </a>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+function Footer() {
+  return (
+    <footer className="bg-brand text-white">
+      <div className="wrap pt-10 pb-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-5">
+            <Logo footer />
+            <p className="my-5">{motto}</p>
+            {[
+              "Tuyển sinh|028 3512 8986",
+              "Phòng Đào tạo|028 3899 2862",
+              "Văn thư|028 3899 1373",
+            ].map((x) => {
+              const [n, t] = x.split("|");
+              return (
+                <a
+                  key={n}
+                  className="row mb-2"
+                  href={"tel:" + t.replaceAll(" ", "")}
+                >
+                  <Phone size={15} />
+                  {n}: {t}
+                </a>
+              );
+            })}
+            <a className="row mb-2" href="mailto:uth-hcmc@ut.edu.vn">
+              <Mail size={15} />
+              uth-hcmc@ut.edu.vn
+            </a>
+            <a className="row" href="https://ut.edu.vn/">
+              <Globe size={15} />
+              ut.edu.vn
+            </a>
+          </div>
+          <div className="lg:col-span-4">
+            <h3 className="text-lg mb-4">ĐỊA CHỈ CÁC CƠ SỞ</h3>
+            {addresses.map((n) => (
+              <p key={n} className="mb-2">
+                {n}
+              </p>
+            ))}
+          </div>
+          <div className="lg:col-span-3">
+            <h3 className="text-lg mb-4">KẾT NỐI VỚI UTH</h3>
+            <div className="row flex-wrap text-xs">
+              {["Facebook", "YouTube", "RSS"].map((n, k) => (
+                <a
+                  key={n}
+                  className="pill border border-blue-300 hover:bg-sea"
+                  href={
+                    k === 2
+                      ? links[57][1]
+                      : "https://www." +
+                        n.toLowerCase() +
+                        ".com/TruongDHGiaothongvantaiTPHCM"
+                  }
+                >
+                  {n}
+                </a>
+              ))}
+            </div>
+            <a href="#top" className="row mt-6">
+              <ArrowUp size={16} />
+              Quay về đầu trang
+            </a>
+          </div>
+        </div>
+        <div className="border-t border-white/25 pt-5 mt-8 text-xs">
+          Bản thiết kế minh họa trang chủ UTH · Website chính thức của trường
+          tại{" "}
+          <a className="underline" href="https://ut.edu.vn/">
+            ut.edu.vn
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+export default function Home() {
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <div className="wrap pad grid gap-8 lg:grid-cols-12">
+          <Feed />
+          <Feed notice />
+        </div>
+        <Services />
+        <Directory />
+      </main>
+      <Footer />
+    </>
+  );
+}
