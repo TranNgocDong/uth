@@ -1,4 +1,5 @@
 "use client";
+import { FaFacebook, FaYoutube, FaRss } from "react-icons/fa6";
 import { useState, useRef, useEffect } from "react";
 import {
   ArrowRight,
@@ -14,6 +15,7 @@ import {
   ExternalLink,
   Phone,
   Mail,
+  MapPin,
   Globe,
 } from "lucide-react";
 import {
@@ -60,7 +62,8 @@ function Logo({ footer = false }) {
       >
         <div
           className={
-            "display text-xs md:text-[17px] " + (footer ? "" : "text-brand")
+            "display text-xs md:text-[17px] " +
+            (footer ? "text-balance" : "text-brand")
           }
         >
           {name}
@@ -495,6 +498,9 @@ function Feed({ notice = false }) {
 }
 function Services() {
   const [filter, set] = useState(0);
+  const visible = services.filter(
+    ([, , , group]) => !filter || group === filter,
+  );
   return (
     <section id="services" className="bg-brand text-white pad">
       <div className="wrap">
@@ -507,7 +513,7 @@ function Services() {
             Kết nối trực tiếp đến hệ thống đào tạo, tra cứu văn bằng và dịch vụ
             sinh viên UTH.
           </p>
-          <div className="row flex-wrap bg-sea p-1 rounded-2xl md:rounded-full text-xs">
+          <div className="grid grid-cols-2 w-full sm:w-auto sm:flex gap-1 bg-sea p-1 rounded-2xl sm:rounded-full text-xs">
             {[
               "Tất cả (14)",
               "Sinh viên",
@@ -525,57 +531,73 @@ function Services() {
             ))}
           </div>
         </div>
-        <div className="grid lg:grid-cols-4 gap-6 items-center">
-          <div className="lg:col-span-3 grid sm:grid-cols-6 gap-3">
-            {services.map(([n, url, Icon, group], k) =>
-              filter && filter !== group ? null : (
-                <a
-                  key={n}
-                  href={url}
-                  className={
-                    "service-item between p-3 rounded-full font-semibold " +
-                    (k < 2 ? "sm:col-span-3 bg-sea" : "sm:col-span-2 bg-sea")
-                  }
-                >
-                  <div className="row">
-                    <span className="p-2 rounded-full bg-brand text-white">
-                      <Icon size={k < 2 ? 21 : 16} />
-                    </span>
-                    <span className={k < 2 ? "text-base" : ""}>
-                      {n}
-                      {k < 2 && (
-                        <small className="block text-xs font-normal">
-                          {k
-                            ? "Đại học & Sau đại học"
-                            : "Đăng ký học phần & học phí"}
-                        </small>
-                      )}
-                    </span>
-                  </div>
-                  <ArrowUpRight size={16} />
-                </a>
-              ),
-            )}
+        <div className="grid lg:grid-cols-4 gap-6">
+          <div className="lg:col-span-3 grid sm:grid-cols-6 auto-rows-fr gap-3">
+            {visible.map(([n, url, Icon], k) => (
+              <a
+                key={n}
+                href={url}
+                className={
+                  "service-item between min-h-16 px-3 py-2 rounded-full font-semibold bg-sea " +
+                  (visible.length === 4 || k < 2
+                    ? "sm:col-span-3"
+                    : "sm:col-span-2")
+                }
+              >
+                <div className="row">
+                  <span className="p-2 rounded-full bg-brand text-white">
+                    <Icon size={20} />
+                  </span>
+                  <span>
+                    {n}
+                    {!filter && k < 2 && (
+                      <small className="block text-xs font-normal">
+                        {k
+                          ? "Đại học & Sau đại học"
+                          : "Đăng ký học phần & học phí"}
+                      </small>
+                    )}
+                  </span>
+                </div>
+                <ArrowUpRight size={16} />
+              </a>
+            ))}
           </div>
           <a
             href={app}
-            className="panel p-5 text-center text-brand max-w-sm mx-auto w-full"
+            className={
+              "panel text-center text-brand mx-auto w-full flex items-center justify-center " +
+              (filter ? "gap-3 p-3 max-w-sm" : "flex-col p-5 max-w-sm")
+            }
           >
-            <b className="text-muted text-xs uppercase">APP UTH Di động</b>
+            {!filter && (
+              <b className="text-muted text-xs uppercase">APP UTH Di động</b>
+            )}
             <img
               src="/app.svg"
               width="156"
               height="156"
-              className="mx-auto my-2"
+              className={filter ? "w-28 max-w-[48%] h-auto" : "mx-auto my-2"}
               alt="QR tải ứng dụng UTH"
             />
-            <h3 className="text-lg">Mã QR ứng dụng UTH</h3>
-            <p className="text-muted mt-2 mb-4 text-sm">
-              Quét mã để cài đặt APP UTH trên điện thoại
-            </p>
-            <span className="pill bg-brand text-white">
-              Tải trực tiếp APP UTH <ArrowRight size={16} />
-            </span>
+            <div>
+              <h3 className={filter ? "text-base mb-2" : "text-lg"}>
+                {filter ? "APP UTH" : "Mã QR ứng dụng UTH"}
+              </h3>
+              {!filter && (
+                <p className="text-muted mt-2 mb-4 text-sm">
+                  Quét mã để cài đặt APP UTH trên điện thoại
+                </p>
+              )}
+              <span
+                className={
+                  "pill bg-brand text-white " + (filter ? "text-xs !px-3" : "")
+                }
+              >
+                {filter ? "Tải app" : "Tải trực tiếp APP UTH"}{" "}
+                <ArrowRight size={16} />
+              </span>
+            </div>
           </a>
         </div>
       </div>
@@ -693,6 +715,19 @@ function Directory() {
     </>
   );
 }
+const socialLinks = [
+  [
+    "Facebook",
+    FaFacebook,
+    "https://www.facebook.com/TruongDHGiaothongvantaiTPHCM",
+  ],
+  [
+    "YouTube",
+    FaYoutube,
+    "https://www.youtube.com/TruongDHGiaothongvantaiTPHCM",
+  ],
+  ["RSS", FaRss, links[57][1]],
+];
 function Footer() {
   return (
     <footer className="bg-brand text-white">
@@ -730,27 +765,24 @@ function Footer() {
           <div className="lg:col-span-4">
             <h3 className="text-lg mb-4">ĐỊA CHỈ CÁC CƠ SỞ</h3>
             {addresses.map((n) => (
-              <p key={n} className="mb-2">
+              <p key={n} className="flex items-start gap-2 mb-3">
+                <MapPin size={16} className="mt-1" aria-hidden="true" />
                 {n}
               </p>
             ))}
           </div>
           <div className="lg:col-span-3">
             <h3 className="text-lg mb-4">KẾT NỐI VỚI UTH</h3>
-            <div className="row flex-wrap text-xs">
-              {["Facebook", "YouTube", "RSS"].map((n, k) => (
+            <div className="grid gap-2 max-w-sm">
+              {socialLinks.map(([n, Icon, url]) => (
                 <a
                   key={n}
-                  className="pill border border-blue-300 hover:bg-sea"
-                  href={
-                    k === 2
-                      ? links[57][1]
-                      : "https://www." +
-                        n.toLowerCase() +
-                        ".com/TruongDHGiaothongvantaiTPHCM"
-                  }
+                  className="pill border border-white/35 !justify-start min-h-12"
+                  href={url}
                 >
+                  <Icon size={20} aria-hidden="true" />
                   {n}
+                  <ArrowUpRight size={16} className="ml-auto" />
                 </a>
               ))}
             </div>
