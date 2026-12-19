@@ -1,4 +1,5 @@
 "use client";
+import AutoScroll from "embla-carousel-auto-scroll";
 import useEmblaCarousel from "embla-carousel-react";
 import archive from "./archive.json";
 import { FaFacebook, FaYoutube, FaRss } from "react-icons/fa6";
@@ -320,7 +321,7 @@ function Arrows({ change, label, children }) {
     </div>
   );
 }
-function useSlidePause(pauseOnHover = true) {
+function useSlidePause() {
   const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
   const [touching, setTouching] = useState(false);
@@ -336,7 +337,7 @@ function useSlidePause(pauseOnHover = true) {
     hover || focus || touching || reduced,
     {
       onPointerEnter: (e) =>
-        setHover(pauseOnHover && e.pointerType === "mouse"),
+        setHover(e.pointerType === "mouse"),
       onPointerLeave: () => setHover(false),
       onFocus: (e) => setFocus(e.target.matches(":focus-visible")),
       onBlur: () => setFocus(false),
@@ -667,40 +668,38 @@ function DirectoryLogo({ id, large = false }) {
   );
 }
 function Directory() {
-  const [strip, carousel] = useEmblaCarousel({ loop: true, align: "start" });
+  const [strip, carousel] = useEmblaCarousel(
+    { loop: true, align: "start" },
+    [
+      AutoScroll({
+        speed: 0.5,
+        startDelay: 0,
+        stopOnInteraction: false,
+        breakpoints: { "(prefers-reduced-motion: reduce)": { active: false } },
+      }),
+    ],
+  );
   const [tab, set] = useState(0);
-  const [paused, pauseEvents] = useSlidePause(false);
-  useEffect(() => {
-    if (!carousel || paused) return;
-    const advance = () => {
-      const rect = carousel.rootNode().getBoundingClientRect();
-      if (!document.hidden && rect.top < window.innerHeight && rect.bottom > 0)
-        carousel.scrollNext();
-    };
-    let timer = setInterval(advance, 3000);
-    const restart = () => {
-      clearInterval(timer);
-      timer = setInterval(advance, 3000);
-    };
-    carousel.on("select", restart);
-    return () => {
-      carousel.off("select", restart);
-      clearInterval(timer);
-    };
-  }, [carousel, paused]);
   function shift(direction) {
-    const instant = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (direction > 0) carousel?.scrollNext(instant);
-    else carousel?.scrollPrev(instant);
+    if (!carousel) return;
+    const motion = carousel.plugins().autoScroll;
+    const instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!instant && motion.isPlaying()) {
+      motion.stop();
+      const resume = () => {
+        carousel.off("settle", resume);
+        motion.play();
+      };
+      carousel.on("settle", resume);
+    }
+    if (direction > 0) carousel.scrollNext(instant);
+    else carousel.scrollPrev(instant);
   }
   return (
     <>
       <section
         className="bg-white py-9 border-b border-line"
         aria-label="Đơn vị và tổ chức"
-        {...pauseEvents}
       >
         <div className="wrap">
           <div className="between mb-5">
