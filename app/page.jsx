@@ -319,7 +319,7 @@ function Arrows({ change, label, children }) {
     </div>
   );
 }
-function useSlidePause() {
+function useSlidePause(pauseOnHover = true) {
   const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
   const [touching, setTouching] = useState(false);
@@ -334,7 +334,7 @@ function useSlidePause() {
   return [
     hover || focus || touching || reduced,
     {
-      onPointerEnter: (e) => setHover(e.pointerType === "mouse"),
+      onPointerEnter: (e) => setHover(pauseOnHover && e.pointerType === "mouse"),
       onPointerLeave: () => setHover(false),
       onFocus: (e) => setFocus(e.target.matches(":focus-visible")),
       onBlur: () => setFocus(false),
@@ -667,7 +667,8 @@ function DirectoryLogo({ id, large = false }) {
 function Directory() {
   const strip = useRef(null),
     [tab, set] = useState(0);
-  const [paused, pauseEvents] = useSlidePause();
+  const [paused, pauseEvents] = useSlidePause(false);
+  const [manualStep, setManualStep] = useState(0);
   useEffect(() => {
     if (paused) return;
     const timer = setInterval(() => {
@@ -678,9 +679,9 @@ function Directory() {
         el.getBoundingClientRect().bottom > 0
       )
         shift(1);
-    }, 5500);
+    }, 3000);
     return () => clearInterval(timer);
-  }, [paused]);
+  }, [paused, manualStep]);
   function shift(d) {
     const el = strip.current,
       max = el.scrollWidth - el.clientWidth;
@@ -707,7 +708,13 @@ function Directory() {
           <div className="between mb-5">
             <h2>Liên kết đơn vị và tổ chức</h2>
             <div className="row text-brand">
-              <Arrows label="Tổ chức" change={shift} />
+              <Arrows
+                label="Tổ chức"
+                change={(direction) => {
+                  shift(direction);
+                  setManualStep((step) => step + 1);
+                }}
+              />
             </div>
           </div>
           <div
