@@ -46,7 +46,11 @@ const clean = (s) =>
 function Logo({ footer = false }) {
   return (
     <a
-      className={footer ? "flex flex-col items-start gap-4" : "row !gap-4"}
+      className={
+        footer
+          ? "flex flex-col items-start sm:flex-row sm:items-center gap-4 sm:gap-6 w-fit"
+          : "row !gap-4"
+      }
       href="#top"
       aria-label={name}
     >
@@ -57,7 +61,7 @@ function Logo({ footer = false }) {
         height="390"
         className={
           footer
-            ? "w-56 bg-white px-2 py-2 rounded-md"
+            ? "w-56 max-w-full shrink-0 bg-white px-2 py-2 rounded-md"
             : "w-48 max-w-full shrink-0 sm:w-40 xl:w-52 h-auto"
         }
       />
@@ -67,11 +71,21 @@ function Logo({ footer = false }) {
         <div
           className={
             "display text-xs md:text-[17px] " +
-            (footer ? "text-balance" : "text-brand")
+            (footer ? "footer-name" : "text-brand")
           }
         >
-          {name}
+          {footer ? (
+            <>
+              TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI{" "}
+              <span>THÀNH PHỐ HỒ CHÍ MINH</span>
+            </>
+          ) : (
+            name
+          )}
         </div>
+        {footer && (
+          <p className="mt-1.5 font-normal text-white text-balance">{motto}</p>
+        )}
       </div>
     </a>
   );
@@ -858,48 +872,54 @@ function Footer() {
   return (
     <footer className="bg-brand text-white">
       <div className="wrap pt-10 pb-6">
-        <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-5">
+        <div className="grid footer-grid gap-8">
+          <div className="footer-brand border-b border-white/25 pb-6">
             <Logo footer />
-            <p className="my-5">{motto}</p>
-            {[
-              "Tuyển sinh|028 3512 8986",
-              "Phòng Đào tạo|028 3899 2862",
-              "Văn thư|028 3899 1373",
-            ].map((x) => {
-              const [n, t] = x.split("|");
-              return (
-                <a
-                  key={n}
-                  className="row mb-2"
-                  href={"tel:" + t.replaceAll(" ", "")}
-                >
-                  <Phone size={15} />
-                  {n}: {t}
-                </a>
-              );
-            })}
-            <a className="row mb-2" href="mailto:uth-hcmc@ut.edu.vn">
-              <Mail size={15} />
-              uth-hcmc@ut.edu.vn
-            </a>
-            <a className="row" href="https://ut.edu.vn/">
-              <Globe size={15} />
-              ut.edu.vn
-            </a>
           </div>
-          <div className="lg:col-span-4">
-            <h3 className="text-lg mb-4">ĐỊA CHỈ CÁC CƠ SỞ</h3>
-            {addresses.map((n) => (
-              <p key={n} className="flex items-start gap-2 mb-3">
-                <MapPin size={16} className="mt-1" aria-hidden="true" />
-                {n}
-              </p>
-            ))}
+          <div className="footer-column">
+            <h3 className="text-lg">THÔNG TIN LIÊN HỆ</h3>
+            <div className="footer-list">
+              {[
+                "Tuyển sinh|028 3512 8986",
+                "Phòng Đào tạo|028 3899 2862",
+                "Văn thư|028 3899 1373",
+              ].map((x) => {
+                const [n, t] = x.split("|");
+                return (
+                  <a
+                    key={n}
+                    className="row"
+                    href={"tel:" + t.replaceAll(" ", "")}
+                  >
+                    <Phone size={15} />
+                    {n}: {t}
+                  </a>
+                );
+              })}
+              <a className="row" href="mailto:uth-hcmc@ut.edu.vn">
+                <Mail size={15} />
+                uth-hcmc@ut.edu.vn
+              </a>
+              <a className="row" href="https://ut.edu.vn/">
+                <Globe size={15} />
+                ut.edu.vn
+              </a>
+            </div>
           </div>
-          <div className="lg:col-span-3">
-            <h3 className="text-lg mb-4">KẾT NỐI VỚI UTH</h3>
-            <div className="grid gap-2 max-w-sm">
+          <div className="footer-column">
+            <h3 className="text-lg">ĐỊA CHỈ CÁC CƠ SỞ</h3>
+            <div className="footer-list">
+              {addresses.map((n) => (
+                <p key={n} className="flex items-start gap-2">
+                  <MapPin size={16} className="mt-1" aria-hidden="true" />
+                  <span className="text-pretty">{n}</span>
+                </p>
+              ))}
+            </div>
+          </div>
+          <div className="footer-column">
+            <h3 className="text-lg">KẾT NỐI VỚI UTH</h3>
+            <div className="footer-list footer-social">
               {socialLinks.map(([n, Icon, url]) => (
                 <a
                   key={n}
