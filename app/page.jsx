@@ -5,8 +5,6 @@ import {
   ArrowUp,
   ArrowUpRight,
   ChevronDown,
-  Pause,
-  Play,
   ChevronLeft,
   ChevronRight,
   Search,
@@ -311,23 +309,44 @@ function Arrows({ change, label, children }) {
     </div>
   );
 }
+function useSlidePause() {
+  const [hover, setHover] = useState(false);
+  const [focus, setFocus] = useState(false);
+  const [touching, setTouching] = useState(false);
+  const [reduced, setReduced] = useState(true);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+  return [
+    hover || focus || touching || reduced,
+    {
+      onPointerEnter: (e) => setHover(e.pointerType === "mouse"),
+      onPointerLeave: () => setHover(false),
+      onFocus: (e) => setFocus(e.target.matches(":focus-visible")),
+      onBlur: () => setFocus(false),
+      onTouchStartCapture: () => setTouching(true),
+      onTouchEndCapture: () => setTouching(false),
+      onTouchCancelCapture: () => setTouching(false),
+    },
+  ];
+}
+
 function Hero() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [hover, setHover] = useState(false);
+  const [paused, pauseEvents] = useSlidePause();
   const touch = useRef(null);
   useEffect(() => {
-    setPaused(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
-  useEffect(() => {
-    if (paused || hover) return;
+    if (paused) return;
     const timer = setInterval(() => {
       if (!document.hidden) setIndex((i) => (i + 1) % slides.length);
     }, 8000);
     return () => clearInterval(timer);
-  }, [paused, hover]);
+  }, [paused]);
   function choose(i) {
-    setPaused(true);
     setIndex((i + slides.length) % slides.length);
   }
   return (
@@ -335,8 +354,7 @@ function Hero() {
       <h1 className="sr-only">{name}</h1>
       <div
         className="max-w-7xl mx-auto md:px-6 md:py-5"
-        onMouseEnter={() => setHover(true)}
-        onMouseLeave={() => setHover(false)}
+        {...pauseEvents}
         onTouchStart={(e) => {
           touch.current = e.touches[0].clientX;
         }}
@@ -372,33 +390,6 @@ function Hero() {
               {dir < 0 ? <ChevronLeft /> : <ChevronRight />}
             </button>
           ))}
-        </div>
-        <div className="flex items-center justify-center gap-2 py-1 md:pt-3 md:pb-0">
-          {slides.map((slide, i) => (
-            <button
-              key={slide.img}
-              aria-label={slide.title}
-              aria-pressed={index === i}
-              onClick={() => choose(i)}
-              className="slide-dot py-3 px-1"
-            >
-              <span
-                className={
-                  "block rounded-full h-1.5 " +
-                  (index === i ? "w-7 bg-white" : "w-3 bg-white/40")
-                }
-              />
-            </button>
-          ))}
-          <button
-            aria-label={
-              paused ? "Tiếp tục trình chiếu" : "Tạm dừng trình chiếu"
-            }
-            className="pager ml-2"
-            onClick={() => setPaused(!paused)}
-          >
-            {paused ? <Play size={15} /> : <Pause size={15} />}
-          </button>
         </div>
       </div>
     </section>
@@ -601,13 +592,9 @@ function DirectoryLogo({ id, large = false }) {
 function Directory() {
   const strip = useRef(null),
     [tab, set] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [hovering, setHovering] = useState(false);
+  const [paused, pauseEvents] = useSlidePause();
   useEffect(() => {
-    setPaused(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
-  useEffect(() => {
-    if (paused || hovering) return;
+    if (paused) return;
     const timer = setInterval(() => {
       const el = strip.current;
       if (
@@ -618,7 +605,7 @@ function Directory() {
         shift(1);
     }, 5500);
     return () => clearInterval(timer);
-  }, [paused, hovering]);
+  }, [paused]);
   function shift(d) {
     const el = strip.current,
       max = el.scrollWidth - el.clientWidth;
@@ -639,35 +626,17 @@ function Directory() {
       <section
         className="bg-white py-9 border-b border-line"
         aria-label="Đơn vị và tổ chức"
+        {...pauseEvents}
       >
         <div className="wrap">
           <div className="between mb-5">
             <h2>Liên kết đơn vị và tổ chức</h2>
             <div className="row text-brand">
-              <button
-                className="pager"
-                onClick={() => setPaused(!paused)}
-                aria-label={
-                  paused ? "Tiếp tục trượt logo" : "Tạm dừng trượt logo"
-                }
-              >
-                {paused ? <Play size={14} /> : <Pause size={14} />}
-              </button>
-              <Arrows
-                label="Tổ chức"
-                change={(d) => {
-                  setPaused(true);
-                  shift(d);
-                }}
-              />
+              <Arrows label="Tổ chức" change={shift} />
             </div>
           </div>
           <div
             ref={strip}
-            onMouseEnter={() => setHovering(true)}
-            onMouseLeave={() => setHovering(false)}
-            onFocus={() => setPaused(true)}
-            onTouchStart={() => setPaused(true)}
             className="flex gap-4 overflow-auto snap-x snap-mandatory scroll-px-1 p-1 [scrollbar-width:none]"
           >
             {orgs.map(([n, sub, url, id]) => (

@@ -95,7 +95,6 @@
   background: #e3eeff;
   color: var(--color-brand);
 }
-.slide-dot span,
 .panel :is(.pill, .link, b) {
   transition:
     color 0.15s,
@@ -125,13 +124,6 @@ main > section:first-child a {
     color: #122c50;
   }
 }
-.slide-dot {
-  @variant engaged {
-    span {
-      background: var(--color-apricot);
-    }
-  }
-}
 .nav-action,
 .directory-tab,
 a.link {
@@ -159,7 +151,6 @@ a.panel {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .slide-dot span,
   .panel :is(.pill, .link, b) {
     transition: none;
   }
@@ -194,9 +185,6 @@ html[data-theme="teal"] {
   .service-filter[aria-pressed="true"] {
     background: var(--color-apricot);
     color: #102529;
-  }
-  .slide-dot[aria-pressed="true"] span {
-    background: var(--color-apricot);
   }
   .service-filter[aria-pressed="true"] {
     @variant engaged {
