@@ -1,4 +1,5 @@
 "use client";
+import archive from "./archive.json";
 import { FaFacebook, FaYoutube, FaRss } from "react-icons/fa6";
 import { useState, useRef, useEffect } from "react";
 import {
@@ -114,14 +115,20 @@ function Header() {
     toggle(false);
     query("");
   };
-  const results = [...services, ...links].filter(
-    ([n, u], i, a) =>
-      clean(n).includes(clean(q.trim())) &&
-      a.findIndex(([k, v]) => v === u) === i,
-  );
+  const results = q.trim()
+    ? [...services, ...links, ...archive.news, ...archive.notices].filter(
+        ([n, u], i, a) =>
+          clean(n).includes(clean(q.trim())) &&
+          a.findIndex(([k, v]) => v === u) === i,
+      )
+    : [];
   return (
     <>
-      <div id="top" tabIndex={-1} className="bg-brand text-white text-xs font-semibold outline-none">
+      <div
+        id="top"
+        tabIndex={-1}
+        className="bg-brand text-white text-xs font-semibold outline-none"
+      >
         <div className="wrap between py-2">
           <span className="hidden md:block">{motto}</span>
           <div className="row !gap-4 max-md:w-full max-md:justify-between">
@@ -404,44 +411,71 @@ const news = [
   [62, 2, "Hàng hải", "16/12"],
   [64, 3, "Nghiên cứu", "14/12"],
 ];
+const moreNews = [links[63], ...archive.news];
+const notices = [...links.slice(66, 73), ...archive.notices];
+const noticeDates = ["18/12", "11/12", "06/12", "27/11", "23/11", "21/11"];
+
 function Feed({ notice = false }) {
   const [page, set] = useState(0);
+  const title = notice ? "Thông báo mới" : "Tin tức – Sự kiện";
+  const featuredPages = Math.ceil(news.length / 2);
+  const pages = notice
+    ? Math.ceil(notices.length / 3)
+    : featuredPages + Math.ceil(moreNews.length / 5);
+  const start = (page - featuredPages) * 5;
   return (
-    <section className={notice ? "lg:col-span-5" : "lg:col-span-7"}>
+    <section
+      id={notice ? "thong-bao" : "tin-tuc"}
+      aria-label={title}
+      className={notice ? "lg:col-span-5" : "lg:col-span-7"}
+    >
       <div className="between mb-5 flex-wrap">
-        <h2>{notice ? "Thông báo mới" : "Tin tức – Sự kiện"}</h2>
+        <h2>{title}</h2>
         <div className="row text-xs">
-          {[0, 1].map((k) => (
-            <button
-              className={
-                "page-btn rounded size-7 " +
-                (page === k ? "bg-brand text-white" : "panel")
-              }
-              aria-pressed={page === k}
-              onClick={() => set(k)}
-              key={k}
-            >
-              {k + 1}
-            </button>
-          ))}
+          <button
+            className="pager text-brand disabled:opacity-35 disabled:cursor-default"
+            aria-label={title + " trang trước"}
+            disabled={!page}
+            onClick={() => set(page - 1)}
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <select
+            className="panel px-2 h-8 text-brand font-semibold cursor-pointer"
+            aria-label={"Chọn trang " + title}
+            value={page}
+            onChange={(e) => set(Number(e.target.value))}
+          >
+            {Array.from({ length: pages }, (_, k) => (
+              <option key={k} value={k}>
+                {k + 1} / {pages}
+              </option>
+            ))}
+          </select>
+          <button
+            className="pager text-brand disabled:opacity-35 disabled:cursor-default"
+            aria-label={title + " trang sau"}
+            disabled={page === pages - 1}
+            onClick={() => set(page + 1)}
+          >
+            <ChevronRight size={16} />
+          </button>
           <a className="link row ml-2" href={links[notice ? 73 : 65][1]}>
             Xem thêm <ArrowRight size={14} />
           </a>
         </div>
       </div>
+      <span className="sr-only" aria-live="polite">
+        {title}, trang {page + 1} trên {pages}
+      </span>
       {notice ? (
         <div className="grid gap-3">
-          {links.slice(66 + 3 * page, 69 + 3 * page).map(([n, u], i) => (
+          {notices.slice(3 * page, 3 * page + 3).map(([n, u], i) => (
             <a key={u} href={u} className="panel p-4 hover:border-brand">
               <div className="between">
-                <time className="meta">
-                  {
-                    ["18/12", "11/12", "06/12", "27/11", "23/11", "21/11"][
-                      3 * page + i
-                    ]
-                  }
-                  /2026
-                </time>
+                {noticeDates[page * 3 + i] && (
+                  <time className="meta">{noticeDates[page * 3 + i]}/2026</time>
+                )}
                 <span className="text-xs px-2 bg-mist rounded text-brand">
                   Thông báo
                 </span>
@@ -453,6 +487,25 @@ function Feed({ notice = false }) {
                   : "Xem chi tiết"}
                 <ArrowRight size={14} />
               </span>
+            </a>
+          ))}
+        </div>
+      ) : page >= featuredPages ? (
+        <div className="grid gap-3">
+          {moreNews.slice(start, start + 5).map(([headline, url], i) => (
+            <a
+              href={url}
+              key={url}
+              className="panel flex items-center gap-3 p-4 hover:border-brand"
+            >
+              <span
+                className="grid place-items-center shrink-0 size-9 rounded-full bg-mist text-brand font-bold text-sm"
+                aria-hidden="true"
+              >
+                {String(news.length + start + i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="text-base">{headline}</h3>
+              <ArrowUpRight size={18} className="ml-auto text-brand" />
             </a>
           ))}
         </div>
@@ -823,7 +876,10 @@ function BackToTop() {
       className="group fixed z-20 right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-6 grid size-12 place-items-center rounded-full border-2 border-white/80 bg-brand text-white shadow-md hover:bg-[#ffb478] hover:text-[#102529]"
     >
       <ArrowUp size={24} strokeWidth={2.5} aria-hidden="true" />
-      <span aria-hidden="true" className="pointer-events-none absolute right-full mr-2 whitespace-nowrap rounded-md bg-brand px-3 py-2 text-xs text-white opacity-0 transition-opacity md:group-hover:opacity-100 group-focus-visible:opacity-100">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-full mr-2 whitespace-nowrap rounded-md bg-brand px-3 py-2 text-xs text-white opacity-0 transition-opacity md:group-hover:opacity-100 group-focus-visible:opacity-100"
+      >
         Quay về đầu trang
       </span>
     </button>
