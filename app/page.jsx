@@ -820,7 +820,7 @@ function BackToTop() {
         document.getElementById("top")?.focus({ preventScroll: true });
         window.scrollTo({ top: 0 });
       }}
-      className="group fixed z-20 right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-6 grid size-12 place-items-center rounded-full border-2 border-white bg-apricot text-[#102529] shadow-md hover:bg-[#ffb478] focus-visible:outline-brand"
+      className="group fixed z-20 right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-6 grid size-12 place-items-center rounded-full border-2 border-white/80 bg-brand text-white shadow-md hover:bg-[#ffb478] hover:text-[#102529]"
     >
       <ArrowUp size={24} strokeWidth={2.5} aria-hidden="true" />
       <span aria-hidden="true" className="pointer-events-none absolute right-full mr-2 whitespace-nowrap rounded-md bg-brand px-3 py-2 text-xs text-white opacity-0 transition-opacity md:group-hover:opacity-100 group-focus-visible:opacity-100">
