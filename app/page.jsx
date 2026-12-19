@@ -121,7 +121,7 @@ function Header() {
   );
   return (
     <>
-      <div id="top" className="bg-brand text-white text-xs font-semibold">
+      <div id="top" tabIndex={-1} className="bg-brand text-white text-xs font-semibold outline-none">
         <div className="wrap between py-2">
           <span className="hidden md:block">{motto}</span>
           <div className="row !gap-4 max-md:w-full max-md:justify-between">
@@ -786,10 +786,6 @@ function Footer() {
                 </a>
               ))}
             </div>
-            <a href="#top" className="row mt-6">
-              <ArrowUp size={16} />
-              Quay về đầu trang
-            </a>
           </div>
         </div>
         <div className="border-t border-white/25 pt-5 mt-8 text-xs">
@@ -803,6 +799,37 @@ function Footer() {
     </footer>
   );
 }
+
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY > 400);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <button
+      type="button"
+      aria-label="Quay về đầu trang"
+      onClick={() => {
+        document.getElementById("top")?.focus({ preventScroll: true });
+        window.scrollTo({ top: 0 });
+      }}
+      className="group fixed z-20 right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-6 grid size-12 place-items-center rounded-full border-2 border-white bg-apricot text-[#102529] shadow-md hover:bg-[#ffb478] focus-visible:outline-brand"
+    >
+      <ArrowUp size={24} strokeWidth={2.5} aria-hidden="true" />
+      <span aria-hidden="true" className="pointer-events-none absolute right-full mr-2 whitespace-nowrap rounded-md bg-brand px-3 py-2 text-xs text-white opacity-0 transition-opacity md:group-hover:opacity-100 group-focus-visible:opacity-100">
+        Quay về đầu trang
+      </span>
+    </button>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -817,6 +844,7 @@ export default function Home() {
         <Directory />
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }
