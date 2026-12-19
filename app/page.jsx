@@ -1,4 +1,5 @@
 "use client";
+import useEmblaCarousel from "embla-carousel-react";
 import archive from "./archive.json";
 import { FaFacebook, FaYoutube, FaRss } from "react-icons/fa6";
 import { useState, useRef, useEffect } from "react";
@@ -334,7 +335,8 @@ function useSlidePause(pauseOnHover = true) {
   return [
     hover || focus || touching || reduced,
     {
-      onPointerEnter: (e) => setHover(pauseOnHover && e.pointerType === "mouse"),
+      onPointerEnter: (e) =>
+        setHover(pauseOnHover && e.pointerType === "mouse"),
       onPointerLeave: () => setHover(false),
       onFocus: (e) => setFocus(e.target.matches(":focus-visible")),
       onBlur: () => setFocus(false),
@@ -665,37 +667,33 @@ function DirectoryLogo({ id, large = false }) {
   );
 }
 function Directory() {
-  const strip = useRef(null),
-    [tab, set] = useState(0);
+  const [strip, carousel] = useEmblaCarousel({ loop: true, align: "start" });
+  const [tab, set] = useState(0);
   const [paused, pauseEvents] = useSlidePause(false);
-  const [manualStep, setManualStep] = useState(0);
   useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(() => {
-      const el = strip.current;
-      if (
-        !document.hidden &&
-        el?.getBoundingClientRect().top < window.innerHeight &&
-        el.getBoundingClientRect().bottom > 0
-      )
-        shift(1);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, [paused, manualStep]);
-  function shift(d) {
-    const el = strip.current,
-      max = el.scrollWidth - el.clientWidth;
-    el.scrollTo({
-      left:
-        d > 0 && el.scrollLeft >= max - 2
-          ? 0
-          : d < 0 && el.scrollLeft <= 5
-            ? max
-            : el.scrollLeft + d * (el.firstChild.offsetWidth + 16),
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
+    if (!carousel || paused) return;
+    const advance = () => {
+      const rect = carousel.rootNode().getBoundingClientRect();
+      if (!document.hidden && rect.top < window.innerHeight && rect.bottom > 0)
+        carousel.scrollNext();
+    };
+    let timer = setInterval(advance, 3000);
+    const restart = () => {
+      clearInterval(timer);
+      timer = setInterval(advance, 3000);
+    };
+    carousel.on("select", restart);
+    return () => {
+      carousel.off("select", restart);
+      clearInterval(timer);
+    };
+  }, [carousel, paused]);
+  function shift(direction) {
+    const instant = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (direction > 0) carousel?.scrollNext(instant);
+    else carousel?.scrollPrev(instant);
   }
   return (
     <>
@@ -708,34 +706,29 @@ function Directory() {
           <div className="between mb-5">
             <h2>Liên kết đơn vị và tổ chức</h2>
             <div className="row text-brand">
-              <Arrows
-                label="Tổ chức"
-                change={(direction) => {
-                  shift(direction);
-                  setManualStep((step) => step + 1);
-                }}
-              />
+              <Arrows label="Tổ chức" change={shift} />
             </div>
           </div>
-          <div
-            ref={strip}
-            className="flex gap-4 overflow-auto snap-x snap-mandatory scroll-px-1 p-1 [scrollbar-width:none]"
-          >
-            {orgs.map(([n, sub, url, id]) => (
-              <a
-                href={url}
-                key={n}
-                className="panel relative text-center snap-start shrink-0 w-[80%] sm:w-[calc(50%_-_8px)] lg:w-[calc(25%_-_12px)] p-5"
-              >
-                <ExternalLink
-                  className="absolute top-3 right-3 text-muted"
-                  size={14}
-                />
-                <DirectoryLogo id={id} large />
-                <div className="text-brand text-base font-bold">{n}</div>
-                <p className="mt-1 text-muted text-sm">{sub}</p>
-              </a>
-            ))}
+          <div className="p-1">
+            <div ref={strip} className="overflow-hidden">
+              <div className="flex touch-pan-y gap-4 py-1">
+                {orgs.map(([n, sub, url, id]) => (
+                  <a
+                    href={url}
+                    key={n}
+                    className="panel relative text-center last:mr-4 focus-visible:-outline-offset-4 shrink-0 w-[80%] sm:w-[calc(50%_-_8px)] lg:w-[calc(25%_-_12px)] p-5"
+                  >
+                    <ExternalLink
+                      className="absolute top-3 right-3 text-muted"
+                      size={14}
+                    />
+                    <DirectoryLogo id={id} large />
+                    <div className="text-brand text-base font-bold">{n}</div>
+                    <p className="mt-1 text-muted text-sm">{sub}</p>
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
