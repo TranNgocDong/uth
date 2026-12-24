@@ -190,6 +190,7 @@ const mobileTopics = [
   ...topics.slice(0, 3),
   ["04", "Đào tạo và công nghệ"],
   ["06", "Quốc tế và sinh viên"],
+  topics[7],
   topics[8],
 ];
 function StoryMenu({ mobile, active }) {

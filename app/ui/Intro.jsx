@@ -1,3 +1,4 @@
+import CampusTour from "./CampusTour";
 import { History } from "./History";
 import { Brand } from "./Brand";
 import {
@@ -316,6 +317,7 @@ export function DesktopIntro() {
                 ha ở xã Bình An, Đồng Nai, dành cho các ngành như cơ khí ô tô,
                 logistics và đường sắt tốc độ cao.
               </p>
+              <CampusTour />
             </div>
           </article>
 
@@ -484,7 +486,7 @@ export function MobileIntro() {
             </div>
             <div className="story-copy contents">
               <span className="font-mono text-mono-md text-accent">
-                QUỐC TẾ, SINH VIÊN &amp; 6 CƠ SỞ
+                QUỐC TẾ &amp; SINH VIÊN
               </span>
               <h2 className="font-headline text-headline-lg-mobile">
                 Ngày hội bóng đá sinh viên
@@ -493,6 +495,30 @@ export function MobileIntro() {
                 Trên sân bóng số 70 Tô Ký, 24 đội với 360 cầu thủ đã góp mặt tại
                 Giải bóng đá sinh viên UTH 2026.
               </p>
+            </div>
+          </article>
+          <article className="flex flex-col gap-gutter-sm" id="m-topic-08">
+            <div className="story-photo contents">
+              <img
+                alt="Mặt tiền giảng đường Trường Đại học Giao thông vận tải TP.HCM"
+                className="w-full h-44 object-cover rounded-xl border border-light-on-primary/20"
+                decoding="async"
+                loading="lazy"
+                src="/uth/2.webp"
+              />
+            </div>
+            <div className="story-copy contents">
+              <span className="font-mono text-mono-md text-accent">
+                CƠ SỞ VẬT CHẤT
+              </span>
+              <h2 className="font-headline text-headline-lg-mobile">
+                Hệ thống 6 cơ sở TP.HCM &amp; Đồng Nai
+              </h2>
+              <p className="font-body text-body-md text-light-on-primary/80">
+                Từ năm giảng đường tại TP.HCM đến khu thực hành rộng 20 ha ở xã
+                Bình An, Đồng Nai.
+              </p>
+              <CampusTour />
             </div>
           </article>
           <article

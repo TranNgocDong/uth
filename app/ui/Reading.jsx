@@ -1,3 +1,4 @@
+import CampusTour from "./CampusTour";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import Detail from "./Detail";
@@ -107,7 +108,9 @@ export default function Reading({
           {label}
           <Icon size={17} />
         </a>
-        {slug === "dao-tao" ? (
+        {slug === "co-so-vat-chat" ? (
+          <CampusTour />
+        ) : slug === "dao-tao" ? (
           <Link href="/tuyen-sinh#chuong-trinh">
             Tra ngành học <ArrowRight size={17} />
           </Link>

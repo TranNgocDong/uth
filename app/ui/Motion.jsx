@@ -37,7 +37,6 @@ function targetFor(hash) {
         ({
           "topic-05": "topic-04",
           "topic-07": "topic-06",
-          "topic-08": "topic-06",
         }[id] || id);
   }
   return document.getElementById(id);
@@ -118,8 +117,11 @@ export default function Motion() {
         if (el.matches(".unit-card")) el.dataset.highlight = "";
         const destination = story?.position(el);
         if (destination !== undefined) {
-          if (lenis) lenis.scrollTo(destination, { immediate: true });
-          else window.scrollTo({ top: destination, behavior: "instant" });
+          if (lenis) {
+            // The sticky story expands before Lenis observes its new scroll limit.
+            lenis.resize();
+            lenis.scrollTo(destination, { immediate: true });
+          } else window.scrollTo({ top: destination, behavior: "instant" });
           ScrollTrigger.update();
         } else if (lenis)
           lenis.scrollTo(el, {

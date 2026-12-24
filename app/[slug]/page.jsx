@@ -1,7 +1,8 @@
 import topics from "../topics.json";
 import Reading from "../ui/Reading";
 import { Tuition } from "../ui/Tuition";
-import { addresses, services } from "../content";
+import { campuses } from "../ui/campuses";
+import { services } from "../content";
 import { notFound } from "next/navigation";
 const actions = {
   "dao-tao": ["Mở cổng Đào tạo", services[2][1]],
@@ -95,17 +96,10 @@ export default async function Page({ params }) {
       {slug === "co-so-vat-chat" && (
         <div className="campuses" id="chi-duong">
           <h2>Chỉ đường đến các cơ sở</h2>
-          {addresses.map((address, i) => (
+          {campuses.map(({ address, href }) => (
             <a
               key={address}
-              href={
-                "https://www.google.com/maps/search/?api=1&query=" +
-                encodeURIComponent(
-                  i === 5
-                    ? "Cơ sở thực hành UTH, xã Bình An, Đồng Nai"
-                    : address,
-                )
-              }
+              href={href}
               rel="noopener noreferrer"
               target="_blank"
             >

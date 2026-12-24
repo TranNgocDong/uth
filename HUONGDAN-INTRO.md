@@ -1,6 +1,6 @@
 # Nguồn nội dung trang giới thiệu UTH
 
-Các đoạn trong `app/ui/Intro.jsx` được biên soạn theo chủ đề trên trang giới thiệu. Bản di động gộp chủ đề 04–05 và 06–08. [Ghi chú ảnh và phim](PHOTOS.md) trình bày nguồn hình và giới hạn xác minh riêng.
+Các đoạn trong `app/ui/Intro.jsx` được biên soạn theo chủ đề trên trang giới thiệu. Bản di động gộp chủ đề 04–05 và 06–07. Chủ đề 08 có mục riêng trong menu trên cả điện thoại và máy tính. [Ghi chú ảnh và phim](PHOTOS.md) trình bày nguồn hình và giới hạn xác minh riêng.
 
 | Chủ đề | Dữ kiện và nguồn đối chiếu |
 | --- | --- |
@@ -14,3 +14,20 @@ Các đoạn trong `app/ui/Intro.jsx` được biên soạn theo chủ đề tr�
 | 07 · Sinh viên | [Tin khai mạc giải bóng đá 2026](https://ut.edu.vn/tin-tuc-su-kien/giai-bong-da-sinh-vien-uth-2026-chinh-thuc-khoi-tranh%3A-khoi-day-dam-me-the-thao-trong-cong-dong-sinh-vien-uth-29534.html) ghi 24 đội, 360 cầu thủ và địa điểm 70 Tô Ký. |
 | 08 · Cơ sở | [Danh sách giảng đường](https://ut.edu.vn/articles/tong-quan-7.html) và [trang cơ sở vật chất](https://ut.edu.vn/articles/co-so-vat-chat-17.html) ghi năm giảng đường tại TP.HCM và khu thực hành rộng 20 ha tại xã Bình An, Đồng Nai. |
 | 09 · Dịch vụ | [Phòng Đào tạo](https://daotao.ut.edu.vn/thong-bao-mo-bo-sung-lop-hoc-phan-tin-hoc-co-ban-va-giao-duc-the-chat-hoc-ky-2-nam-hoc-2024-2025/) hướng dẫn sinh viên đăng ký học phần qua [Cổng sinh viên](https://portal.ut.edu.vn/). Thời gian đăng ký thay đổi theo từng học kỳ và khóa học. |
+
+## Hành trình 6 cơ sở
+
+Nút mở bản đồ ở [trang giới thiệu](https://uth-chi.vercel.app/#topic-08) và [trang cơ sở vật chất](https://uth-chi.vercel.app/co-so-vat-chat). Bản đồ được tải khi người xem mở hành trình. Nếu thiết bị bật giảm chuyển động, người xem tự bấm phát.
+
+Tên và địa chỉ theo [danh sách của UTH](https://tuyensinh.ut.edu.vn/tong-quan/) và [trang cơ sở vật chất](https://ut.edu.vn/articles/co-so-vat-chat-17.html). Các điểm đại diện cho khuôn viên, có thể khác vị trí cổng vào. Danh sách `stops` trong `app/ui/campuses.js` xếp theo hành trình minh họa, độc lập với số thứ tự giảng đường của trường.
+
+| Điểm | Nguồn đối chiếu vị trí |
+| --- | --- |
+| Tô Ký | [OpenStreetMap](https://www.openstreetmap.org/way/516639174) |
+| Võ Oanh | [OpenStreetMap](https://www.openstreetmap.org/way/226185751) |
+| An Khánh | [OpenStreetMap](https://www.openstreetmap.org/way/1470862827) |
+| Đào Trí | [Thông báo tiếp nhận của UTH](https://tuyensinh.ut.edu.vn/uth-mo-rong-khong-gian-dao-tao-tiep-nhan-giang-duong-moi-tai-so-33-dao-tri-phuong-phu-thuan-tp-hcm/) và [Google Maps](https://maps.google.com/?cid=17923676730262711715) |
+| Bình An | [Google Maps](https://www.google.com/maps?cid=15934381802609870087) |
+| Phước Thắng | [Google Maps](https://maps.google.com/?cid=17307382876852419580) ghi số 17A, trang cơ sở vật chất UTH ghi số 17. |
+
+[OpenLayers](https://openlayers.org/en/latest/examples/feature-move-animation.html) hiển thị đường đi và điểm di chuyển. Dữ liệu đường © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), theo ODbL. Năm chặng trong `app/ui/campusRoute.json` được tính trước bằng [OSRM Route](https://project-osrm.org/docs/v5.24.0/api/#route-service), chế độ driving, overview=full, geometries=geojson. Tách đường tại các waypoint, dùng LineString.simplify(0.000085) trên tọa độ kinh vĩ độ và làm tròn 5 chữ số thập phân. Khi đổi điểm, cập nhật lại cả dữ liệu tuyến. Thời lượng phát chỉ để minh họa. Khi di chuyển thực tế, mở Google Maps để chọn đường phù hợp.

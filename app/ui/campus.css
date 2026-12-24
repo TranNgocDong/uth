@@ -1,0 +1,402 @@
+.story-copy .campus-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: 12px;
+  min-height: 46px;
+  padding: 10px 20px;
+  background: #efcf98;
+  color: #07161b;
+  font: 600 15px/1.4 var(--font-body);
+  border-radius: 30px;
+}
+.story-copy .campus-open:hover {
+  background: #fff0d6;
+}
+body:has(.campus-dialog[open]) {
+  overflow: hidden;
+}
+.campus-dialog {
+  --sea: #007676;
+  --deep: #10373e;
+  --edge-color: #d6e6e4;
+  --pale: #e6f6f4;
+  margin: auto;
+  border: 0;
+  padding: 0;
+  color-scheme: light;
+  background: white;
+  color: var(--deep);
+  border-radius: 20px;
+  max-width: none;
+  max-height: none;
+  width: min(1120px, 94vw);
+  height: min(710px, 92dvh);
+  overscroll-behavior: contain;
+  font: 400 15px/1.5 var(--font-body);
+}
+.campus-dialog::backdrop {
+  background: #02191fc9;
+  backdrop-filter: blur(6px);
+}
+.campus-dialog :focus-visible {
+  outline: 3px solid #008d86;
+  outline-offset: -3px;
+}
+.campus-shell {
+  display: grid;
+  grid-template-columns: clamp(242px, 24vw, 300px) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "heading heading" "directory stage";
+  height: 100%;
+}
+.campus-header {
+  grid-area: heading;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--edge-color);
+  padding: 14px 20px 14px 26px;
+}
+.campus-header > svg {
+  color: var(--sea);
+}
+.campus-header h2 {
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  margin-right: auto;
+}
+.campus-header > span {
+  color: #536e71;
+  font-size: 13px;
+  margin-right: 6px;
+}
+.campus-dialog button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 42px;
+  min-height: 42px;
+  border-radius: 50%;
+}
+.campus-header button {
+  background: #f0f6f6;
+}
+.campus-dialog button:hover {
+  background: var(--pale);
+  color: var(--sea);
+}
+.campus-stage {
+  grid-area: stage;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+}
+.campus-canvas {
+  position: relative;
+  background-color: #e9f3f1;
+  background-image: radial-gradient(#a0c2bf 0.9px, transparent 1px);
+  background-size: 16px 16px;
+  overflow: hidden;
+}
+.campus-map {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+.campus-map:active {
+  cursor: grabbing;
+}
+.campus-basemap {
+  filter: saturate(0.58) brightness(1.02);
+}
+.campus-dot {
+  display: block;
+  height: 19px;
+  width: 19px;
+  background: #cf2839;
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 7px #cf283929,
+    0 2px 5px #5d0d1780;
+  pointer-events: none;
+}
+.campus-tools {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: grid;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 14px #143a4326;
+  overflow: hidden;
+}
+.campus-tools button {
+  border-radius: 0;
+}
+.campus-tools button + button {
+  border-top: 1px solid var(--edge-color);
+}
+.campus-credit {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #ffffffed;
+  padding: 3px 7px;
+  font-size: 11px;
+}
+.campus-credit a:hover,
+.campus-address a:hover {
+  text-decoration: underline;
+}
+.campus-offline,
+.campus-loading {
+  position: absolute;
+  margin: 0;
+  background: #fffffff2;
+  border-radius: 8px;
+}
+.campus-loading {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 80%;
+  padding: 12px 18px;
+}
+.campus-offline {
+  bottom: 26px;
+  left: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.campus-playback {
+  background: #f8fbfa;
+  border-top: 1px solid var(--edge-color);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  padding: 14px 22px;
+}
+.campus-playback .campus-play {
+  color: white;
+  background: var(--sea);
+  min-width: 46px;
+  min-height: 46px;
+}
+.campus-playback .campus-play:hover {
+  background: var(--deep);
+  color: white;
+}
+.campus-playback input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  accent-color: var(--sea);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.campus-speed,
+.campus-select {
+  position: relative;
+}
+.campus-dialog select {
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  color: var(--deep);
+  font-weight: 600;
+  min-height: 42px;
+  padding: 6px 30px 6px 12px;
+  border: 1px solid var(--edge-color);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.campus-dialog label > svg {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.campus-speed {
+  width: 82px;
+  font-size: 14px;
+}
+.campus-directory {
+  grid-area: directory;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: auto;
+  border-right: 1px solid var(--edge-color);
+  padding: 22px 18px;
+}
+.campus-directory ol {
+  display: grid;
+  flex: 1;
+  list-style: none;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+.campus-directory li {
+  display: flex;
+  position: relative;
+}
+.campus-directory li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  height: calc(100% + 4px);
+  width: 2px;
+  background: var(--edge-color);
+  pointer-events: none;
+}
+.campus-directory button {
+  justify-content: flex-start;
+  gap: 14px;
+  padding-left: 16px;
+  border-radius: 12px;
+  width: 100%;
+  font-weight: 500;
+}
+.campus-directory button span {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  background: white;
+  border: 2px solid #608a8b;
+  border-radius: 50%;
+}
+.campus-directory button[aria-current] {
+  background: var(--pale);
+  color: var(--sea);
+  font-weight: 600;
+}
+.campus-directory button[aria-current] span {
+  background: var(--sea);
+  border-color: white;
+  box-shadow: 0 0 0 1px var(--sea);
+}
+.campus-address {
+  padding: 18px 8px 0;
+  border-top: 1px solid var(--edge-color);
+  font-size: 14px;
+}
+.campus-address p {
+  min-height: 4.5em;
+  color: #415f63;
+}
+.campus-address a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  min-height: 42px;
+  color: var(--sea);
+}
+.campus-select {
+  display: none;
+}
+@media (max-width: 760px), (max-height: 590px) {
+  .campus-dialog {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .campus-shell {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .campus-directory {
+    padding: 12px 16px;
+    gap: 8px;
+  }
+  .campus-directory ol {
+    display: none;
+  }
+  .campus-select {
+    display: block;
+  }
+  .campus-address {
+    border: 0;
+    padding: 0;
+  }
+  .campus-header {
+    gap: 8px;
+    padding: 6px 12px 6px 16px;
+  }
+  .campus-playback {
+    padding: 8px 14px;
+    gap: 12px;
+  }
+}
+@media (max-width: 760px) and (min-height: 490px), (max-width: 540px) {
+  .campus-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(238px, 1fr) auto;
+    grid-template-areas: "heading" "stage" "directory";
+    min-height: 472px;
+  }
+  .campus-header h2 {
+    font-size: 16px;
+  }
+  .campus-header > svg {
+    display: none;
+  }
+  .campus-header > span {
+    font-size: 11px;
+    margin-right: 0;
+  }
+  .campus-directory {
+    border-right: 0;
+    border-top: 1px solid var(--edge-color);
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 6px 10px;
+  }
+  .campus-address {
+    display: contents;
+    font-size: 13px;
+  }
+  .campus-address a {
+    grid-row: 1;
+    grid-column: 2;
+    gap: 3px;
+  }
+  .campus-address p {
+    grid-column: 1/-1;
+    min-height: 3em;
+  }
+  .campus-select select {
+    padding-left: 9px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 400px) {
+  .campus-header {
+    position: relative;
+  }
+  .campus-header h2 {
+    padding-bottom: 14px;
+  }
+  .campus-header > span {
+    position: absolute;
+    left: 16px;
+    bottom: 4px;
+  }
+  .campus-directory {
+    padding-inline: 12px;
+    column-gap: 6px;
+  }
+  .campus-address a {
+    font-size: 12px;
+  }
+}
