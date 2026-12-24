@@ -3,6 +3,8 @@ import View from "ol/View.js";
 import Overlay from "ol/Overlay.js";
 import Feature from "ol/Feature.js";
 import { defaults as interactions } from "ol/interaction/defaults.js";
+import DragPan from "ol/interaction/DragPan.js";
+import { mouseOnly, primaryAction } from "ol/events/condition.js";
 import Point from "ol/geom/Point.js";
 import LineString from "ol/geom/LineString.js";
 import TileLayer from "ol/layer/Tile.js";
@@ -103,7 +105,12 @@ export function createCampusMap(target, slider, { onStop, onPlay, onTiles }) {
     interactions: interactions({
       altShiftDragRotate: false,
       pinchRotate: false,
-    }),
+      mouseWheelZoom: false,
+      dragPan: false,
+      shiftDragZoom: false,
+    }).extend([
+      new DragPan({ condition: (e) => mouseOnly(e) && primaryAction(e) }),
+    ]),
     layers: [
       new TileLayer({ source: tiles, className: "campus-basemap" }),
       new VectorLayer({ source: route, style: routeStyle }),
@@ -122,7 +129,7 @@ export function createCampusMap(target, slider, { onStop, onPlay, onTiles }) {
   let camera = "leg";
   const duration = () => (motion.matches ? 0 : 550);
   function fit(animate = true) {
-    // OpenLayers also reports a size change when the dialog is disposed.
+    // OpenLayers also reports a size change when the map is disposed.
     const size = map.getSize();
     if (camera === "free" || !size?.every((n) => n > 0)) return;
     pins.forEach((pin, i) => {
@@ -222,8 +229,11 @@ export function createCampusMap(target, slider, { onStop, onPlay, onTiles }) {
   map.on("pointermove", (e) => {
     if (!e.dragging) target.style.cursor = pinAt(e.pixel) ? "pointer" : "grab";
   });
-  map.on("pointerdrag", explore);
-  map.on("wheel", explore);
+  map.on("pointerdrag", (e) => {
+    if (e.originalEvent.pointerType === "mouse" || e.activePointers?.length > 1)
+      explore();
+  });
+  map.on("dblclick", explore);
   map.on("keydown", (e) => {
     if (
       ["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "+", "-"].includes(
@@ -241,14 +251,26 @@ export function createCampusMap(target, slider, { onStop, onPlay, onTiles }) {
     if (!hasTiles) onTiles(true);
     hasTiles = true;
   });
-  const visibility = () => {
-    if (document.hidden) pause();
-  };
-  document.addEventListener("visibilitychange", visibility);
-  motion.addEventListener("change", pause);
+  let visible = false;
+  let resume = !motion.matches;
+  function reduceMotion() {
+    resume = false;
+    if (motion.matches) pause();
+  }
+  motion.addEventListener("change", reduceMotion);
   draw(0, true, false);
-  if (!motion.matches && !document.hidden) play();
   return {
+    setVisible(next) {
+      if (visible === next) return;
+      visible = next;
+      if (!visible) {
+        resume = playing;
+        pause();
+      } else {
+        map.updateSize();
+        if (resume) play();
+      }
+    },
     select,
     toggle: () => (playing ? pause() : play()),
     setSpeed: (value) => {
@@ -274,8 +296,7 @@ export function createCampusMap(target, slider, { onStop, onPlay, onTiles }) {
     },
     destroy() {
       cancelAnimationFrame(frame);
-      document.removeEventListener("visibilitychange", visibility);
-      motion.removeEventListener("change", pause);
+      motion.removeEventListener("change", reduceMotion);
       view.cancelAnimations();
       map.dispose();
       tiles.dispose();

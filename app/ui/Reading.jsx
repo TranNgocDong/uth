@@ -109,7 +109,9 @@ export default function Reading({
           <Icon size={17} />
         </a>
         {slug === "co-so-vat-chat" ? (
-          <CampusTour />
+          <a href="#hanh-trinh">
+            Hành trình 6 cơ sở <ArrowDown size={16} />
+          </a>
         ) : slug === "dao-tao" ? (
           <Link href="/tuyen-sinh#chuong-trinh">
             Tra ngành học <ArrowRight size={17} />
@@ -122,6 +124,11 @@ export default function Reading({
           )
         )}
       </PortalHero>
+      {slug === "co-so-vat-chat" && (
+        <section id="hanh-trinh" aria-label="Hành trình 6 cơ sở UTH">
+          <CampusTour />
+        </section>
+      )}
       <section id="noi-dung" className="portal-reading">
         <article>
           {press && lead && <p className="portal-deck">{lead}</p>}

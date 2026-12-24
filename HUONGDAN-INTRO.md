@@ -17,7 +17,7 @@ Các đoạn trong `app/ui/Intro.jsx` được biên soạn theo chủ đề tr�
 
 ## Hành trình 6 cơ sở
 
-Nút mở bản đồ ở [trang giới thiệu](https://uth-chi.vercel.app/#topic-08) và [trang cơ sở vật chất](https://uth-chi.vercel.app/co-so-vat-chat). Bản đồ được tải khi người xem mở hành trình. Nếu thiết bị bật giảm chuyển động, người xem tự bấm phát.
+Bản đồ hiển thị trực tiếp ở [trang giới thiệu](https://uth-chi.vercel.app/#topic-08) và [trang cơ sở vật chất](https://uth-chi.vercel.app/co-so-vat-chat). Hành trình tự chạy khi mục này xuất hiện và tạm dừng khi người xem cuộn qua. Nếu thiết bị bật giảm chuyển động, người xem tự bấm phát.
 
 Tên và địa chỉ theo [danh sách của UTH](https://tuyensinh.ut.edu.vn/tong-quan/) và [trang cơ sở vật chất](https://ut.edu.vn/articles/co-so-vat-chat-17.html). Các điểm đại diện cho khuôn viên, có thể khác vị trí cổng vào. Danh sách `stops` trong `app/ui/campuses.js` xếp theo hành trình minh họa, độc lập với số thứ tự giảng đường của trường.
 

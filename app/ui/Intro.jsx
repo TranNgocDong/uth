@@ -296,7 +296,7 @@ export function DesktopIntro() {
             className="exp-chapter grid grid-cols-12 gap-gutter-xl items-center"
             id="topic-08"
           >
-            <div className="story-photo col-span-12 lg:col-span-7">
+            <div className="story-photo col-span-12">
               <img
                 alt="Mặt tiền giảng đường Trường Đại học Giao thông vận tải TP.HCM"
                 className="w-full h-80 object-cover rounded-xl border border-light-on-primary/20"
@@ -305,18 +305,20 @@ export function DesktopIntro() {
                 src="/uth/2.webp"
               />
             </div>
-            <div className="story-copy col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
-              <span className="font-mono text-mono-md text-accent">
-                CƠ SỞ VẬT CHẤT
-              </span>
-              <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
-                Hệ thống 6 cơ sở TP.HCM &amp; Đồng Nai
-              </h2>
-              <p className="font-body text-body-lg text-light-on-primary/80">
-                Ngoài năm giảng đường tại TP.HCM, UTH có khu thực hành rộng 20
-                ha ở xã Bình An, Đồng Nai, dành cho các ngành như cơ khí ô tô,
-                logistics và đường sắt tốc độ cao.
-              </p>
+            <div className="story-copy col-span-12 flex flex-col gap-gutter-sm">
+              <div className="campus-caption">
+                <span className="font-mono text-mono-md text-accent">
+                  CƠ SỞ VẬT CHẤT
+                </span>
+                <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
+                  Hệ thống 6 cơ sở TP.HCM &amp; Đồng Nai
+                </h2>
+                <p className="font-body text-body-lg text-light-on-primary/80">
+                  Ngoài năm giảng đường tại TP.HCM, UTH có khu thực hành rộng 20
+                  ha ở xã Bình An, Đồng Nai, dành cho các ngành như cơ khí ô tô,
+                  logistics và đường sắt tốc độ cao.
+                </p>
+              </div>
               <CampusTour />
             </div>
           </article>
