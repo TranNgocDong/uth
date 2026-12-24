@@ -578,75 +578,19 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
     font-size: 10px;
     gap: 6px;
   }
-  .gate-quick {
-    order: 1;
-    width: 100%;
-    margin: 10px 0 0;
-    display: flex;
-    gap: 0;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .gate-quick a {
-    border: 0;
-    font-size: clamp(11.5px, 3vw, 16px);
-    letter-spacing: -0.025em;
-    gap: 2px;
-  }
-  .gate-quick svg {
-    width: 1em;
-  }
-  .gate-sections {
-    order: 2;
-    position: static;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    height: var(--dock);
-    padding-bottom: env(safe-area-inset-bottom);
-    column-gap: 5vw;
-  }
-  .gate-sections a {
-    font-size: clamp(12px, 3.3vw, 18px);
-    justify-content: space-between;
-    border-bottom: 1px solid var(--line);
-  }
-  .gate-sections a:nth-last-child(-n + 2) {
-    border: 0;
-  }
-  .gate-sections a:before {
-    display: none;
-  }
   .gate-menu nav + nav a,
   .gate-menu footer {
     font-size: 13px;
   }
+  .gate-menu nav a {
+    min-height: 44px;
+  }
   .gate-menu nav + nav {
+    grid-auto-rows: 1fr;
     column-gap: 16px;
   }
 }
-@media (max-width: 355px) {
-  .gate-sections svg {
-    display: none;
-  }
-}
 @media (max-width: 380px) {
-  .gate {
-    --bar: 59px;
-    --dock: 133px;
-  }
-
-  .gate-top {
-    gap: 12px;
-  }
-  .gate-back {
-    font-size: 11px;
-  }
-  .gate-quick svg {
-    display: none;
-  }
-  .gate-sections a {
-    font-size: 11.5px;
-  }
   .gate-menu footer a:first-child {
     padding: 12px;
   }
@@ -735,6 +679,7 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
     position: absolute;
     display: flex;
     column-gap: 0;
+    border-top: 1px solid var(--line);
   }
   .gate-sections a {
     font-size: clamp(10px, 1.54vw, 14px);
@@ -744,6 +689,7 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
     display: none;
   }
 }
+.gate-quick a.gate-extra,
 .gate-gallery {
   display: none;
 }
@@ -842,6 +788,191 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
     .gate-model {
       inset: 52px 0 0;
     }
+  }
+}
+/* Mobile portal masthead: one brand row, one navigation row. */
+@media (max-width: 567px), (max-width: 767px) and (min-height: 521px) {
+  #uth-hub {
+    --phone-cap: clamp(64px, 16vw, 80px);
+    --phone-gap: clamp(12px, 4vw, 24px);
+    --phone-type: clamp(12px, 3.45vw, 15px);
+    --phone-title: clamp(32px, 9.4vw, 52px);
+  }
+  #uth-hub :is(.gate-top, .portal-head) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: var(--phone-cap) 44px;
+    gap: 0;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    min-height: unset;
+  }
+  #uth-hub .portal-head {
+    margin-inline: 5vw;
+  }
+  #uth-hub :is(.gate-top, .portal-head) > a:first-child {
+    grid-column: 1/-1;
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  #uth-hub :is(.gate-top, .portal-head) .uth-logo {
+    width: clamp(90px, 29vw, 154px);
+  }
+  #uth-hub .gate-flags {
+    position: absolute;
+    right: 5vw;
+    top: calc(var(--phone-cap) / 2 - 22px);
+    gap: 5px;
+  }
+  #uth-hub .gate-flags > * {
+    flex-direction: row;
+    writing-mode: horizontal-tb;
+    width: auto;
+    height: 44px;
+    padding: 0 clamp(8px, 2.5vw, 14px);
+    font-size: var(--phone-type);
+    gap: 5px;
+    transform: none;
+    clip-path: none;
+  }
+  #uth-hub .gate-flags a {
+    clip-path: var(--cut);
+  }
+  #uth-hub .gate-flags svg {
+    transform: none;
+    width: 15px;
+  }
+  #uth-hub .gate-flags button svg {
+    order: -1;
+  }
+  #uth-hub :is(.gate-back, .crumbs a, .portal-find, .gate-search) {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    width: auto;
+    height: 44px;
+    padding: 0;
+    font-size: clamp(13px, 3.5vw, 15px);
+    font-weight: 500;
+    gap: 7px;
+    line-height: 1.3;
+    color: var(--ink);
+    background: transparent;
+    clip-path: none;
+  }
+  #uth-hub .portal-head .crumbs a:not(:first-child) {
+    display: none;
+  }
+  #uth-hub :is(.gate-back, .crumbs a, .portal-find, .gate-search) svg {
+    color: var(--brand);
+    width: 17px;
+    height: 17px;
+  }
+  #uth-hub .portal-find span {
+    display: inline;
+  }
+  #uth-hub .gate-search {
+    position: absolute;
+    z-index: 3;
+    top: var(--phone-cap);
+    right: var(--gutter);
+  }
+  .gate-heading {
+    font-size: var(--phone-title);
+    margin: 22px 0 0 -0.035em;
+    white-space: nowrap;
+  }
+  .gate-heading span {
+    display: inline-block;
+  }
+  .gate-stage {
+    margin: 0;
+  }
+  .gate-stage .gate-gallery {
+    width: 100%;
+  }
+  .gate-stage .gate-model {
+    left: -3vw;
+    right: -3vw;
+  }
+}
+@media (max-width: 355px) {
+  #uth-hub .gate-flags a svg {
+    display: none;
+  }
+}
+/* All ten destinations use the same rhythm in a portrait viewport. */
+@media (max-width: 567px),
+  (max-width: 767px) and (min-height: 521px),
+  (max-aspect-ratio: 1/1) {
+  .gate {
+    --link-row: clamp(46px, 6.55svh, 62px);
+  }
+  .gate-quick,
+  .gate-sections {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(var(--link-row), auto);
+    column-gap: var(--phone-gap, 4vw);
+    height: auto;
+    width: 100%;
+    border: 0;
+    align-items: stretch;
+  }
+  .gate-quick {
+    order: 1;
+    margin-top: 10px;
+  }
+  .gate-sections {
+    order: 2;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .gate :is(.gate-quick, .gate-sections) a {
+    display: flex;
+    height: auto;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--phone-type, 16px);
+    line-height: 1.32;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    font-weight: 500;
+    padding-block: 6px;
+    gap: 3px;
+  }
+  .gate .gate-sections a:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  .gate-sections a::before {
+    display: none;
+  }
+  .gate :is(.gate-quick, .gate-sections) svg {
+    flex: none;
+    width: clamp(12px, 3.5vw, 16px);
+    height: clamp(12px, 3.5vw, 16px);
+  }
+}
+@media (max-width: 332px) {
+  .gate :is(.gate-quick, .gate-sections) {
+    column-gap: 10px;
+  }
+  .gate :is(.gate-quick, .gate-sections) a {
+    letter-spacing: -0.04em;
+    gap: 2px;
+  }
+}
+@media (max-width: 567px) and (max-height: 620px) {
+  .gate {
+    --link-row: 44px;
+  }
+  .gate-quick {
+    margin-top: 6px;
+  }
+  .gate-stage {
+    min-height: 164px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

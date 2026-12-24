@@ -14,7 +14,7 @@ import { gsap } from "gsap";
 import { Brand } from "./Brand";
 
 import { descriptions } from "../hub/modelLabels";
-import { mainLinks, utilities, gallery } from "./portalLinks";
+import { mainLinks, gallery } from "./portalLinks";
 import PortalMenu from "./PortalMenu";
 export default function Hub() {
   const root = useRef(null),
@@ -82,6 +82,7 @@ export default function Hub() {
     return (
       <a
         key={id}
+        className={id === "certificate" ? "gate-extra" : undefined}
         href={url}
         data-portal-page=""
         onPointerEnter={(e) => {
@@ -197,7 +198,7 @@ export default function Hub() {
           Tìm kiếm<kbd>/</kbd>
         </button>
         <nav className="gate-quick" aria-label="Truy cập nhanh">
-          {utilities.map(previewLink)}
+          {gallery.slice(mainLinks.length).map(previewLink)}
         </nav>
       </div>
       <div className="gate-stage">
