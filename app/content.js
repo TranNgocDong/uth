@@ -1,5 +1,12 @@
 import data from "./data.json";
-const { links, slides } = data;
+import unitInfo from "./unit-info.json";
+const { slides } = data;
+const links = data.links.map((link, id) => {
+  const info = unitInfo[id];
+  if (info?.url)
+    return [link[0].replace(/ (xem cơ cấu tổ chức)$/i, ""), info.url];
+  return link;
+});
 import {
   GraduationCap,
   University,
@@ -33,17 +40,17 @@ export const menus = [
 export const services = [
   ["Cổng sinh viên", portal, GraduationCap, 1],
   ["Tuyển sinh", admissions, University, 2],
-  ["Đào tạo", links[16][1], BookOpen, 2],
-  ["Học bổng – Việc làm", "https://hocbong.uth.edu.vn/", BriefcaseBusiness, 1],
-  ["Tra cứu văn bằng", "https://vanbang.ut.edu.vn/", FileCheck, 3],
+  ["Đào tạo", "https://daotao.ut.edu.vn/", BookOpen, 2],
+  ["Học bổng UTH", "https://hocbong.uth.edu.vn/", BriefcaseBusiness, 1],
+  ["Tra cứu văn bằng", "https://verify.uth.edu.vn/tracuu", FileCheck, 3],
   ["Hội đồng Giáo sư cơ sở", links[25][1], Users, 3],
   ["APP UTH", app, Smartphone, 1],
   ["Thư viện", "https://lic.ut.edu.vn/", Library, 1],
   ["Hỗ trợ nghiệp vụ trực tuyến", "https://support.ut.edu.vn/", Headset, 1],
-  ["Sau đại học", links[15][1], ScrollText, 2],
+  ["Sau đại học", "https://sdh.ut.edu.vn/", ScrollText, 2],
   ["Đào tạo thường xuyên", links[17][1], Monitor, 2],
-  ["Đào tạo quốc tế", links[18][1], Globe, 2],
-  ["Webmail", "https://mail.ut.edu.vn/", Mail, 3],
+  ["Đào tạo quốc tế", "https://iec.ut.edu.vn/", Globe, 2],
+  ["Webmail", "https://mail.google.com/", Mail, 3],
   ["Thông báo mới", links[73][1], Newspaper, 3],
 ];
 export const orgs = [

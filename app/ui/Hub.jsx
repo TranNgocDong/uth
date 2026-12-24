@@ -1,0 +1,294 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Rotate3D,
+  Search,
+  RotateCcw,
+} from "lucide-react";
+import { gsap } from "gsap";
+import { Brand } from "./Brand";
+
+import { descriptions } from "../hub/modelLabels";
+import { mainLinks, utilities, gallery } from "./portalLinks";
+import PortalMenu from "./PortalMenu";
+export default function Hub() {
+  const root = useRef(null),
+    search = useRef(null),
+    scene = useRef(null);
+  const canvas = useRef(null),
+    dial = useRef(null);
+  const [ready, setReady] = useState(false);
+  const surface = useRef(null);
+  const [{ index, direction }, setSelection] = useState({
+    index: 0,
+    direction: 0,
+  });
+  const [hover, setHover] = useState(null);
+  const [label, href, preview] = hover || gallery[index];
+
+  const step = useCallback((delta) => {
+    setHover(null);
+    setSelection(({ index }) => ({
+      index: (index + delta + gallery.length) % gallery.length,
+      direction: delta,
+    }));
+  }, []);
+
+  useEffect(() => {
+    const node = surface.current;
+    let start;
+    function begin(e) {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    }
+    function cancel() {
+      start = null;
+    }
+    function move(e) {
+      if (!start || e.touches.length !== 1) return cancel();
+      const dx = Math.abs(e.touches[0].clientX - start.clientX);
+      const dy = Math.abs(e.touches[0].clientY - start.clientY);
+      if (dy > dx && dy > 8) return cancel();
+      // Prevent horizontal fling inertia from swallowing the next tap in Chrome.
+      if (dx > 8 && dx > dy * 1.4 && e.cancelable) e.preventDefault();
+    }
+    function end(e) {
+      if (!start) return;
+      const finger = e.changedTouches[0];
+      const dx = finger.clientX - start.clientX;
+      const dy = finger.clientY - start.clientY;
+      cancel();
+      if (Math.abs(dx) >= 32 && Math.abs(dx) > 1.4 * Math.abs(dy))
+        step(dx < 0 ? 1 : -1);
+    }
+    node.addEventListener("touchstart", begin, { passive: true });
+    node.addEventListener("touchmove", move, { passive: false });
+    node.addEventListener("touchend", end);
+    node.addEventListener("touchcancel", cancel);
+    return () => {
+      node.removeEventListener("touchstart", begin);
+      node.removeEventListener("touchmove", move);
+      node.removeEventListener("touchend", end);
+      node.removeEventListener("touchcancel", cancel);
+    };
+  }, [step]);
+
+  function previewLink(link) {
+    const [title, url, id] = link;
+    return (
+      <a
+        key={id}
+        href={url}
+        data-portal-page=""
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") setHover(link);
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType === "mouse") setHover(null);
+        }}
+        onFocus={(e) => {
+          if (e.currentTarget.matches(":focus-visible")) setHover(link);
+        }}
+        onBlur={() => setHover(null)}
+      >
+        {title}
+        <ArrowUpRight size={19} />
+      </a>
+    );
+  }
+
+  useEffect(() => {
+    let live = true;
+    import("../hub/scene")
+      .then(({ mountScene }) => {
+        if (live)
+          scene.current = mountScene(canvas.current, dial.current, setReady);
+      })
+      .catch(() => {
+        if (live) setReady(false);
+      });
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const q = gsap.utils.selector(root.current);
+      gsap.from(q(".gate-heading span"), {
+        yPercent: 30,
+        opacity: 0,
+        duration: 0.72,
+        ease: "power4.out",
+        stagger: 0.08,
+        clearProps: "transform,opacity",
+      });
+      gsap.from(q(".gate-sections a"), {
+        y: 16,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.04,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+      });
+    });
+    function shortcuts(e) {
+      if (
+        e.key === "/" &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !document.querySelector("dialog[open]") &&
+        !e.target.matches("input,textarea,select,[contenteditable]")
+      ) {
+        e.preventDefault();
+        search.current?.click();
+      }
+    }
+    document.addEventListener("keydown", shortcuts);
+    return () => {
+      live = false;
+      media.revert();
+      document.removeEventListener("keydown", shortcuts);
+      scene.current?.dispose();
+      scene.current = null;
+    };
+  }, []);
+  useEffect(() => {
+    if (ready) scene.current?.preview(preview, !hover && direction > 0);
+  }, [ready, preview, direction, hover]);
+  const turn = (step) => {
+    scene.current?.steer((step * Math.PI) / 8);
+  };
+  return (
+    <main
+      id="uth-hub"
+      aria-label="Cổng thông tin UTH"
+      className="gate"
+      ref={root}
+      data-live={ready}
+      data-scene={preview}
+    >
+      <header className="gate-top">
+        <a href="/" data-back-experience="" aria-label="Trang chủ UTH">
+          <Brand />
+        </a>
+        <a className="gate-back" href="/" data-back-experience="">
+          <ArrowLeft size={15} />
+          Trang chủ
+        </a>
+      </header>
+      <PortalMenu />
+      <div className="gate-intro">
+        <h1 className="gate-heading">
+          <span>Cổng</span>{" "}
+          <span>
+            thông tin
+            <i />
+          </span>
+        </h1>
+        <button
+          ref={search}
+          className="gate-search"
+          data-open-search=""
+          aria-label="Tìm kiếm thông tin UTH"
+          aria-keyshortcuts="/"
+        >
+          <Search size={19} aria-hidden="true" />
+          Tìm kiếm<kbd>/</kbd>
+        </button>
+        <nav className="gate-quick" aria-label="Truy cập nhanh">
+          {utilities.map(previewLink)}
+        </nav>
+      </div>
+      <div className="gate-stage">
+        <div className="gate-model" ref={surface}>
+          <img
+            className="gate-poster"
+            src={"/models/" + preview + ".webp"}
+            draggable={false}
+            aria-hidden="true"
+            alt=""
+            fetchPriority="high"
+          />
+          <canvas
+            ref={canvas}
+            role="img"
+            aria-label={(ready ? "Mô hình 3D · " : "") + descriptions[preview]}
+          />
+        </div>
+        <div
+          className="gate-compass"
+          role="group"
+          aria-label="Xoay mô hình"
+          ref={dial}
+          hidden={!ready}
+        >
+          <button
+            type="button"
+            aria-label="Xoay mô hình sang trái"
+            onClick={() => turn(-1)}
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <button
+            type="button"
+            className="gate-ruler"
+            aria-label="Đặt lại góc nhìn"
+            title="Đặt lại góc nhìn"
+            onClick={() => turn(0)}
+          >
+            <span />
+            <RotateCcw size={13} />
+          </button>
+          <button
+            type="button"
+            aria-label="Xoay mô hình sang phải"
+            onClick={() => turn(1)}
+          >
+            <ChevronRight size={16} />
+          </button>
+        </div>
+        {ready && (
+          <span className="gate-hint">
+            <Rotate3D size={19} />
+            Kéo để xoay
+          </span>
+        )}
+        <div
+          className="gate-gallery"
+          role="group"
+          aria-label="Xem mô hình theo chuyên mục"
+        >
+          <span className="gate-gesture">Vuốt ngang để đổi mô hình</span>
+          <button
+            type="button"
+            aria-label="Mô hình trước"
+            onClick={() => step(-1)}
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <a
+            href={href}
+            aria-live="polite"
+            aria-atomic="true"
+            data-portal-page=""
+          >
+            {label}
+            <ArrowUpRight size={16} />
+          </a>
+          <button
+            type="button"
+            aria-label="Mô hình tiếp theo"
+            onClick={() => step(1)}
+          >
+            <ChevronRight size={20} />
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Chuyên mục" className="gate-sections">
+        {mainLinks.map(previewLink)}
+      </nav>
+    </main>
+  );
+}

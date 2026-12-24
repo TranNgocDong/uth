@@ -1,0 +1,433 @@
+{
+  "26": {
+    "help": "Khi chọn hướng học về đường sắt, hãy hỏi học phần nào có giờ thực hành trên buồng lái mô phỏng và sinh viên sẽ xử lý những tình huống nào trong giờ học.",
+    "related": [
+      [
+        "Tra ngành và điểm chuẩn",
+        "/tuyen-sinh"
+      ],
+      [
+        "Viện Nghiên cứu và Đào tạo Đèo Cả",
+        "/don-vi/30"
+      ]
+    ]
+  },
+  "27": {
+    "help": "Nếu đang phân vân giữa hai hướng học, hãy mang theo mã xét tuyển của từng hướng và hỏi về đồ án, thời gian đi thực địa cùng các công cụ thiết kế cần dùng.",
+    "related": [
+      [
+        "Tra mã xét tuyển",
+        "/tuyen-sinh"
+      ],
+      [
+        "Tổng quan đào tạo",
+        "/dao-tao"
+      ]
+    ]
+  },
+  "28": {
+    "help": "Bạn có thể chọn một công việc mình muốn làm sau khi tốt nghiệp, rồi hỏi viện về các môn chuyên ngành và vị trí thực tập giúp rèn kỹ năng cho công việc đó.",
+    "related": [
+      [
+        "Xem các ngành học",
+        "/tuyen-sinh"
+      ],
+      [
+        "Tư vấn tuyển sinh",
+        "/don-vi/41"
+      ]
+    ]
+  },
+  "29": {
+    "help": "Khi tìm hiểu một chuyên ngành kỹ thuật, hãy ghi lại tên học phần thực hành và hỏi sinh viên được sử dụng thiết bị nào, làm việc theo nhóm ra sao và cần chuẩn bị gì trước giờ vào xưởng.",
+    "related": [
+      [
+        "Các cơ sở của trường",
+        "/co-so-vat-chat"
+      ],
+      [
+        "Nghiên cứu tại UTH",
+        "/nghien-cuu"
+      ]
+    ]
+  },
+  "30": {
+    "help": "Nếu muốn làm đề tài về một tuyến đường hay công trình cụ thể, hãy phác thảo câu hỏi nghiên cứu, địa điểm khảo sát và dữ liệu bạn đã có để trao đổi với viện.",
+    "related": [
+      [
+        "Hoạt động nghiên cứu",
+        "/nghien-cuu"
+      ],
+      [
+        "Viện Đường sắt tốc độ cao",
+        "/don-vi/26"
+      ]
+    ]
+  },
+  "31": {
+    "help": "Khi hỏi về tiếng Anh, hãy cho biết bạn muốn theo học ngành Ngôn ngữ Anh hay cần hoàn thành học phần ngoại ngữ của ngành khác. Ghi rõ khóa học để hỏi đúng yêu cầu đầu ra.",
+    "related": [
+      [
+        "Tra cứu ngành học",
+        "/tuyen-sinh"
+      ],
+      [
+        "Trung tâm Ngoại ngữ, CNTT và Đào tạo nghiệp vụ",
+        "/don-vi/48"
+      ]
+    ]
+  },
+  "32": {
+    "help": "Bạn có thể nêu một bài toán mình quan tâm, chẳng hạn tổ chức tuyến vận tải hay đánh giá khí thải, và hỏi chuyên ngành nào có học phần hoặc đồ án phù hợp.",
+    "related": [
+      [
+        "Tra cứu ngành học",
+        "/tuyen-sinh"
+      ],
+      [
+        "Viện Năng lượng và Giao thông",
+        "/don-vi/51"
+      ]
+    ]
+  },
+  "33": {
+    "help": "Trước đợt học tập trung, hãy đối chiếu mã lớp, ngày có mặt và địa điểm tập trung. Nếu lịch bị trùng, ghi lại hai học phần liên quan để hỏi cách xử lý.",
+    "related": [
+      [
+        "Đăng ký và điều chỉnh học phần",
+        "/dich-vu#hoc-phan"
+      ],
+      [
+        "Phòng Đào tạo",
+        "/don-vi/35"
+      ]
+    ]
+  },
+  "34": {
+    "help": "Khi hỏi về công văn đã gửi, hãy chuẩn bị số văn bản, ngày gửi, tên cơ quan gửi và đơn vị nhận dự kiến. Với văn bản mới, bạn có thể hỏi trước địa chỉ tiếp nhận.",
+    "related": [
+      [
+        "Quản trị đại học",
+        "/quan-tri"
+      ],
+      [
+        "Địa chỉ các cơ sở",
+        "/co-so-vat-chat"
+      ]
+    ]
+  },
+  "35": {
+    "help": "Nếu không đăng ký được lớp, hãy ghi lại mã học phần, nhóm lớp, học kỳ và thời điểm hệ thống báo lỗi. Che thông tin riêng tư trước khi gửi ảnh màn hình.",
+    "related": [
+      [
+        "Hướng dẫn đăng ký học phần",
+        "/dich-vu#hoc-phan"
+      ],
+      [
+        "Xin giấy tờ sinh viên",
+        "/dich-vu#giay-to"
+      ],
+      [
+        "Khảo thí và phúc khảo",
+        "/don-vi/40"
+      ]
+    ]
+  },
+  "36": {
+    "help": "Khi hỏi về vị trí tuyển dụng, hãy ghi rõ tên vị trí, đơn vị và ngày đăng thông báo để đối chiếu thành phần hồ sơ, hạn nộp và nơi tiếp nhận.",
+    "related": [
+      [
+        "Thông báo của trường",
+        "/thong-bao"
+      ],
+      [
+        "Quản trị đại học",
+        "/quan-tri"
+      ]
+    ]
+  },
+  "37": {
+    "help": "Nếu đã thanh toán mà hệ thống vẫn báo nợ, hãy đối chiếu mã sinh viên, học kỳ, số tiền, thời điểm và mã giao dịch. Che số dư và các giao dịch khác trên biên lai trước khi gửi.",
+    "related": [
+      [
+        "Tra thông báo học phí",
+        "/dich-vu#hoc-phi"
+      ],
+      [
+        "Học phí theo tín chỉ",
+        "/hoc-phi"
+      ],
+      [
+        "Học bổng UTH",
+        "/hoc-bong"
+      ]
+    ]
+  },
+  "38": {
+    "help": "Nếu muốn dự hội thảo, hãy xác định bạn đăng ký tham dự hay gửi bài. Kiểm tra riêng hạn nộp tóm tắt, hạn nộp toàn văn và mẫu trình bày trong thư mời.",
+    "related": [
+      [
+        "Khoa học và công nghệ",
+        "/nghien-cuu"
+      ],
+      [
+        "Thông báo mới",
+        "/thong-bao"
+      ],
+      [
+        "Tạp chí KHCN và GTVT",
+        "/don-vi/44"
+      ]
+    ]
+  },
+  "39": {
+    "help": "Khi báo hỏng thiết bị, hãy ghi rõ cơ sở, tòa nhà, số phòng, tên thiết bị và biểu hiện bất thường. Nêu thời điểm lớp tiếp theo sử dụng phòng nếu bạn biết lịch.",
+    "related": [
+      [
+        "Địa chỉ các cơ sở",
+        "/co-so-vat-chat"
+      ],
+      [
+        "Văn phòng Trường",
+        "/don-vi/34"
+      ]
+    ]
+  },
+  "40": {
+    "help": "Muốn hỏi về phúc khảo, hãy chuẩn bị mã học phần, ngày thi và ngày công bố điểm. Đối chiếu hạn nhận đơn, mẫu đơn và nơi nộp theo đúng kỳ thi.",
+    "related": [
+      [
+        "Thông báo của trường",
+        "/thong-bao"
+      ],
+      [
+        "Phòng Đào tạo",
+        "/don-vi/35"
+      ]
+    ]
+  },
+  "41": {
+    "help": "Khi so sánh nguyện vọng, ghi lại mã xét tuyển, chương trình và địa điểm học của từng lựa chọn. Nếu hỏi về điểm chuẩn, nêu rõ năm và phương thức xét tuyển.",
+    "related": [
+      [
+        "Tra ngành và điểm chuẩn",
+        "/tuyen-sinh"
+      ],
+      [
+        "Học phí theo tín chỉ",
+        "/hoc-phi"
+      ],
+      [
+        "Thông tin cho phụ huynh",
+        "/phu-huynh"
+      ]
+    ]
+  },
+  "42": {
+    "help": "Để tìm đúng ấn bản, hãy chuẩn bị nhan đề, tên tác giả và năm xuất bản. Nếu không mở được tài liệu số, gửi kèm đường dẫn tài liệu và nội dung báo lỗi.",
+    "related": [
+      [
+        "Cách dùng thư viện số",
+        "/dich-vu#thu-vien"
+      ],
+      [
+        "Thẻ sinh viên điện tử",
+        "/dich-vu#the-sinh-vien"
+      ]
+    ]
+  },
+  "43": {
+    "help": "Khi hỏi về điều kiện dự tuyển, hãy nêu ngành đã tốt nghiệp, bậc học muốn đăng ký và hướng nghiên cứu dự kiến. Bạn có thể hỏi thêm về học phần bổ sung nếu chuyển ngành.",
+    "related": [
+      [
+        "Chương trình sau đại học",
+        "/tuyen-sinh?he=saudaihoc#chuong-trinh"
+      ],
+      [
+        "Nghiên cứu tại UTH",
+        "/nghien-cuu"
+      ]
+    ]
+  },
+  "44": {
+    "help": "Trước khi gửi bài, hãy đối chiếu chủ đề bản thảo với phạm vi của tạp chí và kiểm tra mẫu trình bày, cách trích dẫn cùng yêu cầu đối với hình và bảng.",
+    "related": [
+      [
+        "Hoạt động nghiên cứu",
+        "/nghien-cuu"
+      ],
+      [
+        "Tạp chí JTST",
+        "/don-vi/45"
+      ]
+    ]
+  },
+  "45": {
+    "help": "Khi tìm một bài báo, hãy thử mã DOI hoặc cụm từ trong nhan đề tiếng Anh. Đối chiếu tên tác giả, năm, tập và số tạp chí trước khi đưa vào danh mục tài liệu tham khảo.",
+    "related": [
+      [
+        "Tìm tài liệu qua thư viện số",
+        "/dich-vu#thu-vien"
+      ],
+      [
+        "Tạp chí KHCN và GTVT",
+        "/don-vi/44"
+      ]
+    ]
+  },
+  "46": {
+    "help": "Khi hỏi lịch huấn luyện, hãy nêu chức danh trên tàu, tên chứng chỉ bạn cần và thời hạn của chứng chỉ hiện có để hỏi đúng khóa học.",
+    "related": [
+      [
+        "Tra cứu văn bằng và chứng chỉ",
+        "/tra-cuu-van-bang"
+      ],
+      [
+        "Viện Năng lượng và Giao thông",
+        "/don-vi/51"
+      ]
+    ]
+  },
+  "47": {
+    "help": "Nếu cần kiểm tra đăng ký dự lễ tốt nghiệp, hãy ghi lại đợt tốt nghiệp, thời điểm đăng ký và thông tin xác nhận đã nhận được. Đối chiếu địa điểm và giờ có mặt theo thông báo của đợt đó.",
+    "related": [
+      [
+        "Thông báo mới",
+        "/thong-bao"
+      ],
+      [
+        "Xin giấy tờ sinh viên",
+        "/dich-vu#giay-to"
+      ],
+      [
+        "Đời sống sinh viên",
+        "/doi-song-sinh-vien"
+      ]
+    ]
+  },
+  "48": {
+    "help": "Khi hỏi về kỳ thi, hãy nêu tên chứng chỉ, trình độ và đợt dự thi mong muốn. Kiểm tra trước hạn đăng ký và giấy tờ cần mang vào phòng thi.",
+    "related": [
+      [
+        "Tra cứu văn bằng và chứng chỉ",
+        "/tra-cuu-van-bang"
+      ],
+      [
+        "Thông báo mới",
+        "/thong-bao"
+      ]
+    ]
+  },
+  "49": {
+    "help": "Nếu muốn học liên thông, hãy nêu ngành và trình độ đã tốt nghiệp, ngành dự định học và thời gian có thể đến lớp. Hỏi cách đối chiếu các học phần đã tích lũy.",
+    "related": [
+      [
+        "Tổng quan đào tạo",
+        "/dao-tao"
+      ],
+      [
+        "Tư vấn tuyển sinh",
+        "/don-vi/41"
+      ]
+    ]
+  },
+  "50": {
+    "help": "Khi xin giấy giới thiệu thực tập, hãy kiểm tra tên đầy đủ và địa chỉ của đơn vị tiếp nhận. Ghi rõ thời gian thực tập dự kiến và ngày bạn cần nhận giấy.",
+    "related": [
+      [
+        "Đăng ký nhận giấy tờ",
+        "/dich-vu#giay-to"
+      ],
+      [
+        "Phòng Đào tạo",
+        "/don-vi/35"
+      ]
+    ]
+  },
+  "51": {
+    "help": "Nếu đang tìm nơi thực tập, hãy nêu chuyên ngành, thời gian có thể tham gia và kỹ năng muốn rèn luyện. Hỏi về yêu cầu an toàn và chứng chỉ cần có trước khi bắt đầu.",
+    "related": [
+      [
+        "Huấn luyện hàng hải",
+        "/don-vi/46"
+      ],
+      [
+        "Hướng dẫn xin giấy tờ",
+        "/dich-vu#giay-to"
+      ]
+    ]
+  },
+  "52": {
+    "help": "Khi cân nhắc chương trình liên kết, hãy hỏi riêng về điều kiện chuyển tiếp, yêu cầu ngoại ngữ, học phí từng giai đoạn và trường cấp bằng.",
+    "related": [
+      [
+        "Các chương trình liên kết",
+        "/tuyen-sinh?he=quocte#chuong-trinh"
+      ],
+      [
+        "Hợp tác quốc tế",
+        "/hop-tac-quoc-te"
+      ],
+      [
+        "Thông tin cho phụ huynh",
+        "/phu-huynh"
+      ]
+    ]
+  },
+  "53": {
+    "help": "Khi tìm tư liệu về một kỳ đại hội, hãy xác định nhiệm kỳ, tên văn kiện và thời gian ban hành. Nếu cần trích dẫn, hỏi nơi lưu bản gốc của văn kiện.",
+    "related": [
+      [
+        "Lịch sử hình thành trường",
+        "/lich-su"
+      ],
+      [
+        "Quản trị đại học",
+        "/quan-tri"
+      ]
+    ]
+  },
+  "54": {
+    "help": "Khi đề xuất hoạt động cho đoàn viên, hãy nêu nhóm người tham gia, thời gian, địa điểm dự kiến và phần việc cần Công đoàn hỗ trợ.",
+    "related": [
+      [
+        "Tin tức và sự kiện",
+        "/tin-tuc"
+      ],
+      [
+        "Phòng Tổ chức cán bộ",
+        "/don-vi/36"
+      ]
+    ]
+  },
+  "55": {
+    "help": "Trước khi đăng ký hoạt động tình nguyện, hãy kiểm tra ca tham gia, điểm tập trung, đầu mối liên hệ và cách xác nhận tham gia sau hoạt động.",
+    "related": [
+      [
+        "Đời sống sinh viên",
+        "/doi-song-sinh-vien"
+      ],
+      [
+        "Tin tức và sự kiện",
+        "/tin-tuc"
+      ],
+      [
+        "Trung tâm Dịch vụ và Hỗ trợ sinh viên",
+        "/don-vi/47"
+      ]
+    ]
+  },
+  "56": {
+    "help": "Nếu chuẩn bị một buổi sinh hoạt chuyên đề, hãy chọn trước mốc thời gian hoặc tác phẩm cần tìm. Ghi lại xuất xứ, năm xuất bản và số trang cho từng đoạn trích.",
+    "related": [
+      [
+        "Tra cứu tài liệu tại thư viện",
+        "/dich-vu#thu-vien"
+      ],
+      [
+        "Đoàn và Hội sinh viên",
+        "/don-vi/55"
+      ]
+    ]
+  }
+}

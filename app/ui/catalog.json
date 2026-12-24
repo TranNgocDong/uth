@@ -1,0 +1,141 @@
+{
+  "cards": [
+    [
+      "school",
+      "Cổng sinh viên",
+      "Lịch học, điểm thi, học phí",
+      "all sinhvien giangvien",
+      0
+    ],
+    [
+      "how_to_reg",
+      "Tuyển sinh 2026",
+      "Tra ngành và điểm chuẩn",
+      "all thisinh phuhuynh",
+      1
+    ],
+    [
+      "menu_book",
+      "Đào tạo",
+      "Chương trình và học vụ",
+      "all sinhvien giangvien",
+      2
+    ],
+    [
+      "work",
+      "Học bổng UTH",
+      "Điều kiện và hồ sơ đăng ký",
+      "all sinhvien doitac thisinh phuhuynh",
+      3
+    ],
+    [
+      "verified",
+      "Tra cứu văn bằng",
+      "Xác minh bằng cấp chính quy",
+      "all sinhvien phuhuynh doitac",
+      4
+    ],
+    [
+      "workspace_premium",
+      "Hội đồng GS cơ sở",
+      "Hồ sơ xét chức danh GS, PGS",
+      "all giangvien",
+      5
+    ],
+    [
+      "local_library",
+      "Thư viện UTH",
+      "Giáo trình, luận văn và dữ liệu",
+      "all sinhvien giangvien",
+      7
+    ],
+    [
+      "support_agent",
+      "Hỗ trợ nghiệp vụ",
+      "Gửi câu hỏi và yêu cầu hỗ trợ",
+      "all sinhvien giangvien",
+      8
+    ],
+    ["mail", "Webmail", "Hộp thư điện tử của trường", "all giangvien", 12],
+    [
+      "campaign",
+      "Thông báo mới",
+      "Thông báo do trường công bố",
+      "all sinhvien thisinh giangvien phuhuynh",
+      13
+    ],
+    [
+      "history_edu",
+      "Sau đại học",
+      "Chương trình thạc sĩ và tiến sĩ",
+      "all thisinh giangvien",
+      9
+    ],
+    [
+      "cast_for_education",
+      "Đào tạo thường xuyên",
+      "Chương trình và lịch tuyển sinh",
+      "all thisinh",
+      10
+    ],
+    [
+      "calculate",
+      "Ước tính học phí",
+      "Tính theo số tín chỉ đăng ký",
+      "thisinh phuhuynh sinhvien",
+      "/hoc-phi"
+    ],
+    [
+      "location_on",
+      "Cơ sở đào tạo",
+      "Địa chỉ và chỉ đường",
+      "thisinh phuhuynh",
+      "/co-so-vat-chat"
+    ],
+    [
+      "sports_soccer",
+      "Đời sống sinh viên",
+      "Thẻ sinh viên và hoạt động",
+      "thisinh",
+      "/doi-song-sinh-vien"
+    ],
+    [
+      "forum",
+      "Tư vấn tuyển sinh",
+      "Liên hệ tư vấn chọn ngành",
+      "thisinh",
+      "/don-vi/41"
+    ],
+    [
+      "family_restroom",
+      "Góc phụ huynh",
+      "Chi phí và cơ hội việc làm",
+      "phuhuynh",
+      "/phu-huynh"
+    ],
+    [
+      "public",
+      "Đào tạo quốc tế",
+      "Chương trình và đối tác",
+      "all thisinh doitac",
+      11
+    ],
+    ["science", "Nghiên cứu", "Khoa học và công nghệ", "doitac", "/nghien-cuu"],
+    ["contacts", "Danh bạ UTH", "Liên hệ các đơn vị", "doitac", "/don-vi"],
+    [
+      "account_balance",
+      "Quản trị đại học",
+      "Cơ cấu và báo cáo",
+      "doitac",
+      "/quan-tri"
+    ]
+  ],
+  "groups": [
+    ["all", "Tổng quan"],
+    ["sinhvien", "Sinh viên"],
+    ["thisinh", "Thí sinh"],
+    ["giangvien", "Giảng viên"],
+    ["phuhuynh", "Phụ huynh"],
+    ["doitac", "Đối tác"]
+  ]
+}

@@ -1,0 +1,311 @@
+import * as T from "three";
+import { makeUtility } from "./utilityModels";
+import { makeBridge } from "./bridge";
+import { makeModel } from "./models";
+import { gallery } from "../ui/portalLinks";
+import { gsap } from "gsap";
+
+const palette = {
+  ink: "#111f23",
+  teal: "#036765",
+  muted: "#719091",
+  red: "#e62c3c",
+  paper: "#f0f1ed",
+};
+const tau = Math.PI * 2;
+const homeAngle = 0.71;
+
+// Only the portal downloads WebGL. Keep the poster visible until a real frame is ready.
+export function mountScene(canvas, controls, onReady, single) {
+  const context = canvas.getContext("webgl2", {
+    antialias: true,
+    alpha: true,
+    powerPreference: "low-power",
+  });
+  if (!context) return;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const renderer = new T.WebGLRenderer({
+    canvas,
+    context,
+    alpha: true,
+    antialias: true,
+  });
+  renderer.setClearColor(0x000000, 0);
+  const world = new T.Scene(),
+    ortho = new T.OrthographicCamera(),
+    perspective = new T.PerspectiveCamera();
+  const sun = new T.DirectionalLight("#ffffff", 2.25);
+  sun.position.set(-5, 10, 4);
+  world.add(new T.HemisphereLight("#ffffff", "#c6dadb", 1.65), sun);
+  const models = new Map();
+  const wipe = { progress: 1, fromRight: false };
+  let current = single || gallery[0][2],
+    last = null,
+    elapsed = 0,
+    start = 0,
+    frame,
+    tween;
+  let w,
+    h,
+    angle = homeAngle,
+    goal = angle,
+    pitch = 0.305,
+    tilt = pitch,
+    drag = null;
+  let manual = false,
+    active = true;
+
+  function get(id) {
+    if (!models.has(id)) {
+      const group =
+        id === "bridge"
+          ? makeBridge(T, palette)
+          : ["directory", "services", "notices", "certificate"].includes(id)
+            ? makeUtility(T, id, palette)
+            : makeModel(T, id, palette, invalidate);
+      models.set(id, group);
+      world.add(group);
+    }
+    return models.get(id);
+  }
+  function render(id) {
+    const group = get(id);
+    for (const other of models.values()) other.visible = group === other;
+    if (id === "bridge") {
+      group.rotation.y = angle;
+      group.userData.travel(elapsed);
+      // Fit the full span at every angle, including the end-on views.
+      const span = Math.max(
+        17.15,
+        Math.abs(Math.cos(angle)) * 18.56 +
+          Math.abs(Math.sin(angle)) * 2.25 +
+          0.62,
+      );
+      const rise =
+        8.27 * Math.cos(pitch) +
+        13.8 * Math.abs(Math.sin(angle)) * Math.sin(pitch);
+      const height = Math.max(10.15, rise + 1.15, (span * h) / w);
+      const width = (height * w) / h;
+      ortho.left = -width / 2;
+      ortho.right = width / 2;
+      // Center the deck and pier footings while the camera tilts.
+      const lift =
+        0.38 * Math.cos(pitch) -
+        2.45 * Math.abs(Math.sin(angle)) * Math.sin(pitch);
+      ortho.top = height / 2 + lift;
+      ortho.bottom = -height / 2 + lift;
+      ortho.position.set(0, 20 * Math.sin(pitch), 20 * Math.cos(pitch));
+      ortho.lookAt(0, 0, 0);
+      ortho.updateProjectionMatrix();
+      renderer.render(world, ortho);
+    } else {
+      group.rotation.y = angle - homeAngle;
+      group.rotation.x = pitch - 0.305;
+      const fitted = id === "admission" || id === "news";
+      const area =
+        single || w < 520
+          ? Math.max(fitted ? 8.4 : 8.2, ((fitted ? 14.6 : 13.6) * h) / w)
+          : Math.max(9.5, (16.45 * h) / w);
+      perspective.aspect = w / h;
+      perspective.fov = (2 * Math.atan(area / 30.5) * 180) / Math.PI;
+      perspective.position.set(0, 2.8, 15);
+      perspective.lookAt(0, 0, 0);
+      perspective.updateProjectionMatrix();
+      renderer.render(world, perspective);
+    }
+  }
+
+  function paint() {
+    if (!w || !h || !active) return;
+    if (last && wipe.progress < 1) {
+      const edge = Math.round(w * wipe.progress);
+      renderer.setScissorTest(true);
+      renderer.setScissor(wipe.fromRight ? 0 : edge, 0, w - edge, h);
+      render(last);
+      renderer.setScissor(wipe.fromRight ? w - edge : 0, 0, edge, h);
+      render(current);
+      renderer.setScissorTest(false);
+    } else render(current);
+    controls.style.setProperty(
+      "--heading",
+      ((angle - homeAngle) / tau) * 100 + "%",
+    );
+  }
+  function tick(t) {
+    frame = 0;
+    if (!active || document.hidden || paused || offscreen) return;
+    const dt = Math.min(0.066, (t - start) / 1000);
+    start = t;
+    if (!reduced.matches) {
+      elapsed += dt;
+      if (!manual)
+        goal =
+          homeAngle +
+          (single
+            ? Math.sin(elapsed * 0.4) * 0.21
+            : Math.sin(elapsed * 0.47) * 0.24);
+    }
+    if (current === "news" || current === "certificate")
+      goal = T.MathUtils.clamp(goal, homeAngle - 0.9, homeAngle + 0.9);
+    const k = reduced.matches ? 1 : 1 - Math.exp(-dt * 13);
+    angle += (goal - angle) * k;
+    pitch += (tilt - pitch) * k;
+    paint();
+    if (
+      !reduced.matches &&
+      (wipe.progress < 1 ||
+        current === "bridge" ||
+        !manual ||
+        Math.abs(goal - angle) > 0.0001 ||
+        Math.abs(tilt - pitch) > 0.0001)
+    )
+      frame = requestAnimationFrame(tick);
+  }
+  function invalidate() {
+    if (!frame && active && !paused && !document.hidden)
+      frame = requestAnimationFrame(tick);
+  }
+  function size() {
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    renderer.setPixelRatio(
+      Math.min(
+        devicePixelRatio,
+        w < 650 ? 2 : 1.65,
+        Math.sqrt(2100000 / Math.max(1, w * h)),
+      ),
+    );
+    renderer.setSize(w, h, false);
+    paint();
+  }
+  function preview(next, fromRight = false) {
+    if (current === next) return;
+    tween?.kill();
+    last = wipe.progress > 0.5 ? current : last;
+    current = next;
+    wipe.fromRight = fromRight;
+    angle = goal = homeAngle;
+    tilt = pitch = 0.305;
+    manual = false;
+    get(next);
+    wipe.progress = reduced.matches || last === current ? 1 : 0;
+    if (wipe.progress === 0) {
+      tween = gsap.to(wipe, {
+        progress: 1,
+        duration: 0.46,
+        ease: "power3.inOut",
+        onComplete: () => {
+          last = null;
+        },
+      });
+    }
+    invalidate();
+  }
+  function steer(amount) {
+    manual = true;
+    if (amount === 0) {
+      angle = homeAngle + ((angle - homeAngle) % tau);
+      if (angle - homeAngle > Math.PI) angle -= tau;
+      if (homeAngle - angle > Math.PI) angle += tau;
+      goal = homeAngle;
+      tilt = 0.305;
+    } else goal += amount;
+    invalidate();
+  }
+  function grab(e) {
+    // The hub uses touch swipes to browse. A detail page always rotates its own model.
+    if (
+      !e.isPrimary ||
+      e.button !== 0 ||
+      (!single && e.pointerType === "touch")
+    )
+      return;
+    canvas.setPointerCapture(e.pointerId);
+    drag = { x: e.clientX, y: e.clientY, angle, pitch };
+    manual = true;
+    goal = angle;
+    tilt = pitch;
+  }
+  function turn(e) {
+    if (!drag || !canvas.hasPointerCapture(e.pointerId)) return;
+    goal = drag.angle + ((e.clientX - drag.x) * tau) / w;
+    tilt = T.MathUtils.clamp(
+      drag.pitch + ((e.clientY - drag.y) * 1.12) / h,
+      0.06,
+      0.75,
+    );
+    invalidate();
+  }
+  function release() {
+    drag = null;
+  }
+  function lost(e) {
+    e.preventDefault();
+    active = false;
+    onReady(false);
+  }
+  function restored() {
+    active = true;
+    size();
+    invalidate();
+    onReady(true);
+  }
+  const events = [
+    [canvas, "pointerdown", grab],
+    [canvas, "pointermove", turn],
+    [canvas, "lostpointercapture", release],
+    [canvas, "webglcontextlost", lost],
+    [canvas, "webglcontextrestored", restored],
+    [reduced, "change", invalidate],
+    [document, "visibilitychange", invalidate],
+  ];
+  events.forEach(([node, event, fn]) => node.addEventListener(event, fn));
+  // The modal covers the model. Stop rendering until the dialog closes.
+  let paused = false,
+    offscreen = false;
+  const visibility = new IntersectionObserver(([entry]) => {
+    offscreen = !entry.isIntersecting;
+    if (!offscreen) invalidate();
+  });
+  visibility.observe(canvas);
+  const modalObserver = new MutationObserver(() => {
+    paused = !!document.querySelector("dialog[open]");
+    if (!paused) invalidate();
+  });
+  document.querySelectorAll("dialog").forEach((node) =>
+    modalObserver.observe(node, {
+      attributes: true,
+      attributeFilter: ["open"],
+    }),
+  );
+  const observer = new ResizeObserver(size);
+  observer.observe(canvas);
+  size();
+  invalidate();
+  onReady(true);
+
+  return {
+    preview,
+    steer,
+    dispose() {
+      active = false;
+      events.forEach(([node, event, fn]) =>
+        node.removeEventListener(event, fn),
+      );
+      observer.disconnect();
+      visibility.disconnect();
+      modalObserver.disconnect();
+      cancelAnimationFrame(frame);
+      tween?.kill();
+      const resources = new Set();
+      world.traverse((o) => {
+        if (o.isInstancedMesh) resources.add(o);
+        if (o.geometry) resources.add(o.geometry);
+        if (o.material) resources.add(o.material);
+        if (o.material?.map) resources.add(o.material.map);
+      });
+      resources.forEach((r) => r.dispose());
+      renderer.dispose();
+    },
+  };
+}

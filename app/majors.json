@@ -1,0 +1,578 @@
+[
+  {
+    "code": "UTHCCK01A",
+    "name": "Công nghệ kỹ thuật cơ khí",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 936,
+    "description": "Từ bản vẽ đến chi tiết máy, tìm hiểu cách chọn vật liệu, gia công và kiểm tra độ chính xác của sản phẩm.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHCDK01A",
+    "name": "Công nghệ kỹ thuật điều khiển và tự động hóa",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 1080,
+    "description": "Hình dung một dây chuyền tự phân loại hàng. Cảm biến nhận biết sản phẩm, bộ điều khiển xử lý tín hiệu và máy đưa hàng đến đúng vị trí.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHCGT01D",
+    "name": "Công nghệ kỹ thuật giao thông",
+    "track": "Chuẩn",
+    "location": "TP.HCM",
+    "score": 900,
+    "description": "Hai hướng chính là quy hoạch và quản lý giao thông, logistics và hạ tầng giao thông. Cùng xem xét cách tổ chức luồng người và hàng hóa.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHCOT01A",
+    "name": "Công nghệ kỹ thuật ô tô",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 931,
+    "description": "Tìm hiểu cách các hệ thống trên xe hoạt động và cách dùng dữ liệu chẩn đoán để xác định bộ phận cần kiểm tra, bảo dưỡng.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHGIT01V",
+    "name": "Công nghệ thông tin và khoa học dữ liệu",
+    "track": "Tiên tiến",
+    "location": "Vũng Tàu",
+    "score": 600,
+    "description": "Mã này tại Vũng Tàu gồm hai hướng. Công nghệ thông tin tập trung vào xây dựng hệ thống, còn Khoa học dữ liệu và AI khai thác thông tin từ dữ liệu.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHGIT02V",
+    "name": "Công nghệ số và kinh tế số",
+    "track": "Tiên tiến",
+    "location": "Vũng Tàu",
+    "score": 600,
+    "description": "Nhóm này kết hợp hai hướng tại Vũng Tàu, gồm truyền thông số và đổi mới sáng tạo, kinh tế số và trí tuệ nhân tạo.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHHQL01A",
+    "name": "Hệ thống thông tin quản lý",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Tìm hiểu cách thiết kế hệ thống giúp doanh nghiệp theo dõi đơn hàng, quản lý hàng tồn và tổng hợp số liệu phục vụ quyết định kinh doanh.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHHQL02A",
+    "name": "Kinh tế số và trí tuệ nhân tạo",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Chuyên ngành thuộc Hệ thống thông tin quản lý. Một ví dụ là dùng dữ liệu giao dịch để phân tích nhu cầu và dự báo sức mua.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHHQL02E",
+    "name": "Kinh tế số và trí tuệ nhân tạo",
+    "track": "Tiếng Anh",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Chuyên ngành thuộc Hệ thống thông tin quản lý. Một ví dụ là dùng dữ liệu giao dịch để phân tích nhu cầu và dự báo sức mua.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKCK01A",
+    "name": "Cơ khí tự động",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 898,
+    "description": "Từ cơ cấu truyền động đến máy lắp ráp, hướng cơ khí này tìm cách để máy thực hiện một chuỗi thao tác chính xác và lặp lại được.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKCK02A",
+    "name": "Cơ khí đường sắt tốc độ cao và đường sắt đô thị",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 680,
+    "description": "Chuyên ngành Kỹ thuật cơ khí tập trung vào phương tiện đường sắt, từ kết cấu toa xe đến các bộ phận giúp đoàn tàu vận hành.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKCK03A",
+    "name": "Kỹ thuật cơ khí hàng không",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Áp dụng kỹ thuật cơ khí vào kết cấu và hệ thống trên máy bay. Bài toán điển hình là chọn vật liệu vừa nhẹ vừa chịu được tải trọng.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKDK01A",
+    "name": "Kỹ thuật điều khiển và tự động hóa",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 963,
+    "description": "Tìm hiểu cách xây dựng mô hình và thiết kế bộ điều khiển để hệ thống giữ đúng tốc độ, vị trí hoặc nhiệt độ khi điều kiện thay đổi.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKDK02A",
+    "name": "Điều khiển thiết bị bay không người lái (UAS)",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 680,
+    "description": "Ứng dụng kỹ thuật điều khiển và tự động hóa để thiết bị bay giữ thăng bằng, bám quỹ đạo và phản hồi tín hiệu từ cảm biến.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKDK03A",
+    "name": "Kỹ thuật năng lượng gió và tự động hóa",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 680,
+    "description": "Tìm hiểu cách hệ thống điều khiển điều chỉnh hoạt động của tua-bin khi hướng gió và tốc độ gió thay đổi.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKDK04A",
+    "name": "Điều khiển tự động và tín hiệu đường sắt",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 680,
+    "description": "Tập trung vào thông tin tín hiệu, điều khiển và phối hợp chạy tàu trên đường sắt tốc độ cao và đường sắt đô thị.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKDL01A",
+    "name": "Khoa học dữ liệu",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 780,
+    "description": "Gồm hướng khoa học dữ liệu và hướng blockchain kết hợp AI. Một bài toán thường gặp là phát hiện mẫu bất thường trong tập dữ liệu lớn.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKDV01A",
+    "name": "Kỹ thuật điện tử – viễn thông",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 868,
+    "description": "Theo dõi đường đi của tín hiệu từ mạch điện tử ở thiết bị phát qua kênh truyền đến bộ thu và xử lý tín hiệu.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKGT01D",
+    "name": "Kỹ thuật xây dựng công trình giao thông",
+    "track": "Chuẩn",
+    "location": "TP.HCM",
+    "score": 919,
+    "description": "Gồm ba hướng xây dựng cầu đường, đường bộ và công trình giao thông đô thị. Ví dụ điển hình là thiết kế cầu vượt cho một nút giao đông xe.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKGT02D",
+    "name": "Xây dựng đường sắt tốc độ cao và đường sắt đô thị",
+    "track": "Chuẩn",
+    "location": "TP.HCM",
+    "score": 680,
+    "description": "Thuộc ngành Kỹ thuật xây dựng công trình giao thông. Trọng tâm là hạ tầng tuyến tàu, từ nền đường và đường ray đến các công trình trên tuyến.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKHH01A",
+    "name": "Khoa học hàng hải – điện và cơ điện tử",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Hai hướng gồm kỹ thuật điện, điện tử và điều khiển cùng với cơ điện tử. Tìm hiểu cách hệ thống điện phối hợp với máy móc trên tàu.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKHH01V",
+    "name": "Khoa học hàng hải – đường thủy và cảng",
+    "track": "Tiên tiến",
+    "location": "Vũng Tàu",
+    "score": 600,
+    "description": "Tại Vũng Tàu, mã này gồm quản lý hàng hải và đường thủy, quản lý cảng và logistics. Cả hai cùng gắn với hành trình của tàu và hàng hóa.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKHH02A",
+    "name": "Quản lý hàng hải và đường thủy",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Chuyên ngành Khoa học hàng hải về tổ chức giao thông trên biển và đường thủy, từ luồng tàu đến phối hợp hoạt động của phương tiện.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKHH03D",
+    "name": "Điều khiển và quản lý tàu biển",
+    "track": "Chuẩn",
+    "location": "TP.HCM",
+    "score": 903,
+    "description": "Hướng Khoa học hàng hải gắn với buồng lái, lập kế hoạch hành trình, sử dụng thiết bị dẫn đường và tổ chức công việc trên tàu.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKHH04D",
+    "name": "Khai thác máy tàu thủy và quản lý kỹ thuật",
+    "track": "Chuẩn",
+    "location": "TP.HCM",
+    "score": 901,
+    "description": "Hướng Khoa học hàng hải tập trung vào buồng máy. Tìm hiểu cách vận hành, theo dõi tình trạng và lên kế hoạch bảo dưỡng thiết bị trên tàu.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKHH05A",
+    "name": "Quản lý cảng và logistics",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 836,
+    "description": "Chuyên ngành Khoa học hàng hải gắn với việc bố trí cầu bến, xếp dỡ hàng, quản lý kho bãi và kết nối cảng với mạng lưới vận tải.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKMT01D",
+    "name": "Kỹ thuật môi trường",
+    "track": "Chuẩn",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Gồm kỹ thuật môi trường và quản lý an toàn, môi trường. Một ví dụ là đánh giá nguồn phát sinh chất thải và lựa chọn cách xử lý.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKMT02A",
+    "name": "Logistics xanh và phát triển bền vững",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Hướng liên ngành giữa logistics và môi trường. Thử so sánh hai phương án giao hàng theo quãng đường, mức tiêu hao nhiên liệu và lượng phát thải.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKMT02V",
+    "name": "Logistics xanh và phát triển bền vững",
+    "track": "Tiên tiến",
+    "location": "Vũng Tàu",
+    "score": 600,
+    "description": "Hướng liên ngành giữa logistics và môi trường. Thử so sánh hai phương án giao hàng theo quãng đường, mức tiêu hao nhiên liệu và lượng phát thải.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKOT01A",
+    "name": "Kỹ thuật ô tô",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 836,
+    "description": "Gồm cơ khí ô tô và cơ điện tử ô tô. Tìm hiểu mối liên hệ giữa kết cấu cơ khí, cảm biến và hệ thống điều khiển trên xe.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKQX01A",
+    "name": "Quản lý xây dựng",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Lập kế hoạch dự án, điều phối nhân lực và vật tư, theo dõi tiến độ và chất lượng từ khi chuẩn bị thi công đến khi bàn giao công trình.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKTD01A",
+    "name": "Kỹ thuật điện",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 868,
+    "description": "Gồm điện công nghiệp, hệ thống điện giao thông và năng lượng tái tạo. Bài toán chung là đưa điện từ nguồn phát đến nơi sử dụng.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKTH01A",
+    "name": "Quản trị logistics và vận tải đa phương thức",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 868,
+    "description": "Chuyên ngành Khai thác vận tải về phối hợp nhiều phương thức trong cùng hành trình, chẳng hạn chuyển một lô hàng từ xe tải sang tàu biển.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKTH01V",
+    "name": "Khai thác vận tải",
+    "track": "Tiên tiến",
+    "location": "Vũng Tàu",
+    "score": 600,
+    "description": "Tại Vũng Tàu, mã này có hai hướng là quản lý và kinh doanh vận tải, quản trị logistics và vận tải đa phương thức.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKTH02A",
+    "name": "Khai thác đường sắt tốc độ cao và đường sắt đô thị",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 680,
+    "description": "Chuyên ngành Khai thác vận tải tập trung vào vận hành tuyến, xây dựng lịch chạy tàu và điều phối phương tiện theo nhu cầu đi lại.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKTH03A",
+    "name": "Quản lý và kinh doanh vận tải",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Hướng Khai thác vận tải gắn với hoạt động của doanh nghiệp, từ xác định nhu cầu và tổ chức đội xe đến tính chi phí từng tuyến.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKTT01D",
+    "name": "Kỹ thuật tàu thủy",
+    "track": "Chuẩn",
+    "location": "TP.HCM",
+    "score": 680,
+    "description": "Tìm hiểu kết cấu tàu thủy, công trình nổi và quản lý hệ thống công nghiệp. Một bài toán tiêu biểu là đánh giá độ ổn định khi tải trọng thay đổi.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKTV01A",
+    "name": "Kinh tế hàng hải và đường thủy",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Chuyên ngành Kinh tế vận tải gắn với dòng hàng trên biển và đường thủy. So sánh chi phí, nhu cầu và hiệu quả của các phương án vận chuyển.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKTV01V",
+    "name": "Kinh tế hàng hải và đường thủy",
+    "track": "Tiên tiến",
+    "location": "Vũng Tàu",
+    "score": 600,
+    "description": "Chuyên ngành Kinh tế vận tải gắn với dòng hàng trên biển và đường thủy. So sánh chi phí, nhu cầu và hiệu quả của các phương án vận chuyển.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKTV02A",
+    "name": "Kinh tế hàng không",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Ứng dụng kinh tế vận tải vào thị trường hàng không. Thử phân tích lượng khách, nhu cầu vận chuyển hàng và chi phí vận hành một đường bay.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKTX01A",
+    "name": "Kinh tế xây dựng",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Tìm hiểu cách tính khối lượng từ bản vẽ, lập dự toán và theo dõi chi phí trong suốt quá trình thực hiện dự án xây dựng.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKTX02A",
+    "name": "Kinh tế và quản lý bất động sản",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Chuyên ngành thuộc Kinh tế xây dựng. Trọng tâm là phân tích giá trị, nhu cầu sử dụng và phương án khai thác bất động sản.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKXD01A",
+    "name": "Xây dựng dân dụng và công nghiệp",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Chuyên ngành Kỹ thuật xây dựng gắn với thiết kế kết cấu và tổ chức thi công các công trình như nhà ở, văn phòng, nhà xưởng.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKXD02A",
+    "name": "Thiết kế nội thất",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Chuyên ngành thuộc Kỹ thuật xây dựng. Tìm hiểu cách tổ chức không gian, phối hợp ánh sáng và vật liệu theo nhu cầu của người sử dụng.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKXD03A",
+    "name": "Xây dựng dân dụng ứng dụng công nghệ số",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Kết hợp kỹ thuật xây dựng với mô hình số để hình dung công trình, kiểm tra các bộ phận và phối hợp công việc trước khi thi công.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHKXT01D",
+    "name": "Xây dựng và quản lý cảng, công trình giao thông thủy",
+    "track": "Chuẩn",
+    "location": "TP.HCM",
+    "score": 680,
+    "description": "Hướng Kỹ thuật xây dựng công trình thủy về thiết kế, thi công và bảo trì hạ tầng cảng, cầu bến và các công trình trên tuyến đường thủy.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHLAW01A",
+    "name": "Luật và chính sách hàng hải",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 868,
+    "description": "Áp dụng kiến thức luật vào hoạt động hàng hải. Tình huống điển hình là xác định quyền và nghĩa vụ của các bên trong hợp đồng vận chuyển.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHLAW01V",
+    "name": "Luật và chính sách hàng hải",
+    "track": "Tiên tiến",
+    "location": "Vũng Tàu",
+    "score": 800,
+    "description": "Áp dụng kiến thức luật vào hoạt động hàng hải. Tình huống điển hình là xác định quyền và nghĩa vụ của các bên trong hợp đồng vận chuyển.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHLOG01A",
+    "name": "Logistics và quản lý chuỗi cung ứng",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 999,
+    "description": "Theo dõi một đơn hàng từ nhà cung cấp đến người nhận, tìm hiểu cách phối hợp việc mua hàng, lưu kho, phân phối và vận chuyển.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHLOG01E",
+    "name": "Logistics và quản lý chuỗi cung ứng",
+    "track": "Tiếng Anh",
+    "location": "TP.HCM",
+    "score": 789,
+    "description": "Theo dõi một đơn hàng từ nhà cung cấp đến người nhận, tìm hiểu cách phối hợp việc mua hàng, lưu kho, phân phối và vận chuyển.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHLOG01V",
+    "name": "Logistics và quản lý chuỗi cung ứng",
+    "track": "Tiên tiến",
+    "location": "Vũng Tàu",
+    "score": 680,
+    "description": "Theo dõi một đơn hàng từ nhà cung cấp đến người nhận, tìm hiểu cách phối hợp việc mua hàng, lưu kho, phân phối và vận chuyển.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHMMT01A",
+    "name": "Mạng máy tính và truyền thông dữ liệu",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Hai hướng trong mã này là mạng máy tính và truyền thông dữ liệu, kỹ thuật thiết kế vi mạch và AI.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHNNA01A",
+    "name": "Ngôn ngữ Anh",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Tìm hiểu cách tiếng Anh được sử dụng trong giao tiếp, biên dịch và trao đổi công việc giữa những người có nền tảng văn hóa khác nhau.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHNNA01E",
+    "name": "Tiếng Anh thương mại, logistics và vận tải quốc tế",
+    "track": "Tiếng Anh",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Chuyên ngành Ngôn ngữ Anh gắn với giao dịch thương mại, trao đổi chứng từ và phối hợp vận chuyển hàng hóa qua biên giới.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHNNA01V",
+    "name": "Ngôn ngữ Anh",
+    "track": "Tiên tiến",
+    "location": "Vũng Tàu",
+    "score": 600,
+    "description": "Tìm hiểu cách tiếng Anh được sử dụng trong giao tiếp, biên dịch và trao đổi công việc giữa những người có nền tảng văn hóa khác nhau.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHQTD01A",
+    "name": "Quản trị kinh doanh",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Gồm bốn hướng là quản trị kinh doanh, kinh tế biển, quản lý và công nghệ thiết bị bay không người lái (UAV), kinh tế không gian tầm thấp.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHQTD01V",
+    "name": "Quản trị kinh doanh",
+    "track": "Tiên tiến",
+    "location": "Vũng Tàu",
+    "score": 600,
+    "description": "Gồm bốn hướng là quản trị kinh doanh, kinh tế biển, quản lý và công nghệ thiết bị bay không người lái (UAV), kinh tế không gian tầm thấp.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHUIT01A",
+    "name": "Truyền thông số và đổi mới sáng tạo",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Chuyên ngành Công nghệ thông tin về ứng dụng nền tảng số để xây dựng nội dung, đưa sản phẩm đến người dùng và phân tích phản hồi.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHUIT02A",
+    "name": "Smart logistics",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Chuyên ngành Công nghệ thông tin ứng dụng vào logistics thông minh. Ví dụ, phần mềm theo dõi vị trí kiện hàng và đề xuất thứ tự giao hàng.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHUIT02V",
+    "name": "Smart logistics",
+    "track": "Tiên tiến",
+    "location": "Vũng Tàu",
+    "score": 600,
+    "description": "Chuyên ngành Công nghệ thông tin ứng dụng vào logistics thông minh. Ví dụ, phần mềm theo dõi vị trí kiện hàng và đề xuất thứ tự giao hàng.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHUIT03A",
+    "name": "Khoa học dữ liệu và AI",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Chuyên ngành Công nghệ thông tin về xử lý dữ liệu và tích hợp trí tuệ nhân tạo vào phần mềm, chẳng hạn một ứng dụng dự báo lưu lượng xe.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHUIT04A",
+    "name": "Công nghệ ô tô số",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Chuyên ngành Công nghệ thông tin gắn với phần mềm trên xe, dữ liệu cảm biến và các ứng dụng kết nối phương tiện.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHUIT05A",
+    "name": "Công nghệ thông tin",
+    "track": "Tiên tiến",
+    "location": "TP.HCM",
+    "score": 720,
+    "description": "Tìm hiểu quy trình xây dựng ứng dụng từ phân tích nhu cầu, thiết kế dữ liệu đến lập trình, kiểm thử và vận hành hệ thống.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  },
+  {
+    "code": "UTHUIT05E",
+    "name": "Công nghệ thông tin",
+    "track": "Tiếng Anh",
+    "location": "TP.HCM",
+    "score": 686,
+    "description": "Tìm hiểu quy trình xây dựng ứng dụng từ phân tích nhu cầu, thiết kế dữ liệu đến lập trình, kiểm thử và vận hành hệ thống.",
+    "source": "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+  }
+]

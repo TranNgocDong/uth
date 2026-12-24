@@ -1,0 +1,602 @@
+{
+  "gioi-thieu": {
+    "title": "Giới thiệu UTH",
+    "lead": "Từ các lớp đào tạo hàng hải ở phía Nam, Trường Đại học Giao thông vận tải TP.HCM (UTH) mở rộng sang nhiều lĩnh vực, từ xây dựng công trình đến công nghệ và kinh tế vận tải.",
+    "sections": [
+      {
+        "heading": "Một chuyến hàng, nhiều ngành học",
+        "text": "Để một lô hàng rời cảng, người điều khiển tàu phải hiểu luồng chạy, người làm logistics phải tính lịch giao nhận, còn chuyên viên luật hàng hải cần nắm rõ trách nhiệm của các bên. Cả ba hướng nghề đều có trong danh mục đào tạo của UTH."
+      },
+      {
+        "heading": "Từ phòng mô phỏng đến doanh nghiệp",
+        "text": "Trong phòng mô phỏng đường sắt, sinh viên tập điều độ và xử lý sự cố. Ở Học kỳ doanh nghiệp, người học nhận nhiệm vụ tại đơn vị đối tác, làm việc dưới sự hướng dẫn của kỹ sư và chuyên gia. Trường và doanh nghiệp cùng đánh giá kết quả."
+      },
+      {
+        "heading": "Tìm đúng trường khi xét tuyển",
+        "text": "Mã tuyển sinh năm 2026 của Trường Đại học Giao thông vận tải TP.HCM là UTH. Khi tra cứu nguyện vọng, hãy đối chiếu cả tên chương trình và mã xét tuyển vì một ngành có thể có nhiều lựa chọn."
+      }
+    ],
+    "sources": [
+      [
+        "Lịch sử hình thành",
+        "https://ut.edu.vn/articles/lich-su-hinh-thanh-8.html"
+      ],
+      [
+        "Thông tin tuyển sinh 2026",
+        "https://ut.edu.vn/thong-bao-moi/thong-tin-tuyen-sinh-nam-2026-29511.html"
+      ],
+      [
+        "Phòng mô phỏng đường sắt",
+        "https://tuyensinh.ut.edu.vn/loi-giai-cho-noi-lo-hoc-xong-co-lam-duoc-viec-nganh-duong-sat/"
+      ],
+      [
+        "Học kỳ doanh nghiệp",
+        "https://tuyensinh.ut.edu.vn/uth-rut-ngan-khoang-cach-tu-giang-duong-den-doanh-nghiep/"
+      ]
+    ]
+  },
+  "lich-su": {
+    "title": "Lịch sử hình thành",
+    "lead": "Khóa đầu tiên có 253 sinh viên. Trong số họ có những người học cách điều khiển tàu biển, những người học đóng tàu và cả những người học cách tổ chức vận tải.",
+    "sections": [
+      {
+        "heading": "1988 · Lớp học đầu tiên",
+        "text": "Ngày 18/5/1988, Bộ Giao thông vận tải và Bưu điện thành lập trung tâm đào tạo tại TP.HCM. Năm học 1988–1989, trung tâm có 20 cán bộ, giảng viên. Đến tháng 1/1989, đơn vị mang tên Trung tâm Đại học Hàng hải phía Nam."
+      },
+      {
+        "heading": "1991 · Phân hiệu Đại học Hàng hải",
+        "text": "Ngày 20/8/1991, Bộ Giao thông vận tải chuyển trung tâm thành phân hiệu trực thuộc Trường Đại học Hàng hải. Nhu cầu nhân lực ở phía Nam khi ấy đã mở rộng sang cả đường bộ, đường sắt và hàng không."
+      },
+      {
+        "heading": "2001 · Trường đại học tại TP.HCM",
+        "text": "Ngày 26/4/2001, Thủ tướng ký Quyết định 66/2001/QĐ-TTg thành lập Trường Đại học Giao thông vận tải TP.HCM trên cơ sở phân hiệu. Đây là mốc thành lập trường, sau gần 13 năm kể từ ngày ra đời trung tâm."
+      },
+      {
+        "heading": "2013 · Huân chương Độc lập hạng Ba",
+        "text": "Năm 2013, tròn 25 năm kể từ khi trung tâm được thành lập, trường được tặng Huân chương Độc lập hạng Ba theo Quyết định số 883/QĐ-CTN ngày 15/5/2013."
+      },
+      {
+        "heading": "2026 · Nhận cờ đăng cai AMFUF",
+        "text": "Tại phiên bế mạc Diễn đàn các trường đại học hàng hải và thủy sản châu Á lần thứ 24 ở Hải Phòng, UTH nhận cờ đăng cai kỳ tiếp theo vào năm 2027. Tại diễn đàn, nhóm nghiên cứu của trường giành giải Nhì với báo cáo về điều khiển phương tiện tự hành dưới nước."
+      }
+    ],
+    "sources": [
+      [
+        "Lịch sử hình thành trường",
+        "https://ut.edu.vn/articles/lich-su-hinh-thanh-8.html"
+      ],
+      [
+        "Thành tích và khen thưởng của trường",
+        "https://tuyensinh.ut.edu.vn/tong-quan/"
+      ],
+      [
+        "UTH tại Diễn đàn AMFUF 2026",
+        "https://tuyensinh.ut.edu.vn/uth-ghi-dau-an-tai-amfuf-2026-va-chinh-thuc-dang-cai-dien-dan-nam-2027/"
+      ]
+    ]
+  },
+  "su-menh": {
+    "title": "Sứ mệnh và tầm nhìn",
+    "lead": "UTH đào tạo kỹ sư, nhà nghiên cứu và cán bộ quản lý cho lĩnh vực giao thông vận tải. Trường cũng nghiên cứu và chuyển giao công nghệ cho các đơn vị hoạt động trong ngành.",
+    "sections": [
+      {
+        "heading": "Mục tiêu đến năm 2030",
+        "text": "UTH đặt mục tiêu trở thành trường đại học đa ngành có uy tín trong khu vực, với thế mạnh về đào tạo và nghiên cứu giao thông vận tải. Một phần của kế hoạch là điều chỉnh ngành học và bậc đào tạo theo nhu cầu nhân lực."
+      },
+      {
+        "heading": "Triết lý giáo dục trong từng môn học",
+        "text": "“Kiến thức – Kỹ năng – Sáng tạo – Hội nhập” là bốn thành tố trong triết lý giáo dục của UTH. Chẳng hạn, chương trình Kỹ thuật xây dựng công trình giao thông đối chiếu từng chuẩn đầu ra với bốn thành tố này để xác định năng lực sinh viên cần đạt."
+      },
+      {
+        "heading": "Khi câu hỏi đến từ thực tế",
+        "text": "Ở Đồng bằng sông Cửu Long, nên cho phương tiện thủy khởi hành vào lúc nào? Từ câu hỏi đó, một nhóm sinh viên UTH xây dựng hệ thống hỗ trợ ra quyết định và giành giải Ba tại Euréka năm 2026."
+      }
+    ],
+    "sources": [
+      [
+        "Sứ mệnh và tầm nhìn đến năm 2030",
+        "https://ut.edu.vn/articles/su-menh---tam-nhin-13.html"
+      ],
+      [
+        "Triết lý giáo dục trong chương trình đào tạo, bảng 3.2 và 3.3",
+        "https://daotao.ut.edu.vn/userfiles/files/CTDT%20cap%20nhat/CTDT_Nganh%20CTGT_K2020-web.pdf#page=10"
+      ],
+      [
+        "Đề tài đoạt giải Euréka 2026",
+        "https://strdd.ut.edu.vn/?p=6613"
+      ]
+    ]
+  },
+  "co-so-vat-chat": {
+    "title": "Các cơ sở của UTH",
+    "lead": "UTH có năm giảng đường tại TP.HCM và một khu thực hành tại Đồng Nai. Trước buổi học đầu tiên, hãy đối chiếu tên đường trên lịch học với địa chỉ của từng cơ sở.",
+    "sections": [
+      {
+        "heading": "Võ Oanh, An Khánh và Tô Ký",
+        "text": "Giảng đường Võ Oanh ở số 2 Võ Oanh, phường Thạnh Mỹ Tây. Tại phường An Khánh, địa chỉ là số 10 đường số 12. Giảng đường Tô Ký nằm ở số 70 Tô Ký, phường Trung Mỹ Tây."
+      },
+      {
+        "heading": "Phước Thắng và Phú Thuận",
+        "text": "Giảng đường Phước Thắng ở số 17 đường 3 Tháng 2. Giảng đường Phú Thuận ở số 33 Đào Trí. Khi tra đường đi, nên nhập đủ số nhà và tên phường để phân biệt các tuyến đường trùng tên."
+      },
+      {
+        "heading": "Khu thực hành Đồng Nai",
+        "text": "Tại xã Bình An, khu thực hành rộng 20 ha có các khu vực dành cho cơ khí ô tô, logistics, xây dựng, đường sắt tốc độ cao và an toàn giao thông. Sinh viên cũng học giáo dục thể chất và quốc phòng tại đây."
+      }
+    ],
+    "sources": [
+      [
+        "Cơ sở vật chất và hình ảnh từng giảng đường",
+        "https://ut.edu.vn/articles/co-so-vat-chat-17.html"
+      ],
+      [
+        "Thông tin chung của trường",
+        "https://ut.edu.vn/articles/tong-quan-7.html"
+      ]
+    ]
+  },
+  "dao-tao": {
+    "title": "Đào tạo tại UTH",
+    "lead": "Chọn ngành mới là bước đầu. Cùng một ngành, chương trình học có thể khác nhau về ngôn ngữ giảng dạy, học phí và nơi học.",
+    "sections": [
+      {
+        "heading": "Đọc mã chương trình đại học",
+        "text": "Trong danh sách trúng tuyển năm 2026, ngành Logistics và quản lý chuỗi cung ứng có mã UTHLOG01A cho chương trình tiên tiến và UTHLOG01E cho chương trình hoàn toàn bằng tiếng Anh. Hãy dùng đúng mã khi tra điểm chuẩn và kiểm tra học phí."
+      },
+      {
+        "heading": "Học kỳ doanh nghiệp",
+        "text": "Sau khi học các môn nền tảng, sinh viên tham gia Học kỳ doanh nghiệp làm việc tại đơn vị phù hợp với chuyên ngành. Kỹ sư và chuyên gia tại doanh nghiệp hướng dẫn công việc, sau đó cùng trường đánh giá kết quả."
+      },
+      {
+        "heading": "Thạc sĩ và tiến sĩ",
+        "text": "Ở bậc thạc sĩ, UTH có chương trình về kỹ thuật xây dựng công trình giao thông và tổ chức, quản lý vận tải. Nếu muốn nghiên cứu chuyên sâu về hàng hải, bạn có thể xem hướng nghiên cứu và yêu cầu dự tuyển tiến sĩ tại Viện Đào tạo sau đại học."
+      }
+    ],
+    "sources": [
+      [
+        "Danh sách mã xét tuyển và điểm chuẩn 2026",
+        "https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/"
+      ],
+      [
+        "Học kỳ doanh nghiệp tại UTH",
+        "https://tuyensinh.ut.edu.vn/uth-rut-ngan-khoang-cach-tu-giang-duong-den-doanh-nghiep/"
+      ],
+      [
+        "Tuyển sinh thạc sĩ",
+        "https://sdh.ut.edu.vn/danh-muc-tuyen-sinh/tuyen-sinh-thac-si/"
+      ],
+      [
+        "Tuyển sinh tiến sĩ",
+        "https://sdh.ut.edu.vn/tuyen-sinh-tien-si/"
+      ]
+    ]
+  },
+  "nghien-cuu": {
+    "title": "Khoa học và công nghệ",
+    "lead": "Từ thời điểm xuất bến của một phương tiện thủy đến cách hai tàu tránh nhau trên biển, các đề tài tại UTH bắt đầu từ những quyết định trong vận hành.",
+    "sections": [
+      {
+        "heading": "Chọn giờ khởi hành trên sông",
+        "text": "Năm sinh viên UTH xây dựng hệ thống giúp lựa chọn giờ khởi hành cho phương tiện thủy ở Đồng bằng sông Cửu Long. Công trình đoạt giải Ba lĩnh vực Kỹ thuật công nghệ tại Giải thưởng Sinh viên nghiên cứu khoa học Euréka 2026."
+      },
+      {
+        "heading": "Tự động tránh va trên biển",
+        "text": "Trong luận án tiến sĩ, nghiên cứu sinh Đặng Quốc Hải tìm hiểu cách dùng vùng nguy hiểm quanh tàu để tự động tránh va. Viện Đào tạo sau đại học công bố thông tin luận án để người đọc tìm hiểu phương pháp nghiên cứu."
+      },
+      {
+        "heading": "Đưa đề tài sinh viên đi dự thi",
+        "text": "Nếu đã có ý tưởng, hãy trao đổi với giảng viên để xác định câu hỏi và sản phẩm cần hoàn thành. Trong đợt Euréka 2026, UTH yêu cầu đề tài có sản phẩm khi nộp hồ sơ. Mỗi đợt thi có biểu mẫu và lịch nhận hồ sơ riêng."
+      }
+    ],
+    "sources": [
+      [
+        "Kết quả nghiên cứu của sinh viên tại Euréka",
+        "https://strdd.ut.edu.vn/?p=6613"
+      ],
+      [
+        "Luận án về tránh va tàu biển",
+        "https://sdh.ut.edu.vn/8045/"
+      ],
+      [
+        "Hướng dẫn dự thi Euréka năm 2026",
+        "https://strdd.ut.edu.vn/?p=6559"
+      ]
+    ]
+  },
+  "hop-tac-quoc-te": {
+    "title": "Hợp tác quốc tế",
+    "lead": "Sinh viên logistics có thể bắt đầu chương trình tại Việt Nam và hoàn thành bằng cử nhân ở Hàn Quốc. Ngoài đào tạo, UTH còn trao đổi với các đối tác về công nghệ đường sắt và kỹ thuật tàu thủy.",
+    "sections": [
+      {
+        "heading": "Hai năm tại Việt Nam, hai năm tại Hàn Quốc",
+        "text": "Trong đợt tuyển bổ sung năm 2026, Viện Đào tạo và Hợp tác quốc tế công bố ba chương trình học bằng tiếng Anh theo mô hình 2+2. Sau khi hoàn thành chương trình, sinh viên nhận bằng của trường đối tác Hàn Quốc."
+      },
+      {
+        "heading": "Chọn trường theo hướng chuyên môn",
+        "text": "Đại học Tongmyong đào tạo về quản lý cảng và logistics. Đại học Quốc gia Pukyong tập trung vào logistics và quản lý chuỗi cung ứng toàn cầu. Đại học Hàng hải và Hải dương Hàn Quốc có chương trình logistics và quản lý chuỗi cung ứng."
+      },
+      {
+        "heading": "Chuẩn bị trước khi chuyển tiếp",
+        "text": "Hãy xem yêu cầu ngoại ngữ, học phí và học bổng của đúng trường đối tác. Chẳng hạn, Đại học Quốc gia Pukyong xét một số học bổng dựa trên chứng chỉ IELTS trước khi sinh viên chuyển tiếp sang Hàn Quốc."
+      },
+      {
+        "heading": "Hướng hợp tác nghiên cứu",
+        "text": "Ngày 17/4/2026, UTH làm việc với Tổng Lãnh sự Hàn Quốc tại TP.HCM. Các hướng nghiên cứu chung được trao đổi gồm kỹ thuật tàu thủy, năng lượng ngoài khơi, công nghệ đường sắt và ứng dụng công nghệ số trong vận tải."
+      }
+    ],
+    "sources": [
+      [
+        "Chương trình liên kết và học bổng năm 2026",
+        "https://iec.ut.edu.vn/vi/tuyen-sinh-trinh-do-dai-hoc-chuong-trinh-lien-ket-dao-tao-voi-nuoc-ngoai-dot-bo-sung-nam-2026/"
+      ],
+      [
+        "Chương trình với Đại học Quốc gia Pukyong",
+        "https://iec.ut.edu.vn/vi/uth-pknu-mo-rong-canh-cua-hoc-tap-quoc-te-trong-linh-vuc-logistics-va-chuoi-cung-ung-toan-cau/"
+      ],
+      [
+        "Trao đổi với Tổng Lãnh sự Hàn Quốc",
+        "https://ut.edu.vn/tin-tuc-su-kien/uth-lam-viec-voi-tong-lanh-su-quan-han-quoc-tai-tp-ho-chi-minh%3A-thuc-day-hop-tac-dao-tao-va-nghien-cuu-29533.html"
+      ]
+    ]
+  },
+  "quan-tri": {
+    "title": "Quản trị đại học",
+    "lead": "UTH công khai báo cáo hoạt động, tài chính và tình hình việc làm sau tốt nghiệp. Tùy câu hỏi, bạn có thể tìm theo năm báo cáo hoặc theo đơn vị phụ trách.",
+    "sections": [
+      {
+        "heading": "Cơ cấu tổ chức",
+        "text": "Sơ đồ tổ chức của trường cho biết các viện, khoa, phòng và trung tâm. Với câu hỏi về một môn học, hãy tìm đơn vị đào tạo phụ trách ngành. Với lịch đăng ký học phần hoặc đề nghị cấp giấy tờ, hãy xem hướng dẫn của Phòng Đào tạo."
+      },
+      {
+        "heading": "Đọc báo cáo theo năm",
+        "text": "Trong mục Thông tin công khai, phần 1.1 tập hợp báo cáo thường niên, phần 1.2 dành cho thông tin tài chính và quyết toán ngân sách. Phần 2 công bố báo cáo cùng phụ lục khảo sát việc làm của sinh viên sau tốt nghiệp."
+      },
+      {
+        "heading": "Bảo đảm chất lượng",
+        "text": "Phòng Quản lý chất lượng xây dựng kế hoạch đánh giá ở hai cấp độ, toàn trường và từng chương trình đào tạo. Khi tìm hiểu một ngành cụ thể, hãy kiểm tra tên chương trình và thời điểm đánh giá trong tài liệu công bố."
+      }
+    ],
+    "sources": [
+      [
+        "Sơ đồ tổ chức UTH",
+        "https://ut.edu.vn/articles/co-cau-to-chuc-15.html"
+      ],
+      [
+        "Báo cáo thường niên và thông tin công khai",
+        "https://ut.edu.vn/articles/thong-tin-cong-khai_-38.html"
+      ],
+      [
+        "Nhiệm vụ của Phòng Quản lý chất lượng",
+        "https://qm.ut.edu.vn/phong-quan-ly-chat-luong/"
+      ],
+      [
+        "Phòng Đào tạo",
+        "https://daotao.ut.edu.vn/"
+      ]
+    ]
+  },
+  "hoc-bong": {
+    "title": "Học bổng UTH",
+    "lead": "Với khóa 2026, hai suất học bổng cùng miễn 100% học phí có thể khác nhau về thời hạn và khoản hỗ trợ sinh hoạt. Hãy đọc cả hai điều kiện trước khi nộp hồ sơ.",
+    "sections": [
+      {
+        "heading": "Học bổng kéo dài bao lâu?",
+        "text": "UTH công bố ba thời hạn xét cấp cho tân sinh viên gồm học kỳ đầu, năm học 2026–2027 hoặc toàn khóa. Ở mỗi thời hạn đều có suất miễn 50% hoặc 100% học phí. Một số suất miễn toàn bộ học phí còn hỗ trợ sinh hoạt."
+      },
+      {
+        "heading": "Những diện xét riêng",
+        "text": "Ngoài kết quả học tập, trường có học bổng cho tài năng nghiên cứu, nghệ thuật và thể thao. Các diện hỗ trợ khác gồm sinh viên dân tộc thiểu số, sinh viên vùng sâu, vùng xa, miền núi, hải đảo và con em ngành giáo dục, giao thông, xây dựng."
+      },
+      {
+        "heading": "Chuẩn bị hồ sơ",
+        "text": "Mở cổng học bổng của UTH, kiểm tra đợt xét và chuẩn bị minh chứng theo diện đăng ký. Nếu xin hỗ trợ theo thành tích, hãy đối chiếu tên giải, năm đạt giải và thông tin cá nhân trên giấy chứng nhận trước khi gửi."
+      },
+      {
+        "heading": "Tiếp sức đến trường 2026",
+        "text": "Trong chương trình do báo Tuổi Trẻ tổ chức, UTH dành 50 suất với tổng giá trị 750 triệu đồng cho tân sinh viên có hoàn cảnh khó khăn. Con số này ghi nhận đóng góp của trường trong đợt năm 2026."
+      }
+    ],
+    "sources": [
+      [
+        "Chính sách học bổng 2026–2027",
+        "https://tuyensinh.ut.edu.vn/uth-trien-khai-nhieu-chinh-sach-hoc-bong-hap-dan-danh-cho-thi-sinh-2k8-nam-hoc-2026-2027/"
+      ],
+      [
+        "Cổng đăng ký học bổng",
+        "https://hocbong.uth.edu.vn/"
+      ],
+      [
+        "Chương trình Tiếp sức đến trường",
+        "https://tuyensinh.ut.edu.vn/uth-dong-hanh-tiep-suc-den-truong-2026-trao-50-suat-hoc-bong-tri-gia-750-trieu-dong/"
+      ]
+    ]
+  },
+  "phu-huynh": {
+    "title": "Dành cho phụ huynh",
+    "lead": "Khi cùng con chọn ngành, gia đình có thể bắt đầu bằng ba câu hỏi. Con học ở đâu, chi phí mỗi kỳ là bao nhiêu và sinh viên ngành này làm gì sau khi tốt nghiệp?",
+    "sections": [
+      {
+        "heading": "Dự trù chi phí theo chương trình",
+        "text": "Hãy đối chiếu mã xét tuyển, địa điểm học và số tín chỉ dự kiến mỗi kỳ. Với khóa chính quy 2026, UTH giữ nguyên mức học phí trong ba năm đầu. Từ năm thứ tư, gia đình cần tính đến lộ trình tăng học phí theo quy định của Chính phủ."
+      },
+      {
+        "heading": "Cơ hội từ Học kỳ doanh nghiệp",
+        "text": "Theo thông tin UTH công bố tháng 10/2026, hơn 40% sinh viên tham gia Học kỳ doanh nghiệp được doanh nghiệp giữ lại làm việc hoặc mời tuyển dụng. Tỷ lệ này chỉ phản ánh kết quả của nhóm tham gia học kỳ đó."
+      },
+      {
+        "heading": "Xem kết quả sau tốt nghiệp",
+        "text": "Để tìm hiểu tình hình việc làm của sinh viên tốt nghiệp, gia đình có thể mở mục 2.1 trong trang Thông tin công khai của trường. Khi đọc phụ lục năm 2025, hãy xem cả số người trả lời khảo sát và tỷ lệ có việc làm theo ngành."
+      },
+      {
+        "heading": "Trao đổi với bộ phận tuyển sinh",
+        "text": "Gia đình có thể gọi 028 3512 8986 hoặc gửi câu hỏi đến tuyensinh@ut.edu.vn. Khi cần tư vấn trực tiếp, đến phòng E.002 qua cổng số 3 tại số 2 Võ Oanh, phường Thạnh Mỹ Tây, TP.HCM."
+      }
+    ],
+    "sources": [
+      [
+        "Học phí đại học chính quy năm 2026",
+        "https://ut.edu.vn/thong-bao-moi/thong-tin-tuyen-sinh-nam-2026-29511.html"
+      ],
+      [
+        "Kết quả Học kỳ doanh nghiệp",
+        "https://tuyensinh.ut.edu.vn/uth-rut-ngan-khoang-cach-tu-giang-duong-den-doanh-nghiep/"
+      ],
+      [
+        "Báo cáo việc làm năm 2025",
+        "https://ut.edu.vn/public/flipbook/TinhHinhViecLam2025/"
+      ],
+      [
+        "Các kỳ khảo sát việc làm của UTH",
+        "https://ut.edu.vn/articles/thong-tin-cong-khai_-38.html"
+      ],
+      [
+        "Thông tin liên hệ tuyển sinh",
+        "https://tuyensinh.ut.edu.vn/"
+      ]
+    ]
+  },
+  "doi-song-sinh-vien": {
+    "title": "Đời sống sinh viên",
+    "lead": "Ngày đầu đến trường, bạn cần biết cách mở thẻ sinh viên và xem lịch học. Khi đã quen với giảng đường, bạn có thể thử sức ở sân bóng Tô Ký hoặc cùng bạn bè thực hiện một đề tài nghiên cứu.",
+    "sections": [
+      {
+        "heading": "Mở thẻ sinh viên trên điện thoại",
+        "text": "Dùng tài khoản trường cấp để đăng nhập ứng dụng UTH rồi mở mục “Thẻ sinh viên điện tử”. Để cập nhật ảnh, vào Cổng sinh viên, chọn “Thông tin chung”, tiếp theo là “Cập nhật thông tin” và “Ảnh sinh viên”."
+      },
+      {
+        "heading": "Trên sân bóng Tô Ký",
+        "text": "Giải bóng đá sinh viên UTH năm 2026 quy tụ 360 cầu thủ của 24 đội. Nếu muốn tham gia mùa sau, hãy theo dõi thông báo của Trung tâm Dịch vụ và Hỗ trợ sinh viên để biết thời gian đăng ký và lịch tuyển chọn."
+      },
+      {
+        "heading": "Tìm bạn cùng nghiên cứu",
+        "text": "Một nhóm năm sinh viên UTH đã đoạt giải Ba Euréka năm 2026 với đề tài về vận tải thủy. Nếu muốn thử sức, bạn có thể rủ bạn cùng ngành, tìm giảng viên hướng dẫn và xem yêu cầu về sản phẩm trong thông báo dự thi của trường."
+      }
+    ],
+    "sources": [
+      [
+        "Hướng dẫn sử dụng thẻ sinh viên điện tử",
+        "https://daotao.ut.edu.vn/huong-dan-su-dung-the-sinh-vien-dien-tu-uth/"
+      ],
+      [
+        "Giải bóng đá sinh viên UTH 2026",
+        "https://ut.edu.vn/tin-tuc-su-kien/giai-bong-da-sinh-vien-uth-2026-chinh-thuc-khoi-tranh%3A-khoi-day-dam-me-the-thao-trong-cong-dong-sinh-vien-uth-29534.html"
+      ],
+      [
+        "Nghiên cứu khoa học sinh viên",
+        "https://strdd.ut.edu.vn/?p=6613"
+      ],
+      [
+        "Hướng dẫn tham gia Euréka",
+        "https://strdd.ut.edu.vn/?p=6559"
+      ]
+    ]
+  },
+  "hoc-phi": {
+    "title": "Học phí khóa 2026",
+    "lead": "Ở bậc đại học chính quy, học phí mỗi kỳ phụ thuộc vào chương trình và số tín chỉ đăng ký. Mức thu dưới đây áp dụng cho sinh viên trúng tuyển năm 2026.",
+    "sections": [
+      {
+        "heading": "Chương trình chuẩn và tiên tiến",
+        "text": "Mỗi tín chỉ chương trình chuẩn có mức thu 515.000 đồng. Với chương trình tiên tiến, mức thu là 1.120.000 đồng. Theo đơn giá ban đầu, 120 tín chỉ tương ứng 61,8 triệu đồng và 134,4 triệu đồng."
+      },
+      {
+        "heading": "Chương trình hoàn toàn bằng tiếng Anh",
+        "text": "Trường tính 980.000 đồng mỗi tín chỉ cho học phần dạy bằng tiếng Việt và 1.500.000 đồng cho học phần dạy bằng tiếng Anh. Để dự tính học phí một kỳ, hãy tính riêng số tín chỉ của từng nhóm rồi cộng hai khoản."
+      },
+      {
+        "heading": "120 tín chỉ gồm những gì?",
+        "text": "Khối lượng 120 tín chỉ trong thông báo tuyển sinh chưa bao gồm giáo dục thể chất, giáo dục quốc phòng và an ninh, tiếng Anh và tin học. Khi lập ngân sách, hãy kiểm tra các học phần này trong kế hoạch học tập của mình."
+      },
+      {
+        "heading": "Mức thu từ năm thứ tư",
+        "text": "Trường cam kết giữ nguyên học phí trong ba năm đầu của khóa 2026. Từ năm thứ tư, đơn giá tín chỉ tăng theo lộ trình của Chính phủ. Vì vậy, chi phí thực tế còn phụ thuộc vào thời điểm hoàn thành từng học phần."
+      }
+    ],
+    "sources": [
+      [
+        "Thông tin tuyển sinh năm 2026, mục 1.4 và 5.1–5.3",
+        "https://ut.edu.vn/thong-bao-moi/thong-tin-tuyen-sinh-nam-2026-29511.html"
+      ],
+      [
+        "Cổng sinh viên UTH",
+        "https://portal.ut.edu.vn/"
+      ]
+    ]
+  },
+  "hoi-dong-giao-su": {
+    "title": "Hội đồng Giáo sư cơ sở",
+    "lead": "UTH công bố hồ sơ xét tiêu chuẩn chức danh giáo sư và phó giáo sư theo từng năm. Trong mỗi đợt, bạn có thể xem thành phần hội đồng, thông tin ứng viên và kết quả xét tại trường.",
+    "sections": [
+      {
+        "heading": "Chọn đúng năm xét",
+        "text": "Trang Hội đồng Giáo sư cơ sở của UTH có mục riêng cho năm 2025 và 2024, cùng kho thông tin các năm trước. Nếu cần tra cứu một ứng viên, hãy bắt đầu từ năm người đó nộp hồ sơ."
+      },
+      {
+        "heading": "Tra cứu hồ sơ ứng viên",
+        "text": "Trong đợt xét năm 2025, bảng ứng viên ghi rõ họ tên, đơn vị công tác, ngành hoặc chuyên ngành và chức danh đăng ký. Đối chiếu thêm đơn vị công tác và chuyên ngành để phân biệt những người trùng tên."
+      },
+      {
+        "heading": "Đọc kết quả xét tại cơ sở",
+        "text": "Khi cần xác nhận kết quả, hãy tìm thông báo kết quả xét của hội đồng trong cùng năm. Danh sách đăng ký chỉ cho biết những ai đã nộp hồ sơ. Sau khi xét, hội đồng cơ sở báo cáo kết quả lên Hội đồng Giáo sư Nhà nước."
+      }
+    ],
+    "sources": [
+      [
+        "Hội đồng Giáo sư cơ sở qua các năm",
+        "https://ut.edu.vn/articles/thong-tin-hdgscs-120.html"
+      ],
+      [
+        "Hồ sơ và kết quả xét năm 2025",
+        "https://strdd.ut.edu.vn/?page_id=6132"
+      ],
+      [
+        "Hồ sơ và kết quả xét năm 2024",
+        "https://strdd.ut.edu.vn/?page_id=5740"
+      ]
+    ]
+  },
+  "thong-tin-cong-khai": {
+    "title": "Thông tin công khai",
+    "lead": "Các báo cáo của UTH được sắp xếp theo chủ đề và năm công bố. Bạn có thể tra cứu hoạt động của trường, đối chiếu số liệu tài chính hoặc tìm kết quả khảo sát việc làm sau tốt nghiệp.",
+    "sections": [
+      {
+        "heading": "Báo cáo thường niên",
+        "text": "Mục 1.1 tập hợp báo cáo năm 2025 và 2024. Để theo dõi thay đổi qua hai năm, hãy mở cùng một mục trong từng báo cáo và kiểm tra kỳ thống kê ghi trên bảng số liệu."
+      },
+      {
+        "heading": "Tài chính và quyết toán",
+        "text": "Tại mục 1.2, UTH công bố thông tin tài chính từ năm 2023 đến 2025. Mỗi năm có tài liệu riêng về số liệu quyết toán ngân sách nhà nước. Học phí theo chương trình và khóa tuyển sinh nằm trong thông báo tuyển sinh của từng năm."
+      },
+      {
+        "heading": "Việc làm sau tốt nghiệp",
+        "text": "Mục 2 có kết quả khảo sát các năm 2022–2025. Để tra năm 2025, mở báo cáo và phụ lục ở mục 2.1. Khi so sánh các ngành, hãy xem số sinh viên phản hồi khảo sát bên cạnh tỷ lệ có việc làm."
+      },
+      {
+        "heading": "Văn bằng và chứng chỉ",
+        "text": "Mục 3 dành cho thông tin văn bằng, chứng chỉ. Để kiểm tra một văn bằng cụ thể, chọn loại văn bằng trên hệ thống xác minh của UTH, nhập số hiệu hoặc họ tên rồi điền mã bảo vệ."
+      }
+    ],
+    "sources": [
+      [
+        "Danh mục tài liệu công khai của UTH",
+        "https://ut.edu.vn/articles/thong-tin-cong-khai_-38.html"
+      ],
+      [
+        "Thông tin tuyển sinh và học phí 2026",
+        "https://ut.edu.vn/thong-bao-moi/thong-tin-tuyen-sinh-nam-2026-29511.html"
+      ],
+      [
+        "Xác minh văn bằng và chứng chỉ",
+        "https://verify.uth.edu.vn/tracuu"
+      ]
+    ]
+  },
+  "dam-bao-chat-luong": {
+    "title": "Bảo đảm chất lượng",
+    "lead": "UTH đánh giá chất lượng ở hai cấp độ, toàn trường và từng chương trình đào tạo. Khi tìm hiểu một ngành học, hãy đối chiếu tên chương trình, bậc đào tạo và thời điểm đánh giá.",
+    "sections": [
+      {
+        "heading": "Tự đánh giá và đánh giá ngoài",
+        "text": "Phòng Quản lý chất lượng hướng dẫn các đơn vị tự đánh giá, tổng hợp kết quả trong toàn trường và phối hợp tổ chức đánh giá ngoài theo yêu cầu của tổ chức kiểm định."
+      },
+      {
+        "heading": "Quản lý theo ISO 9001:2015",
+        "text": "UTH bắt đầu xây dựng hệ thống quản lý chất lượng vào tháng 3/2012, ban hành sổ tay và các quy trình hướng dẫn công việc. Năm 2018, trường chuyển sang áp dụng ISO 9001:2015 trên toàn trường."
+      },
+      {
+        "heading": "Hồ sơ mở ngành",
+        "text": "Phòng Đào tạo phối hợp với các đơn vị chuyên môn chuẩn bị hồ sơ mở ngành mới để trình Hội đồng Khoa học và Đào tạo của trường. Nếu đang chọn nguyện vọng, hãy kiểm tra thêm danh mục ngành và mã xét tuyển của đúng năm tuyển sinh."
+      }
+    ],
+    "sources": [
+      [
+        "Phòng Quản lý chất lượng",
+        "https://qm.ut.edu.vn/"
+      ],
+      [
+        "Quy trình đánh giá và kiểm định",
+        "https://qm.ut.edu.vn/phong-quan-ly-chat-luong/"
+      ],
+      [
+        "Hệ thống quản lý ISO của UTH",
+        "https://ut.edu.vn/articles/iso-9001-2008-40.html"
+      ],
+      [
+        "Nhiệm vụ của Phòng Đào tạo",
+        "https://daotao.ut.edu.vn/chuc-nang-nhiem-vu-phong-dao-tao/"
+      ],
+      [
+        "Hồ sơ đăng ký mở ngành",
+        "https://daotao.ut.edu.vn/?mid=52"
+      ]
+    ]
+  },
+  "chuc-nang-nhiem-vu": {
+    "title": "Chức năng và nhiệm vụ",
+    "lead": "Quyết định 1972/2001/QĐ-BGTVT ngày 22/6/2001 xác định các nhiệm vụ của trường khi thành lập. Trong đó có đào tạo nhân lực giao thông, huấn luyện thuyền viên và ứng dụng kết quả nghiên cứu.",
+    "sections": [
+      {
+        "heading": "Đào tạo nhân lực giao thông",
+        "text": "Trường lập kế hoạch đào tạo cho các lĩnh vực đường biển, đường sông, đường bộ, đường sắt và hàng không. Công việc gồm xây dựng chương trình, tổ chức giảng dạy và cập nhật nội dung theo yêu cầu nghề nghiệp."
+      },
+      {
+        "heading": "Bồi dưỡng chuyên môn",
+        "text": "Ngoài các chương trình cấp bằng, trường có nhiệm vụ bồi dưỡng cán bộ kỹ thuật và giảng viên. Trong lĩnh vực hàng hải, nhiệm vụ này bao gồm huấn luyện nghiệp vụ và cập nhật kiến thức cho sĩ quan, thuyền viên."
+      },
+      {
+        "heading": "Nghiên cứu và hợp tác",
+        "text": "Trường thực hiện đề tài, tư vấn kỹ thuật và chuyển giao công nghệ. Các dự án phối hợp với đối tác trong nước và quốc tế còn phục vụ đào tạo giảng viên và đầu tư thiết bị phục vụ giảng dạy."
+      }
+    ],
+    "sources": [
+      [
+        "Trích Quyết định 1972/2001/QĐ-BGTVT",
+        "https://ut.edu.vn/articles/chuc-nang---nhiem-vu-14.html"
+      ],
+      [
+        "Cơ cấu tổ chức của UTH",
+        "https://ut.edu.vn/articles/co-cau-to-chuc-15.html"
+      ]
+    ]
+  },
+  "ban-giam-hieu": {
+    "title": "Ban Giám hiệu",
+    "lead": "Một số hoạt động của Hiệu trưởng và các Phó Hiệu trưởng UTH trong năm 2026, từ chương trình hỗ trợ tân sinh viên đến hợp tác đào tạo với các trường quốc tế.",
+    "sections": [
+      {
+        "heading": "PGS.TS. Nguyễn Xuân Phương",
+        "text": "Hiệu trưởng UTH. Ngày 8/12/2026, ông trao đổi với lãnh đạo Trường Đại học Giao thông vận tải Liên bang Nga về hợp tác đào tạo và nghiên cứu. Hai trường quan tâm đến đường sắt tốc độ cao, công nghệ giao thông và chuyển đổi số."
+      },
+      {
+        "heading": "PGS.TS. Nguyễn Tiến Thủy",
+        "text": "Phó Hiệu trưởng UTH. Ngày 17/4/2026, ông dẫn đầu đoàn công tác làm việc với Tổng Lãnh sự Hàn Quốc tại TP.HCM, trao đổi về cơ hội nghiên cứu chung trong lĩnh vực kỹ thuật tàu thủy, năng lượng ngoài khơi và đường sắt."
+      },
+      {
+        "heading": "TS. Nguyễn Thị Hồng",
+        "text": "Phó Hiệu trưởng UTH. Bà chia sẻ về 50 suất học bổng UTH dành cho tân sinh viên có hoàn cảnh khó khăn trong chương trình Tiếp sức đến trường 2026. Tháng 10 cùng năm, bà dẫn đoàn UTH tham dự hội thảo khoa học tại Mát-xcơ-va."
+      }
+    ],
+    "sources": [
+      [
+        "Danh sách lãnh đạo trên trang UTH",
+        "https://ut.edu.vn/articles/ban-giam-hieu-16.html"
+      ],
+      [
+        "Hợp tác với Trường Đại học Giao thông vận tải Liên bang Nga",
+        "https://ut.edu.vn/tin-tuc-su-kien/uth-thiet-lap-quan-he-doi-tac-chien-luoc-voi-truong-dai-hoc-giao-thong-van-tai-lien-bang-nga-29695.html"
+      ],
+      [
+        "Buổi làm việc với Tổng Lãnh sự Hàn Quốc",
+        "https://ut.edu.vn/tin-tuc-su-kien/uth-lam-viec-voi-tong-lanh-su-quan-han-quoc-tai-tp-ho-chi-minh%3A-thuc-day-hop-tac-dao-tao-va-nghien-cuu-29533.html"
+      ],
+      [
+        "Tiếp sức đến trường 2026",
+        "https://tuyensinh.ut.edu.vn/uth-dong-hanh-tiep-suc-den-truong-2026-trao-50-suat-hoc-bong-tri-gia-750-trieu-dong/"
+      ],
+      [
+        "Hội thảo tại Mát-xcơ-va",
+        "https://tuyensinh.ut.edu.vn/uth-thuc-day-hop-tac-chien-luoc-ve-dao-tao-nghien-cuu-khoa-hoc-voi-dai-hoc-giao-thong-quoc-gia-nga/"
+      ]
+    ]
+  }
+}

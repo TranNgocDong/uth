@@ -1,5 +1,14 @@
 # Nguồn biểu trưng
 
+## Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh
+
+Hai tệp PNG trong `public/brand` được lưu nguyên bản từ [Cổng sinh viên UTH](https://portal.ut.edu.vn/).
+
+- [Logo đầy đủ](https://portal.ut.edu.vn/images/logo_full.png) lưu tại `uth.png` (1000 × 190 px). Chữ UTH xanh ngọc đi cùng tên tiếng Anh màu đỏ, như trong [tài liệu hội nghị ICEOE 2026 của trường](https://strdd.ut.edu.vn/wp-content/uploads/2026/05/Flyer.pdf).
+- [Biểu trưng rút gọn](https://portal.ut.edu.vn/images/logo_spinner.png) lưu tại `uth-mark.png` (99 × 64 px). Cổng sinh viên dùng tệp này làm biểu tượng trên thẻ trình duyệt.
+
+## Các đơn vị và tổ chức liên kết
+
 Các ảnh được lưu cục bộ để hiển thị trên trang chủ. Tên tệp tương ứng trong public/logos.
 
 - [dcs](https://dangcongsan.vn/upload/2006988/20250619/logo-flag_6305d_4eea1.png)

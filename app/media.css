@@ -1,0 +1,94 @@
+.partner-logo,
+.directory-logo {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.partner-logo {
+  height: 76px;
+  padding-inline: 10px;
+  margin: 4px auto 12px;
+}
+.directory-logo {
+  width: 48px;
+  height: 44px;
+}
+.partner-logo img,
+.directory-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+}
+.partner-logo,
+.directory-logo {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+.directory-logo:is([data-logo="moc"], [data-logo="vr"]) img {
+  object-fit: cover;
+  object-position: left;
+  width: 40px;
+  height: 40px;
+}
+.directory-logo[data-logo="vr"] img {
+  width: 46px;
+  height: 37px;
+}
+.directory-logo:is(
+  [data-logo="luatvietnam"],
+  [data-logo="nhandan"],
+  [data-logo="thanhnien"],
+  [data-logo="tuoitre"],
+  [data-logo="vnexpress"]
+) {
+  width: 94px;
+}
+.directory-logo[data-logo="tuoitre"] {
+  padding: 6px;
+  background: #d92028;
+  border-radius: 5px;
+}
+.directory-entry {
+  gap: 12px;
+}
+@media (max-width: 1199px) {
+  .directory-entry {
+    gap: 8px;
+    font-size: 13px;
+  }
+  .directory-logo:is(
+    [data-logo="nhandan"],
+    [data-logo="thanhnien"],
+    [data-logo="tuoitre"],
+    [data-logo="vnexpress"]
+  ) {
+    width: 76px;
+  }
+}
+
+.motion-box {
+  position: relative;
+  overflow-anchor: none;
+}
+.motion-box.switching {
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}
+.motion-copy {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+.tab-indicator {
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tab-indicator:not([style]) {
+  display: none;
+}
+.other-links
+  > div:has(> .tab-indicator[style])
+  > .directory-tab[aria-pressed="true"] {
+  border-color: transparent;
+}

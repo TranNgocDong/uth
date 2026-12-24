@@ -1,0 +1,404 @@
+/* The two search indexes share a filter rail and ruled result rows. */
+.paper.detail .index-shortcut,
+.admissions-contacts a,
+.index-tally button,
+.index-resources a,
+.index-contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.paper.detail .index-shortcut {
+  min-height: 44px;
+}
+.paper.detail .index-shortcut:hover,
+.admissions-contacts a:hover,
+.index-resources a:hover,
+.index-contacts a:hover,
+.index-citations a:hover,
+.index-tally button:enabled:hover {
+  color: var(--signal);
+}
+.index-top,
+.index-modes,
+.index-citations,
+.index-tally {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.index-top {
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: clamp(26px, 2.8vw, 46px);
+}
+.index-modes {
+  gap: 6px;
+}
+.uth-index h2.font-headline,
+.admissions-contacts h2.font-headline,
+.detail .partners h2,
+.detail .other-links h2 {
+  font: 700 clamp(27px, 2.5vw, 42px)/1.2 var(--display);
+  letter-spacing: -0.035em;
+}
+.index-body {
+  display: grid;
+  grid-template-columns: clamp(252px, 24vw, 355px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 80px);
+}
+.index-tools,
+.index-fields,
+.index-contacts,
+.index-fields label {
+  display: grid;
+  min-width: 0;
+}
+.index-tools {
+  gap: 24px;
+}
+@media (min-width: 961px) and (min-height: 620px) {
+  .index-tools {
+    position: sticky;
+    top: 30px;
+  }
+}
+.index-fields {
+  align-items: end;
+  gap: 16px;
+}
+.index-fields label {
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.index-search {
+  position: relative;
+  display: block;
+}
+.index-search svg,
+.index-arrow {
+  color: var(--brand);
+}
+.index-search svg {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.paper.detail .uth-index .field {
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  padding-block: 10px;
+  border-radius: 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+.paper.detail .index-search .field {
+  padding-left: 44px;
+  border-color: var(--rule-strong);
+}
+.index-groups,
+.index-resources {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.index-groups button,
+.index-resources a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding-block: 13px;
+}
+.index-groups button {
+  font-weight: 500;
+  font-size: 15px;
+}
+.index-groups button span {
+  font: 400 14px/1.4 var(--font-mono);
+}
+.index-groups button[aria-pressed="true"],
+.index-groups button:hover {
+  color: var(--signal);
+  border-color: currentColor;
+}
+.index-tally {
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1.5px solid var(--rule-strong);
+  padding-bottom: 12px;
+}
+.index-tally span,
+.index-code {
+  font: 500 13px/1.5 var(--font-mono);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.index-tally button {
+  padding-block: 5px;
+}
+.index-tally button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.index-matches > .primary {
+  margin-top: 24px;
+}
+.index-note,
+.index-empty,
+.index-citations {
+  padding-block: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.index-note {
+  border-bottom: 1px solid var(--line);
+}
+.index-citations {
+  gap: 8px 28px;
+  padding-bottom: 0;
+}
+.index-code {
+  color: var(--muted);
+}
+.uth-index .index-row,
+.uth-index #units-grid .unit-card {
+  --row-pad: clamp(10px, 1.25vw, 22px);
+  display: grid;
+  position: relative;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 30px);
+  border-bottom: 1px solid var(--line);
+  padding: 20px var(--row-pad);
+}
+.uth-index .course-result {
+  grid-template-columns: 102px minmax(0, 1fr) max-content 20px;
+}
+.uth-index .course-result:not(:has(strong)) {
+  grid-template-columns: minmax(125px, 23%) minmax(0, 1fr) 20px;
+}
+.uth-index .index-row h3 {
+  font: 500 clamp(17px, 1.28vw, 22px)/1.42 var(--font-body);
+  letter-spacing: -0.018em;
+}
+.uth-index .course-result :is(strong, svg) {
+  grid-area: auto;
+}
+.uth-index .course-result strong {
+  font: 500 15px/1.35 var(--font-mono);
+  white-space: nowrap;
+}
+.uth-index .index-row p {
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.uth-index #units-grid .unit-card {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-right: calc(var(--row-pad) + 44px);
+}
+.index-row .index-code {
+  display: block;
+}
+.uth-index .unit-card h3 {
+  margin-top: 4px;
+}
+.uth-index .unit-card h3 a:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.uth-index .unit-card .index-arrow {
+  position: absolute;
+  top: 50%;
+  right: var(--row-pad);
+  transform: translateY(-50%);
+}
+.index-contacts {
+  justify-items: start;
+  gap: 2px;
+}
+.index-contacts a {
+  position: relative;
+  min-height: 32px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.index-contacts svg,
+.admissions-contacts svg {
+  flex-shrink: 0;
+}
+.uth-index .index-row:is(:hover, :focus-within) {
+  background: var(--panel);
+}
+.uth-index .index-row:is(:hover, :focus-within) h3 {
+  text-decoration: none;
+}
+.uth-index .index-row:is(:hover, :focus-within) .index-arrow {
+  translate: 3px -3px;
+  color: var(--signal);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .uth-index .index-row {
+    transition: background-color 0.2s;
+  }
+  .index-arrow {
+    transition:
+      translate 0.24s,
+      color 0.24s;
+  }
+}
+.admissions-contacts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 32px;
+  border-block: 1px solid var(--line);
+}
+.admissions-contacts h2.font-headline {
+  font-size: clamp(23px, 2vw, 34px);
+}
+.admissions-contacts p {
+  font-size: 15px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.admissions-contacts > div + div {
+  display: grid;
+  gap: 8px;
+}
+.admissions-contacts a {
+  white-space: nowrap;
+  min-height: 32px;
+}
+.paper.detail .admissions-contacts + section[aria-label="Banner UTH"] {
+  background: transparent;
+}
+.paper.detail .admissions-contacts + section > div {
+  max-width: none;
+  padding: 0;
+}
+.paper.detail .admissions-contacts + section .hero-window,
+.paper.detail :is(.partners, .other-links) .panel {
+  border-radius: 0;
+}
+.paper.detail :is(.partners, .other-links) .panel:hover {
+  border-color: var(--signal);
+}
+.paper.detail .partners {
+  padding-block: 0 28px;
+}
+.paper.detail .other-links {
+  padding-block: 0;
+}
+@media (max-width: 960px) {
+  .index-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .index-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .index-fields .index-search {
+    grid-column: 1/-1;
+  }
+  .index-tools {
+    gap: 18px;
+  }
+  .index-resources,
+  .index-groups {
+    display: flex;
+    gap: 4px 24px;
+    flex-wrap: wrap;
+    border-top: 0;
+  }
+  .index-resources a,
+  .index-groups button {
+    padding-block: 8px;
+  }
+  .admissions-contacts {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    padding-block: 24px;
+  }
+  .admissions-contacts > div:first-child {
+    width: 100%;
+  }
+}
+@media (max-width: 680px) {
+  .index-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .index-fields label:nth-child(2) {
+    grid-column: 1/-1;
+  }
+  .index-resources {
+    gap: 4px 16px;
+  }
+  .index-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 16px;
+  }
+  .index-groups button {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .index-resources a {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .index-resources svg {
+    width: 14px;
+  }
+  .uth-index .course-result,
+  .uth-index .course-result:not(:has(strong)) {
+    grid-template-columns: minmax(0, 1fr) max-content 20px;
+    padding-inline: 0;
+    gap: 10px;
+  }
+  .uth-index .course-result > .index-code {
+    grid-area: 1/1;
+  }
+  .uth-index .course-result > div {
+    grid-area: 2/1/3/-1;
+  }
+  .uth-index .course-result strong {
+    grid-area: 1/2;
+    font-size: 14px;
+  }
+  .uth-index .course-result .index-arrow {
+    grid-area: 1/3;
+  }
+  .uth-index #units-grid .unit-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 0;
+    gap: 10px;
+  }
+  .uth-index .unit-card h3 {
+    padding-right: 32px;
+  }
+  .uth-index .unit-card .index-arrow {
+    top: 35px;
+    right: 0;
+  }
+  .index-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+  .index-code {
+    font-size: 12px;
+  }
+}

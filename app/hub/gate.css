@@ -1,0 +1,854 @@
+/* The portal and its dialogs share the UTH logo hues. Keep the intro independent. */
+body:has(#uth-hub) {
+  --paper: #f8fcfb;
+  --panel: #fff;
+  --low: #e4f5f3;
+  --tint: #d1eeeb;
+  --ink: #204348;
+  --muted: #4b686b;
+  --line: #bad9d7;
+  --rule-strong: #609493;
+  --title: #008689;
+  --mark: #ed1b24;
+  --brand: #007a7d;
+  --brand-hover: #006569;
+  --on: #fff;
+  --signal: #007478;
+  --gold: var(--signal);
+  background: var(--paper);
+  color: var(--ink);
+}
+.dark body:has(#uth-hub) {
+  --paper: #12363b;
+  --panel: #1a4247;
+  --low: #204d51;
+  --tint: #285c60;
+  --ink: #eefaf9;
+  --muted: #c2dddc;
+  --line: #416e71;
+  --rule-strong: #659699;
+  --title: #6de1da;
+  --mark: #ff727b;
+  --brand: #77ded6;
+  --brand-hover: #aaeee8;
+  --on: #10393d;
+  --signal: #86e2db;
+}
+body:has(#uth-hub) :is(input, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+body:has(#uth-hub) :is(.field, .press-query label, .press-query select) {
+  border-color: var(--rule-strong);
+}
+body:has(#uth-hub) .field:focus {
+  border-color: var(--brand);
+}
+body:has(#uth-hub) :focus-visible {
+  outline-color: var(--brand);
+}
+body:has(#uth-hub) .overlay:is(.search, .consult)::backdrop,
+.gate-menu::backdrop {
+  background: #0b4a505e;
+  backdrop-filter: blur(5px);
+}
+body:has(#uth-hub) .overlay:is(.search, .consult) h3 {
+  color: var(--signal);
+}
+body:has(#uth-hub) #hub-transition-curtain[data-section] {
+  background: var(--low);
+}
+body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
+  color: var(--signal);
+}
+.gate {
+  --gutter: clamp(28px, 4vw, 90px);
+  --edge: clamp(42px, 3.45vw, 62px);
+  --dock: clamp(78px, 11svh, 136px);
+  --cut: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 13px),
+    calc(100% - 13px) 100%,
+    0 100%
+  );
+  position: relative;
+  isolation: isolate;
+  background: var(--paper);
+  color: var(--ink);
+  width: 100%;
+  height: 100dvh;
+  min-height: 590px;
+  overflow: clip;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+.gate ::selection {
+  background: var(--brand);
+  color: var(--on);
+}
+.gate :focus-visible {
+  outline-color: var(--signal);
+}
+.gate .uth-logo {
+  width: clamp(152px, 13vw, 255px);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.dark .gate .uth-logo,
+.gate-menu .uth-logo {
+  padding: 6px;
+  background: white;
+}
+.gate-top {
+  position: absolute;
+  top: clamp(24px, 4.6svh, 64px);
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 2.9vw, 54px);
+  z-index: 2;
+}
+.gate-back,
+.gate-flags > *,
+.gate-hint,
+.gate-search,
+.gate-quick a,
+.gate-menu :is(a, button),
+.gate-menu header,
+.gate-menu footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gate-back {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  padding-block: 9px;
+}
+.gate-back:hover {
+  color: var(--signal);
+}
+.gate-flags {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  z-index: 4;
+}
+.gate-flags > * {
+  font: 500 clamp(14px, 1vw, 18px) var(--font-body);
+  letter-spacing: -0.015em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  width: var(--edge);
+  padding: 22px 0 clamp(30px, 4vh, 60px);
+  gap: 17px;
+  background: var(--low);
+  color: var(--signal);
+  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 0 100%);
+}
+.gate-flags svg {
+  transform: rotate(180deg);
+}
+.gate-flags a {
+  background: var(--brand);
+  color: var(--on);
+}
+.gate-flags > *:hover,
+.gate-flags > *:focus-visible {
+  background: var(--brand-hover);
+  color: var(--on);
+}
+
+.gate-intro {
+  position: absolute;
+  top: calc(50% - var(--dock) * 0.3);
+  left: var(--gutter);
+  transform: translateY(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+.gate-intro :is(nav, button) {
+  pointer-events: auto;
+}
+.gate-heading {
+  color: var(--title);
+  font-family: "Chakra Petch", var(--font-body);
+  font-weight: 700;
+  line-height: 1.04;
+  text-transform: uppercase;
+  font-size: clamp(58px, min(6.2vw, 10.5svh), 150px);
+  letter-spacing: -0.05em;
+  word-spacing: 0.015em;
+  margin: 0 0 clamp(17px, 3.4svh, 45px) -0.048em;
+}
+.gate-heading span {
+  display: block;
+  clip-path: inset(-0.21em -0.06em -0.025em -0.08em);
+}
+.gate-heading i {
+  display: inline-block;
+  width: 0.122em;
+  height: 0.122em;
+  background: var(--mark);
+  margin-left: 0.05em;
+}
+.gate-search,
+.gate-quick {
+  width: clamp(244px, 21.5vw, 408px);
+  font-size: clamp(14px, 1vw, 18px);
+}
+.gate-search {
+  background: var(--brand);
+  color: var(--on);
+  font-weight: 500;
+  clip-path: var(--cut);
+  padding: 0 clamp(16px, 1.28vw, 26px);
+  height: clamp(48px, 6svh, 68px);
+}
+.gate-search kbd {
+  margin-left: auto;
+  font: 400 0.88em var(--font-mono);
+  border: 1px solid color-mix(in srgb, currentColor, transparent 55%);
+  width: 21px;
+  text-align: center;
+  line-height: 1.42;
+}
+.gate-search:hover,
+.gate-search:focus-visible {
+  background: var(--brand-hover);
+  color: var(--on);
+}
+.gate-quick {
+  margin-top: clamp(15px, 2.7svh, 36px);
+  font-weight: 500;
+}
+.gate-quick a {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  min-height: clamp(42px, 5.55svh, 60px);
+}
+.gate-quick svg,
+.gate-sections svg,
+.gate-menu nav svg {
+  color: var(--brand);
+}
+.gate-quick svg {
+  width: 16px;
+  height: 16px;
+}
+.gate-quick svg,
+.gate-sections svg,
+.gate-menu nav svg {
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  flex-shrink: 0;
+}
+.gate-quick a:is(:hover, :focus-visible),
+.gate-sections a:is(:hover, :focus-visible) {
+  color: var(--signal);
+}
+.gate-quick a:is(:hover, :focus-visible) svg,
+.gate-sections a:is(:hover, :focus-visible) svg {
+  transform: translate(2px, -2px);
+}
+.gate-stage {
+  position: absolute;
+  top: 0;
+  bottom: var(--dock);
+  left: 30.5%;
+  right: 2%;
+}
+.gate-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0 -4% 0 -10%;
+  background-image: radial-gradient(
+    circle,
+    var(--title) 0.7px,
+    transparent 0.95px
+  );
+  background-size: 12px 12px;
+  mask-image: radial-gradient(
+    ellipse 55% 60% at 55% 54%,
+    #000 0%,
+    #000a 60%,
+    transparent 100%
+  );
+  opacity: 0.19;
+}
+.gate-model {
+  position: absolute;
+  inset: 10.5% 0 2.5%;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.gate-model canvas,
+.gate-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.gate[data-live="true"] .gate-poster {
+  visibility: hidden;
+}
+.gate[data-live="true"] canvas {
+  cursor: grab;
+}
+.gate[data-live="true"] canvas:active {
+  cursor: grabbing;
+}
+.dark .gate:not([data-scene="news"]) .gate-model {
+  filter: invert(1) hue-rotate(180deg);
+}
+.gate-compass {
+  position: absolute;
+  top: clamp(25px, 4.6svh, 64px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  background: var(--low);
+  color: var(--signal);
+  border: 1px solid var(--line);
+  height: clamp(34px, 2.6vw, 46px);
+  border-radius: 3px;
+  box-shadow: 0 4px 12px #0664690d;
+}
+.gate-compass button {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  aspect-ratio: 1;
+}
+.gate-compass button:hover {
+  background: var(--tint);
+}
+.gate-compass .gate-ruler {
+  position: relative;
+  display: flex;
+  gap: 9px;
+  width: clamp(168px, 18vw, 376px);
+  padding-inline: 4px 10px;
+}
+.gate-ruler span {
+  flex: 1;
+  height: 28%;
+  background: repeating-linear-gradient(
+      90deg,
+      var(--rule-strong) 0 1px,
+      transparent 1px 10px
+    )
+    var(--heading, 0) 0/200% 100%;
+}
+.gate-ruler span:after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 12px);
+  width: 2px;
+  height: 46%;
+  top: 27%;
+  background: var(--mark);
+  box-shadow: 0 0 0 2px var(--low);
+}
+.gate-hint {
+  font: 500 clamp(11px, 0.84vw, 16px) var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  position: absolute;
+  bottom: 5%;
+  right: calc(var(--gutter) - 2vw);
+  pointer-events: none;
+}
+.gate-sections {
+  position: absolute;
+  inset: auto var(--gutter) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  height: var(--dock);
+}
+.gate-sections a {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.3vw, 35px);
+  font-size: clamp(14px, 1.22vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  height: 100%;
+  position: relative;
+}
+.gate-sections a:before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--signal);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.35s ease;
+}
+.gate-sections a:is(:hover, :focus-visible):before {
+  transform: scaleX(1);
+}
+.gate-sections svg {
+  width: 1.12em;
+}
+.gate-menu {
+  margin: 0 0 0 auto;
+  max-width: none;
+  max-height: none;
+  width: min(580px, 100%);
+  height: 100dvh;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  color: var(--ink);
+}
+.gate-menu[open] {
+  animation: gate-open 0.45s cubic-bezier(0.2, 0.7, 0.23, 1) both;
+}
+@keyframes gate-open {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.gate-menu > div {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(17px, 3svh, 45px);
+  min-height: 100%;
+  padding: clamp(20px, 4svh, 46px) clamp(20px, 4vw, 48px);
+}
+.gate-menu header,
+.gate-menu footer,
+.gate-menu nav a {
+  justify-content: space-between;
+}
+.gate-menu header .uth-logo {
+  width: 144px;
+}
+.gate-menu .gate-close {
+  font-size: 15px;
+  padding: 12px 0;
+}
+.gate-menu nav a {
+  border-bottom: 1px solid var(--line);
+  padding: clamp(8px, 1.3svh, 14px) 0;
+  font-size: clamp(19px, 3svh, 28px);
+  letter-spacing: -0.03em;
+}
+.gate-menu nav + nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+}
+.gate-menu nav + nav a,
+.gate-menu footer {
+  font-size: 15px;
+}
+.gate-menu nav + nav a {
+  letter-spacing: 0;
+}
+.gate-menu :is(button, a):is(:hover, :focus-visible) {
+  color: var(--signal);
+}
+.gate-menu a:hover svg {
+  transform: translateX(4px);
+}
+.gate-menu footer {
+  margin-top: auto;
+}
+.gate-menu footer button {
+  color: var(--signal);
+  background: var(--low);
+}
+.gate-menu footer a:first-child {
+  background: var(--brand);
+  padding: 12px 18px;
+  clip-path: var(--cut);
+  color: var(--on);
+}
+.gate-menu footer a:first-child:is(:hover, :focus-visible) {
+  color: var(--on);
+  background: var(--brand-hover);
+}
+@media (max-width: 1023px) {
+  .gate {
+    --gutter: 3vw;
+    --edge: 40px;
+  }
+  .gate-top {
+    gap: 16px;
+  }
+  .gate-top .uth-logo {
+    width: 134px;
+  }
+  .gate-heading {
+    font-size: 5.9vw;
+  }
+  .gate-quick,
+  .gate-search {
+    width: 26vw;
+  }
+  .gate-sections a {
+    font-size: clamp(12px, 1.47vw, 15px);
+    gap: 4px;
+  }
+}
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .gate {
+    --edge: 38px;
+    --gutter: 5vw;
+    --dock: clamp(140px, 20svh, 192px);
+    --bar: clamp(68px, 9svh, 105px);
+    --heading-size: min(12vw, 7.5svh);
+    height: auto;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--gutter);
+  }
+  .gate-top {
+    position: static;
+    min-height: var(--bar);
+    gap: 20px;
+  }
+  .gate-top .uth-logo {
+    width: clamp(108px, 31vw, 168px);
+  }
+  .gate-back {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .gate-flags > * {
+    padding: 15px 0 16px;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .gate-intro {
+    position: static;
+    transform: none;
+    display: contents;
+  }
+  .gate-heading {
+    font-size: var(--heading-size);
+    margin: 0.14em 0 0.34em -0.03em;
+  }
+  .gate-search {
+    width: min(60vw, 310px);
+    height: 42px;
+    font-size: 14px;
+  }
+  .gate-stage {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    min-height: max(53vw, 160px);
+    margin: 0 -4vw;
+  }
+  .gate-model {
+    inset: 0 0 50px;
+  }
+  .gate-compass {
+    top: auto;
+    bottom: 7px;
+    left: var(--gutter);
+    transform: none;
+    height: 33px;
+  }
+  .gate-compass .gate-ruler {
+    width: clamp(78px, 23vw, 176px);
+  }
+  .gate-hint {
+    right: var(--gutter);
+    bottom: 13px;
+    font-size: 10px;
+    gap: 6px;
+  }
+  .gate-quick {
+    order: 1;
+    width: 100%;
+    margin: 10px 0 0;
+    display: flex;
+    gap: 0;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .gate-quick a {
+    border: 0;
+    font-size: clamp(11.5px, 3vw, 16px);
+    letter-spacing: -0.025em;
+    gap: 2px;
+  }
+  .gate-quick svg {
+    width: 1em;
+  }
+  .gate-sections {
+    order: 2;
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: var(--dock);
+    padding-bottom: env(safe-area-inset-bottom);
+    column-gap: 5vw;
+  }
+  .gate-sections a {
+    font-size: clamp(12px, 3.3vw, 18px);
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+  }
+  .gate-sections a:nth-last-child(-n + 2) {
+    border: 0;
+  }
+  .gate-sections a:before {
+    display: none;
+  }
+  .gate-menu nav + nav a,
+  .gate-menu footer {
+    font-size: 13px;
+  }
+  .gate-menu nav + nav {
+    column-gap: 16px;
+  }
+}
+@media (max-width: 355px) {
+  .gate-sections svg {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .gate {
+    --bar: 59px;
+    --dock: 133px;
+  }
+
+  .gate-top {
+    gap: 12px;
+  }
+  .gate-back {
+    font-size: 11px;
+  }
+  .gate-quick svg {
+    display: none;
+  }
+  .gate-sections a {
+    font-size: 11.5px;
+  }
+  .gate-menu footer a:first-child {
+    padding: 12px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (aspect-ratio>1) {
+  .gate-heading {
+    font-size: 5.6vw;
+  }
+}
+@media (max-height: 520px) and (min-width: 568px) and (orientation: landscape) {
+  .gate {
+    --edge: 34px;
+    --gutter: 3vw;
+    --dock: 52px;
+    min-height: 320px;
+    height: 100dvh;
+    display: block;
+    padding: 0;
+  }
+  .gate-top {
+    position: absolute;
+    top: 14px;
+    min-height: 0;
+    gap: 14px;
+  }
+  .gate-top .uth-logo {
+    width: 100px;
+  }
+  .gate-back {
+    font-size: 11px;
+    padding: 4px 0;
+  }
+  .gate-flags > * {
+    font-size: 12px;
+    padding: 12px 0 14px;
+    gap: 8px;
+  }
+  .gate-intro {
+    display: block;
+    position: absolute;
+    transform: translateY(-45%);
+  }
+  .gate-heading {
+    font-size: min(5.3vw, 10svh);
+    margin: 0 0 9px;
+  }
+  .gate-search,
+  .gate-quick {
+    width: 25vw;
+    font-size: 12px;
+  }
+  .gate-search {
+    height: 33px;
+  }
+  .gate-quick {
+    margin-top: 5px;
+    display: block;
+  }
+  .gate-quick a {
+    min-height: 31px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .gate-stage {
+    position: absolute;
+    inset: 0 2% var(--dock) 30%;
+    min-height: 0;
+    margin: 0;
+  }
+  .gate-model {
+    inset: 15% 0 0;
+  }
+  .gate-hint {
+    display: none;
+  }
+  .gate-compass {
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 28px;
+  }
+  .gate-compass .gate-ruler {
+    width: 18vw;
+  }
+  .gate-sections {
+    position: absolute;
+    display: flex;
+    column-gap: 0;
+  }
+  .gate-sections a {
+    font-size: clamp(10px, 1.54vw, 14px);
+    border: none;
+  }
+  .gate-sections svg {
+    display: none;
+  }
+}
+.gate-gallery {
+  display: none;
+}
+@media (any-pointer: coarse), (hover: none), (max-width: 767px) {
+  .gate-search kbd,
+  .gate .gate-compass,
+  .gate .gate-hint {
+    display: none;
+  }
+  .gate-gallery {
+    position: absolute;
+    top: clamp(18px, 4svh, 48px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) 46px;
+    width: min(320px, 44vw);
+    background: var(--low);
+    color: var(--signal);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    box-shadow: 0 4px 10px #0664690d;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .gate-gallery :is(a, button) {
+    min-height: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    touch-action: manipulation;
+  }
+  .gate-gallery a {
+    position: relative;
+    text-align: center;
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+  }
+  .gate-gallery a::before {
+    position: absolute;
+    content: "";
+    inset: 26% 0;
+    border-inline: 1px solid var(--rule-strong);
+  }
+  .gate-gallery a svg {
+    color: var(--signal);
+    flex-shrink: 0;
+  }
+  .gate-gallery :is(a, button):active {
+    background: var(--tint);
+  }
+  .gate-gesture {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    color: var(--muted);
+    top: calc(100% + 9px);
+    font: 500 11px/1.25 var(--font-mono);
+    pointer-events: none;
+  }
+  @media (max-width: 767px), (max-aspect-ratio: 1/1) {
+    .gate-gallery {
+      top: auto;
+      bottom: 0;
+      width: min(100vw - 2 * var(--gutter), 360px);
+    }
+    .gate-gesture {
+      top: auto;
+      bottom: calc(100% + 10px);
+    }
+    .gate-model {
+      inset: 0 0 76px;
+    }
+    .gate-stage {
+      min-height: max(57vw, 178px);
+    }
+  }
+  @media (max-height: 660px) {
+    .gate-gesture {
+      display: none;
+    }
+    .gate-model {
+      bottom: 50px;
+    }
+  }
+  @media (max-height: 520px) and (min-width: 568px) and (orientation: landscape) {
+    .gate-gallery {
+      inset: 6px auto auto 50%;
+      width: min(300px, 44vw);
+      font-size: clamp(11px, 1.75vw, 14px);
+    }
+    .gate-stage {
+      min-height: 0;
+    }
+    .gate-model {
+      inset: 52px 0 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gate *,
+  .gate *::before,
+  .gate *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

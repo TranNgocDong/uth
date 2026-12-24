@@ -1,0 +1,421 @@
+/* The issue spread keeps the leading story visible while the reader pages through the rail. */
+.paper .press-jump,
+.press-read {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  gap: 10px;
+  width: fit-content;
+  line-height: 1.35;
+  font-size: 15px;
+  font-weight: 500;
+}
+.paper .press-jump:is(:hover, :focus-visible),
+.press-spread a:is(:hover, :focus-visible) .press-read {
+  color: var(--signal);
+}
+.paper #hub-news.press-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 70px);
+  padding-top: clamp(20px, 2.5vw, 40px);
+  border-top: 1px solid var(--rule-strong);
+}
+.press-spread .press-main,
+.press-spread .press-secondary {
+  display: grid;
+  min-width: 0;
+  align-items: start;
+  gap: clamp(16px, 1.6vw, 28px);
+}
+.press-spread .press-main {
+  padding: 0;
+  position: relative;
+}
+.press-spread .press-photo {
+  aspect-ratio: 1.8;
+  border-radius: 0;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 24px),
+    calc(100% - 24px) 100%,
+    0 100%
+  );
+}
+.press-spread .press-main::before {
+  content: "Tin nổi bật";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: block;
+  color: var(--on);
+  background: var(--brand);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%
+  );
+  font: 500 12px/1.4 var(--font-mono);
+  text-transform: uppercase;
+  padding: 10px 18px;
+}
+.press-spread .news-copy {
+  display: grid;
+  align-content: start;
+  padding: 0;
+  gap: 12px;
+  min-width: 0;
+}
+.press-spread .press-dateline {
+  display: flex;
+  align-items: center;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  font: 500 clamp(12px, 0.98vw, 14px)/1.5 var(--font-mono);
+  color: var(--muted);
+}
+.press-dateline > span {
+  color: var(--signal);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.paper .press-main .news-copy h2,
+.paper .press-rail-head h2 {
+  font:
+    700 clamp(26px, 2.35vw, 40px)/1.2 var(--display, "Chakra Petch"),
+    var(--font-body);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.paper .press-main .news-copy p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.press-read {
+  justify-self: start;
+  align-self: end;
+  min-height: 26px;
+  font-size: 14px;
+}
+.press-rail {
+  min-width: 0;
+}
+.press-rail-head,
+.press-status,
+.press-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px 24px;
+}
+.press-rail-head {
+  padding-bottom: clamp(14px, 1.4vw, 26px);
+}
+.paper .press-rail-head h2 {
+  text-transform: uppercase;
+  font-size: clamp(22px, 1.9vw, 32px);
+}
+.press-spread .press-secondary {
+  grid-template-columns: minmax(104px, 0.62fr) minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  padding: clamp(18px, 1.7vw, 32px) 0;
+}
+.paper .press-secondary .news-window {
+  aspect-ratio: 1.2;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%
+  );
+}
+.press-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(#b6c6c854 0.8px, transparent 1px) 0 0/8px 8px,
+    var(--low);
+  color: var(--signal);
+  font:
+    700 clamp(28px, 3.2vw, 48px)/1 var(--display, "Chakra Petch"),
+    var(--font-body);
+}
+.paper .press-secondary .news-copy h3 {
+  font: 500 clamp(16px, 1.3vw, 21px)/1.43 var(--font-body);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.press-row svg,
+.press-read svg,
+.press-jump svg {
+  transition: transform 0.28s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .press-row:hover svg,
+  .press-jump:hover svg,
+  .press-spread a:hover .press-read svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* Flat tool strip and dated ledger shared by both archives. */
+.paper .press-archive {
+  gap: 0;
+  border-top: 1px solid var(--rule-strong);
+  padding-top: clamp(20px, 2.5vw, 40px);
+}
+.press-query {
+  display: grid;
+  flex: 1 1 480px;
+  max-width: 780px;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 0.53fr);
+}
+.press-query label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  min-height: 50px;
+}
+.press-query label:focus-within {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+.press-query label svg {
+  flex: none;
+}
+.press-query :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  align-self: stretch;
+  font-size: 16px;
+  color: inherit;
+  background: var(--panel);
+  outline: none;
+}
+.press-query select {
+  cursor: pointer;
+}
+.press-query input::placeholder {
+  color: var(--muted);
+}
+.press-status {
+  margin: clamp(18px, 2vw, 32px) 0 14px;
+  gap: 8px 14px;
+  min-height: 42px;
+}
+.press-status > div:first-child {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.press-status > div:first-child span {
+  font: 500 13px/1.45 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.press-status > div:first-child button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--signal);
+  font-size: 14px;
+  min-height: 36px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.press-rows {
+  border-top: 1px solid var(--rule-strong);
+}
+.press-rows > p {
+  padding-block: 24px;
+}
+.paper .press-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 126px minmax(114px, 14%) minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: clamp(16px, 2.8vw, 46px);
+  padding: clamp(18px, 2vw, 32px) clamp(10px, 1.25vw, 22px);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.press-row .press-stamp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+}
+.press-row .press-stamp span:first-child {
+  min-width: 1.17em;
+  font:
+    700 clamp(34px, 3.2vw, 48px)/1 var(--display, "Chakra Petch"),
+    var(--font-body);
+  color: var(--ink);
+  letter-spacing: -0.045em;
+}
+.press-row .press-stamp span:last-child,
+.press-row .press-tag {
+  font: 500 12px/1.42 var(--font-mono);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.press-row .press-tag {
+  color: var(--brand);
+  letter-spacing: 0.025em;
+  font-size: 13px;
+}
+.press-row .press-stamp span:last-child {
+  white-space: nowrap;
+}
+.paper .press-row h3 {
+  font: 500 clamp(16px, 1.4vw, 22px)/1.47 var(--font-body);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+  text-decoration: none;
+}
+.paper .press-row:is(:hover, :focus-visible) {
+  background: var(--panel);
+}
+.press-row:is(:hover, :focus-visible) :is(svg, .press-tag) {
+  color: var(--signal);
+}
+.press-row > svg {
+  justify-self: end;
+}
+.press-archive > .press-jump {
+  align-self: end;
+  margin-top: 16px;
+}
+.paper .press-pager {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 13px/1.35 var(--font-mono);
+  white-space: nowrap;
+}
+.paper .press-pager button {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  width: 42px;
+  height: 42px;
+  scale: 1;
+}
+.paper .press-pager button:enabled:is(:hover, :focus-visible) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 1080px) {
+  .paper #hub-news.press-spread {
+    grid-template-columns: 100%;
+  }
+  .press-spread .press-main {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .press-spread .press-main .press-photo {
+    aspect-ratio: 1.35;
+  }
+  .press-rail .motion-box > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .press-spread .press-secondary {
+    grid-template-columns: 100%;
+  }
+  .paper .press-secondary .news-window {
+    aspect-ratio: 1.85;
+  }
+  .press-query {
+    max-width: none;
+  }
+}
+@media (max-width: 767px) {
+  .press-spread .press-main {
+    grid-template-columns: 100%;
+  }
+  .press-spread .press-main .press-photo {
+    aspect-ratio: 1.7;
+  }
+  .press-spread .news-copy {
+    gap: 9px;
+  }
+  .paper .press-row {
+    grid-template-columns: auto minmax(0, 1fr) 24px;
+    gap: 10px 16px;
+    padding-inline: 0;
+  }
+  .press-row .press-stamp span:first-child {
+    font-size: 30px;
+  }
+  .press-row .press-tag {
+    font-size: 12px;
+  }
+  .paper .press-row h3 {
+    grid-column: 1 / 3;
+  }
+  .paper .press-row svg {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  .press-query {
+    grid-template-columns: 100%;
+  }
+}
+@media (max-width: 580px) {
+  .press-rail .motion-box > div {
+    grid-template-columns: 100%;
+    gap: 0;
+  }
+  .press-spread .press-secondary {
+    grid-template-columns: minmax(88px, 0.52fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .paper .press-secondary .news-window {
+    aspect-ratio: 0.95;
+  }
+  .press-secondary .press-dateline {
+    font-size: 11px;
+  }
+  .paper .press-secondary .news-copy h3 {
+    font-size: 15px;
+  }
+  .press-spread .press-main::before {
+    font-size: 11px;
+    padding: 7px 12px;
+  }
+  .paper .press-pager {
+    font-size: 12px;
+  }
+  .press-query label {
+    padding-inline: 10px;
+    gap: 8px;
+  }
+}
+@media (max-width: 360px) {
+  .press-spread .press-secondary {
+    grid-template-columns: 100%;
+  }
+  .paper .press-secondary .news-window {
+    aspect-ratio: 1.85;
+  }
+}
