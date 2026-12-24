@@ -8,11 +8,9 @@
 #topic-08 .campus-caption {
   display: flex;
   flex-direction: column;
-  gap: clamp(14px, 2.2vh, 26px);
+  gap: var(--story-gap);
 }
-#topic-08 .campus-caption .font-mono {
-  letter-spacing: 0.085em;
-}
+
 [data-story] #topic-08 .story-copy {
   width: calc(100% - 2 * var(--pad));
   right: var(--pad);
@@ -28,12 +26,7 @@
     ),
     linear-gradient(0deg, #07161b8c 0%, transparent 40%);
 }
-[data-story] #topic-08 .story-copy h2 {
-  font-size: clamp(38px, min(4.65vw, 8svh), 70px);
-}
-[data-story] #topic-08 .story-copy p {
-  font-size: clamp(15px, 1.25vw, 19px);
-}
+
 .campus-tour {
   --sea: #007676;
   --deep: #10373e;
@@ -389,9 +382,7 @@
       #07161b4f
     );
   }
-  [data-story] #m-topic-08 .story-copy h2 {
-    font-size: clamp(26px, min(8vw, 5svh), 39px);
-  }
+
   [data-story] #m-topic-08 .campus-tour {
     flex: 1;
     min-height: 0;
@@ -413,7 +404,7 @@
     gap: 7px;
     bottom: 12px;
   }
-  [data-story] #m-topic-08 .story-copy > .font-mono {
+  [data-story] #m-topic-08 .story-copy > .story-label {
     display: none;
   }
   [data-story] #m-topic-08 .campus-address span {

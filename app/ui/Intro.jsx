@@ -1,3 +1,4 @@
+import StoryTitle from "./StoryTitle";
 import CampusTour from "./CampusTour";
 import { History } from "./History";
 import { Brand } from "./Brand";
@@ -90,18 +91,17 @@ export function DesktopIntro() {
             <div className="absolute inset-0 bg-linear-to-r from-light-on-tertiary-container/95 via-light-on-tertiary-container/75 to-light-on-tertiary-container/40"></div>
           </div>
           <div className="story-copy relative z-10 max-w-7xl mx-auto px-6 py-20 w-full">
-            <div className="flex flex-col gap-gutter-md max-w-4xl">
-              <span className="font-mono text-mono-md text-accent tracking-widest">
+            <div className="hero-caption">
+              <span className="story-label">
                 TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP.HCM · TỪ 1988
               </span>
-              <h1 className="font-display text-display-lg text-light-on-primary leading-none">
-                Kiến thức – Kỹ năng
-                <br />
-                Sáng tạo – Hội nhập
-              </h1>
-              <p className="font-body text-body-lg text-light-on-primary/85 max-w-2xl">
-                Khám phá cách sinh viên UTH tập điều khiển tàu biển, điều độ tàu
-                hỏa và nghiên cứu giao thông.
+              <StoryTitle
+                as="h1"
+                lines={["Kiến thức – Kỹ năng", "Sáng tạo – Hội nhập"]}
+              />
+              <p>
+                Theo chân sinh viên UTH từ giảng đường đến buồng lái tàu biển và
+                phòng điều độ đường sắt.
               </p>
               <HeroActions />
               <ExploreLink />
@@ -117,38 +117,14 @@ export function DesktopIntro() {
             <div className="story-photo story-extra" aria-hidden="true">
               <img src="/uth/5.webp" alt="" loading="lazy" decoding="async" />
             </div>
-            <div className="story-copy contents">
-              <div className="col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
-                <span className="font-mono text-mono-md text-accent">
-                  NHẬN DIỆN THƯƠNG HIỆU UTH
-                </span>
-                <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
-                  Dấu ấn UTH
-                </h2>
-                <p className="font-body text-body-lg text-light-on-primary/80">
-                  UTH là tên viết tắt của Trường Đại học Giao thông vận tải
-                  TP.HCM. Khi đăng ký xét tuyển đại học năm 2026, thí sinh dùng
-                  mã trường UTH.
-                </p>
-              </div>
-              <div className="col-span-12 lg:col-span-7 grid grid-cols-2 gap-gutter-md">
-                <div className="p-6 rounded-xl bg-light-primary-container border border-light-on-primary/15 flex flex-col gap-gutter-xs">
-                  <span className="font-mono text-mono-md text-accent">
-                    TRIẾT LÝ GIÁO DỤC
-                  </span>
-                  <h3 className="font-title text-title-lg">
-                    Kiến thức – Kỹ năng – Sáng tạo – Hội nhập
-                  </h3>
-                </div>
-                <div className="p-6 rounded-xl bg-light-primary-container border border-light-on-primary/15 flex flex-col gap-gutter-xs">
-                  <span className="font-mono text-mono-md text-accent">
-                    TÊN TIẾNG ANH
-                  </span>
-                  <h3 className="font-title text-title-lg">
-                    University of Transport Ho Chi Minh City
-                  </h3>
-                </div>
-              </div>
+            <div className="story-copy col-span-12 flex flex-col gap-gutter-sm">
+              <span className="story-label">Thương hiệu</span>
+              <StoryTitle lines={["Dấu ấn UTH"]} />
+              <p>
+                Tên tiếng Anh của trường là University of Transport Ho Chi Minh
+                City. UTH cũng là mã trường khi đăng ký xét tuyển đại học năm
+                2026.
+              </p>
             </div>
           </article>
 
@@ -166,16 +142,12 @@ export function DesktopIntro() {
               />
             </div>
             <div className="story-copy col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
-              <span className="font-mono text-mono-md text-accent">
-                CON NGƯỜI UTH
-              </span>
-              <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
-                Sinh viên làm nghiên cứu
-              </h2>
-              <p className="font-body text-body-lg text-light-on-primary/80">
-                Một nhóm năm sinh viên UTH xây dựng hệ thống chọn giờ khởi hành
-                cho tàu thuyền ở Đồng bằng sông Cửu Long. Đề tài giành giải Ba
-                Euréka 2026.
+              <span className="story-label">CON NGƯỜI UTH</span>
+              <StoryTitle lines={["Sinh viên", "làm nghiên cứu"]} />
+              <p>
+                Năm sinh viên UTH xây dựng hệ thống chọn giờ khởi hành cho tàu
+                thuyền ở Đồng bằng sông Cửu Long. Đề tài giành giải Ba Euréka
+                2026.
               </p>
             </div>
           </article>
@@ -196,16 +168,11 @@ export function DesktopIntro() {
               />
             </div>
             <div className="story-copy col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
-              <span className="font-mono text-mono-md text-accent">
-                ĐÀO TẠO CHUYÊN MÔN
-              </span>
-              <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
-                Thực hành trên buồng lái mô phỏng
-              </h2>
-              <p className="font-body text-body-lg text-light-on-primary/80">
-                Sinh viên chuyên ngành Điều khiển tàu biển tập đọc hải đồ điện
-                tử, điều động tàu và phối hợp với đồng đội trên buồng lái mô
-                phỏng.
+              <span className="story-label">ĐÀO TẠO CHUYÊN MÔN</span>
+              <StoryTitle lines={["Thực hành trên", "buồng lái mô phỏng"]} />
+              <p>
+                Sinh viên ngành Điều khiển tàu biển tập đọc hải đồ điện tử, điều
+                động tàu và phối hợp với đồng đội.
               </p>
             </div>
           </article>
@@ -215,15 +182,11 @@ export function DesktopIntro() {
             id="topic-05"
           >
             <div className="story-copy col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
-              <span className="font-mono text-mono-md text-accent">
-                KHOA HỌC &amp; CÔNG NGHỆ
-              </span>
-              <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
-                Mô phỏng đường sắt tốc độ cao
-              </h2>
-              <p className="font-body text-body-lg text-light-on-primary/80">
-                Trong phòng mô phỏng, sinh viên thực hành điều độ tàu và xử lý
-                sự cố như tại một trung tâm điều hành đường sắt tốc độ cao.
+              <span className="story-label">KHOA HỌC &amp; CÔNG NGHỆ</span>
+              <StoryTitle lines={["Mô phỏng", "đường sắt tốc độ cao"]} />
+              <p>
+                Sinh viên thực hành điều độ tàu và xử lý sự cố trong phòng mô
+                phỏng trung tâm điều hành đường sắt.
               </p>
             </div>
             <div className="story-photo col-span-12 lg:col-span-7">
@@ -251,13 +214,9 @@ export function DesktopIntro() {
               />
             </div>
             <div className="story-copy col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
-              <span className="font-mono text-mono-md text-accent">
-                HỢP TÁC QUỐC TẾ
-              </span>
-              <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
-                Hợp tác với Hàn Quốc
-              </h2>
-              <p className="font-body text-body-lg text-light-on-primary/80">
+              <span className="story-label">HỢP TÁC QUỐC TẾ</span>
+              <StoryTitle lines={["Hợp tác với Hàn Quốc"]} />
+              <p>
                 Tháng 4/2026, UTH và Tổng Lãnh sự quán Hàn Quốc tại TP.HCM trao
                 đổi về cơ hội hợp tác nghiên cứu kỹ thuật tàu thủy và công nghệ
                 đường sắt.
@@ -270,13 +229,9 @@ export function DesktopIntro() {
             id="topic-07"
           >
             <div className="story-copy col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
-              <span className="font-mono text-mono-md text-accent">
-                ĐỜI SỐNG SINH VIÊN
-              </span>
-              <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
-                Ngày hội bóng đá sinh viên
-              </h2>
-              <p className="font-body text-body-lg text-light-on-primary/80">
+              <span className="story-label">ĐỜI SỐNG SINH VIÊN</span>
+              <StoryTitle lines={["Ngày hội bóng đá sinh viên"]} />
+              <p>
                 Trên sân bóng số 70 Tô Ký, sinh viên UTH biểu diễn chào mừng 24
                 đội bóng với 360 cầu thủ tham dự mùa giải 2026.
               </p>
@@ -307,15 +262,11 @@ export function DesktopIntro() {
             </div>
             <div className="story-copy col-span-12 flex flex-col gap-gutter-sm">
               <div className="campus-caption">
-                <span className="font-mono text-mono-md text-accent">
-                  CƠ SỞ VẬT CHẤT
-                </span>
-                <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
-                  Hệ thống 6 cơ sở TP.HCM &amp; Đồng Nai
-                </h2>
-                <p className="font-body text-body-lg text-light-on-primary/80">
+                <span className="story-label">CƠ SỞ VẬT CHẤT</span>
+                <StoryTitle lines={["Hệ thống 6 cơ sở", "TP.HCM & Đồng Nai"]} />
+                <p>
                   Ngoài năm giảng đường tại TP.HCM, UTH có khu thực hành rộng 20
-                  ha ở xã Bình An, Đồng Nai, dành cho các ngành như cơ khí ô tô,
+                  ha ở xã Bình An, Đồng Nai, dành cho các ngành cơ khí ô tô,
                   logistics và đường sắt tốc độ cao.
                 </p>
               </div>
@@ -331,37 +282,23 @@ export function DesktopIntro() {
               <img src="/uth/7.webp" alt="" loading="lazy" decoding="async" />
             </div>
             <div className="story-copy contents">
-              <span className="font-mono text-mono-md text-accent">
-                TIN TỨC &amp; DỊCH VỤ
-              </span>
-              <h2 className="font-display text-display-md text-light-on-primary leading-tight">
-                Cổng thông tin UTH
-              </h2>
-              <p className="font-body text-body-lg text-light-on-primary/85 max-w-2xl">
+              <span className="story-label">TIN TỨC &amp; DỊCH VỤ</span>
+              <StoryTitle lines={["Cổng thông tin UTH"]} />
+              <p>
                 Tìm ngành học, đọc thông báo hoặc tra cứu danh bạ các đơn vị. Mở
                 Cổng sinh viên để đăng ký học phần và xem lịch học.
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-gutter-md pt-2">
-                <a
-                  className="inline-flex items-center gap-gutter-sm px-8 py-4 rounded-full bg-accent text-light-on-tertiary-container font-label text-label-lg hover:opacity-95 transition-transform active:scale-95"
-                  data-launch-hub=""
-                  href="/hub"
-                >
-                  <span>Mở cổng thông tin</span>
-                  <span
-                    aria-hidden="true"
-                    className="material-symbols-outlined text-[20px]"
-                  >
-                    arrow_forward
-                  </span>
+              <div className="experience-actions">
+                <a className="experience-start" data-launch-hub="" href="/hub">
+                  Mở cổng thông tin <ArrowRight size={18} aria-hidden="true" />
                 </a>
                 <a
-                  className="inline-flex items-center gap-gutter-xs px-6 py-4 rounded-full border border-light-on-primary/35 text-light-on-primary font-label text-label-lg hover:border-accent transition-colors"
+                  className="experience-portal"
                   href="https://portal.ut.edu.vn/"
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  <span>Cổng sinh viên</span>
+                  Cổng sinh viên <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -395,17 +332,12 @@ export function MobileIntro() {
             <div className="absolute inset-0 bg-linear-to-t from-light-on-tertiary-container via-light-on-tertiary-container/70 to-transparent"></div>
           </div>
           <div className="story-copy relative z-10 px-4 py-10 flex flex-col gap-gutter-sm">
-            <span className="font-mono text-mono-md text-accent">
-              UTH · TỪ 1988
-            </span>
-            <h1 className="font-display text-display-lg-mobile text-light-on-primary leading-tight">
-              Kiến thức – Kỹ năng
-              <br />
-              Sáng tạo – Hội nhập
-            </h1>
-            <p className="font-body text-body-md text-light-on-primary/85">
-              Khám phá Trường Đại học Giao thông vận tải TP.HCM.
-            </p>
+            <span className="story-label">UTH · TỪ 1988</span>
+            <StoryTitle
+              as="h1"
+              lines={["Kiến thức – Kỹ năng", "Sáng tạo – Hội nhập"]}
+            />
+            <p>Khám phá Trường Đại học Giao thông vận tải TP.HCM.</p>
             <HeroActions mobile />
             <ExploreLink />
           </div>
@@ -417,13 +349,9 @@ export function MobileIntro() {
               <img src="/uth/5.webp" alt="" loading="lazy" decoding="async" />
             </div>
             <div className="story-copy contents">
-              <span className="font-mono text-mono-md text-accent">
-                NHẬN DIỆN THƯƠNG HIỆU
-              </span>
-              <h2 className="font-headline text-headline-lg-mobile">
-                Dấu ấn UTH
-              </h2>
-              <p className="font-body text-body-md text-light-on-primary/80">
+              <span className="story-label">THƯƠNG HIỆU</span>
+              <StoryTitle lines={["Dấu ấn UTH"]} />
+              <p>
                 UTH là tên viết tắt của trường, đồng thời là mã trường khi đăng
                 ký xét tuyển đại học năm 2026.
               </p>
@@ -440,15 +368,11 @@ export function MobileIntro() {
               />
             </div>
             <div className="story-copy contents">
-              <span className="font-mono text-mono-md text-accent">
-                CON NGƯỜI UTH
-              </span>
-              <h2 className="font-headline text-headline-lg-mobile">
-                Sinh viên làm nghiên cứu
-              </h2>
-              <p className="font-body text-body-md text-light-on-primary/80">
-                Nhóm năm sinh viên UTH đoạt giải Ba Euréka 2026 với đề tài chọn
-                giờ khởi hành cho tàu thuyền.
+              <span className="story-label">CON NGƯỜI UTH</span>
+              <StoryTitle lines={["Sinh viên", "làm nghiên cứu"]} />
+              <p>
+                Năm sinh viên UTH đoạt giải Ba Euréka 2026 với đề tài chọn giờ
+                khởi hành cho tàu thuyền.
               </p>
             </div>
           </article>
@@ -464,13 +388,9 @@ export function MobileIntro() {
               />
             </div>
             <div className="story-copy contents">
-              <span className="font-mono text-mono-md text-accent">
-                ĐÀO TẠO &amp; CÔNG NGHỆ
-              </span>
-              <h2 className="font-headline text-headline-lg-mobile">
-                Từ hàng hải đến đường sắt
-              </h2>
-              <p className="font-body text-body-md text-light-on-primary/80">
+              <span className="story-label">ĐÀO TẠO &amp; CÔNG NGHỆ</span>
+              <StoryTitle lines={["Từ hàng hải", "đến đường sắt"]} />
+              <p>
                 Sinh viên tập điều động tàu biển trên buồng lái mô phỏng và học
                 điều độ tàu tại phòng mô phỏng đường sắt tốc độ cao.
               </p>
@@ -487,13 +407,9 @@ export function MobileIntro() {
               />
             </div>
             <div className="story-copy contents">
-              <span className="font-mono text-mono-md text-accent">
-                QUỐC TẾ &amp; SINH VIÊN
-              </span>
-              <h2 className="font-headline text-headline-lg-mobile">
-                Ngày hội bóng đá sinh viên
-              </h2>
-              <p className="font-body text-body-md text-light-on-primary/80">
+              <span className="story-label">QUỐC TẾ &amp; SINH VIÊN</span>
+              <StoryTitle lines={["Ngày hội bóng đá sinh viên"]} />
+              <p>
                 Trên sân bóng số 70 Tô Ký, 24 đội với 360 cầu thủ đã góp mặt tại
                 Giải bóng đá sinh viên UTH 2026.
               </p>
@@ -510,13 +426,9 @@ export function MobileIntro() {
               />
             </div>
             <div className="story-copy contents">
-              <span className="font-mono text-mono-md text-accent">
-                CƠ SỞ VẬT CHẤT
-              </span>
-              <h2 className="font-headline text-headline-lg-mobile">
-                Hệ thống 6 cơ sở TP.HCM &amp; Đồng Nai
-              </h2>
-              <p className="font-body text-body-md text-light-on-primary/80">
+              <span className="story-label">CƠ SỞ VẬT CHẤT</span>
+              <StoryTitle lines={["Hệ thống 6 cơ sở", "TP.HCM & Đồng Nai"]} />
+              <p>
                 Từ năm giảng đường tại TP.HCM đến khu thực hành rộng 20 ha ở xã
                 Bình An, Đồng Nai.
               </p>
@@ -531,17 +443,9 @@ export function MobileIntro() {
               <img src="/uth/7.webp" alt="" loading="lazy" decoding="async" />
             </div>
             <div className="story-copy contents">
-              <span className="font-mono text-mono-md text-accent">
-                TIN TỨC &amp; DỊCH VỤ
-              </span>
-              <h2 className="font-headline text-headline-lg-mobile">
-                Cổng thông tin UTH
-              </h2>
-              <a
-                className="w-full py-3 rounded-full bg-accent text-light-on-tertiary-container font-label text-label-lg"
-                data-launch-hub=""
-                href="/hub"
-              >
+              <span className="story-label">TIN TỨC &amp; DỊCH VỤ</span>
+              <StoryTitle lines={["Cổng thông tin UTH"]} />
+              <a className="experience-start" data-launch-hub="" href="/hub">
                 Mở cổng thông tin
               </a>
             </div>

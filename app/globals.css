@@ -444,9 +444,6 @@ a.rounded-full:active {
   #uth-hub header.desktop-only > div {
     flex-wrap: nowrap;
   }
-  #uth-experience h1 {
-    font-size: 54px;
-  }
 }
 @media (width < 768px) {
   .desktop-only {
@@ -531,9 +528,6 @@ a.rounded-full:active {
   #uth-hub header.mobile-only .font-mono {
     font-size: 10px;
     letter-spacing: 0;
-  }
-  #m-hero h1 {
-    line-height: 1.12;
   }
 }
 @media (prefers-reduced-motion: reduce) {

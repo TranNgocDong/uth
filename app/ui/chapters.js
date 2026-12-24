@@ -24,10 +24,11 @@ export function createStory(root, jump) {
     const photo = section.querySelector(".story-photo");
     const copy = section.querySelector(".story-copy");
     const image = photo.querySelector("img");
-    const title = copy.querySelector("h1,h2");
-    section.inert = true;
+    // The hero may already be revealing its title before hydration.
+    // Only mark the other chapters inert until the initial position is known.
+    section.inert = section !== sections[0];
     gsap.set([copy, photo], { autoAlpha: 0 });
-    return { section, photo, copy, title, image, tween: null };
+    return { section, photo, copy, image, tween: null };
   });
   let current = -1,
     stop = -1;
@@ -39,6 +40,7 @@ export function createStory(root, jump) {
     const direction = index > current ? 1 : -1;
     const prev = frames[current];
     const next = frames[index];
+    if (!prev && index !== 0) frames[0].section.inert = true;
     if (prev) {
       prev.section.inert = true;
       prev.tween?.kill();
@@ -66,7 +68,7 @@ export function createStory(root, jump) {
     next.tween?.kill();
     if (instant) {
       gsap.set([next.copy, next.photo], { autoAlpha: 1 });
-      gsap.set([next.copy, next.title], { y: 0 });
+      gsap.set(next.copy, { y: 0 });
       return;
     }
     next.tween = gsap
@@ -74,14 +76,8 @@ export function createStory(root, jump) {
       .to(next.photo, { autoAlpha: 1, duration: 0.64, ease: "power2.inOut" }, 0)
       .fromTo(
         next.copy,
-        { autoAlpha: 0, y: direction * 26 },
-        { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" },
-        0.16,
-      )
-      .fromTo(
-        next.title,
-        { y: direction * 12 },
-        { y: 0, duration: 0.5, ease: "power3.out" },
+        { autoAlpha: 0, y: direction * 10 },
+        { autoAlpha: 1, y: 0, duration: 0.32, ease: "power2.out" },
         0.16,
       );
   }
@@ -132,10 +128,10 @@ export function createStory(root, jump) {
       delete root.dataset.story;
       delete root.dataset.current;
       root.style.removeProperty("--travel");
-      for (const { section, copy, photo, image, title, tween } of frames) {
+      for (const { section, copy, photo, image, tween } of frames) {
         section.inert = false;
         tween?.kill();
-        gsap.set([copy, title, photo, image], {
+        gsap.set([copy, photo, image], {
           clearProps: "opacity,visibility,transform",
         });
       }

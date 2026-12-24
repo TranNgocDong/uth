@@ -1,3 +1,4 @@
+import StoryTitle from "./StoryTitle";
 import { ArrowRight } from "lucide-react";
 
 const milestones = [
@@ -88,7 +89,7 @@ export function History({ mobile = false }) {
               </figure>
               <div>
                 <time>{year}</time>
-                <h3>{title}</h3>
+                <StoryTitle as="h3" lines={[title]} />
                 <p>{text}</p>
               </div>
             </div>
