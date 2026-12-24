@@ -597,7 +597,10 @@
 .portal-address summary {
   cursor: pointer;
 }
-.portal-address div {
+.footer-compact {
+  display: none;
+}
+.footer-sites {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 24px;
@@ -612,7 +615,7 @@
   color: var(--muted);
   font-size: 13px;
 }
-.portal-base span {
+.portal-base > span {
   margin-right: auto;
 }
 body:has(.detail) .return-top {
@@ -872,7 +875,7 @@ body:has(.detail) .overlay h3 {
     gap: 36px;
     grid-template-columns: minmax(0, 1.85fr) minmax(214px, 1fr);
   }
-  .portal-base span {
+  .portal-base > span {
     width: 100%;
   }
 }
@@ -1027,39 +1030,6 @@ body:has(.detail) .overlay h3 {
     margin-bottom: 0;
     font-size: 22px;
   }
-  .portal-end {
-    font-size: 13px;
-    padding-bottom: 20px;
-  }
-  .portal-end a {
-    gap: 6px;
-  }
-  .portal-end a:first-child {
-    font-size: 20px;
-  }
-  .portal-address div {
-    grid-template-columns: 1fr;
-  }
-  .portal-cols {
-    gap: 14px 24px;
-    margin-block: 20px;
-    font-size: 13px;
-  }
-  .portal-cols nav a {
-    font-size: 13px;
-    gap: 4px;
-  }
-  .portal-cols nav a svg {
-    width: 13px;
-    flex: none;
-  }
-  .portal-address,
-  .portal-base {
-    font-size: 13px;
-  }
-  .portal-base {
-    padding-bottom: 30px;
-  }
   .detail #hub-services {
     display: flex;
     flex-direction: column;
@@ -1121,21 +1091,6 @@ body:has(.detail) .overlay h3 {
   .portal-actions :is(a, button):not(.primary) {
     font-size: 13px;
     gap: 6px;
-  }
-  .portal-end {
-    gap: 10px;
-  }
-  .portal-end a:first-child {
-    font-size: 17px;
-  }
-  .portal-end a {
-    font-size: 12px;
-  }
-  .portal-end a svg {
-    width: 14px;
-  }
-  .portal-cols nav a {
-    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1277,20 +1232,6 @@ body:has(.detail) .overlay h3 {
   .portal-object .gate-compass button {
     min-width: 44px;
   }
-  .portal-cols {
-    column-gap: var(--phone-gap);
-  }
-  .portal-cols nav {
-    display: grid;
-    grid-auto-rows: 1fr;
-  }
-  .portal-cols nav a {
-    min-height: 46px;
-    font-size: var(--phone-type);
-    line-height: 1.35;
-    padding-block: 5px;
-    text-wrap: balance;
-  }
   .paper.detail .other-links > div:has(.directory-tab) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1299,5 +1240,85 @@ body:has(.detail) .overlay h3 {
   .detail .other-links .directory-tab {
     min-height: 44px;
     font-size: var(--phone-type);
+  }
+}
+
+@media (max-width: 767px), (max-height: 520px) and (pointer: coarse) {
+  /* Keep the section index in the main menu on small screens. */
+  .portal-end,
+  .portal-cols nav,
+  .portal-cols a[href^="tel:"],
+  .portal-base > a,
+  .portal-footer .footer-wide {
+    display: none;
+  }
+  #hub-footer .portal-bottom {
+    padding: 22px 0 calc(14px + env(safe-area-inset-bottom));
+  }
+  .portal-cols {
+    display: block;
+    margin: 0 0 6px;
+  }
+  .portal-cols section {
+    gap: 0;
+  }
+  .portal-cols h2 {
+    font-size: clamp(15px, 4.4vw, 18px);
+    line-height: 1.35;
+    margin: 0;
+  }
+  .portal-cols section a,
+  .portal-address a,
+  .portal-base span a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .portal-address {
+    padding: 0;
+  }
+  .portal-address summary {
+    list-style: none;
+    color: var(--signal);
+    font-weight: 500;
+  }
+  .portal-address summary::-webkit-details-marker {
+    display: none;
+  }
+  .portal-address summary .footer-compact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+  }
+  .portal-address[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .footer-phones {
+    display: grid;
+    justify-items: start;
+    border-top: 1px solid var(--line);
+  }
+  .footer-sites {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 18px;
+    color: var(--signal);
+  }
+  .portal-base {
+    margin-top: 6px;
+    padding-right: 52px;
+  }
+  .portal-base .footer-compact {
+    display: inline;
+  }
+  .portal-base span a {
+    font-weight: 500;
+    color: var(--signal);
   }
 }

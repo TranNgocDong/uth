@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, Search } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ChevronDown, Search } from "lucide-react";
 import { Brand } from "./Brand";
 import { addresses } from "../content";
 import { pages } from "../records";
@@ -40,6 +40,29 @@ export function HubHeader({ index, section }) {
   );
 }
 
+function Phones() {
+  return (
+    <>
+      <a href="tel:02835128986">Tuyển sinh · 028 3512 8986</a>
+      <a href="tel:02838992862">Đào tạo · 028 3899 2862</a>
+      <a href="tel:02838991373">Văn thư · 028 3899 1373</a>
+    </>
+  );
+}
+function Socials() {
+  return (
+    <>
+      <a href="https://www.facebook.com/TruongDHGiaothongvantaiTPHCM">
+        Facebook ↗
+      </a>
+      <a href="https://www.youtube.com/TruongDHGiaothongvantaiTPHCM">
+        YouTube ↗
+      </a>
+      <a href="https://ut.edu.vn/rss.php">RSS ↗</a>
+    </>
+  );
+}
+
 export function Contacts() {
   return (
     <footer id="hub-footer" className="portal-footer">
@@ -55,12 +78,11 @@ export function Contacts() {
         <div className="portal-cols">
           <section>
             <h2>
-              Trường Đại học Giao thông vận tải <br /> Thành phố Hồ Chí Minh
+              Trường Đại học Giao thông vận&nbsp;tải <br /> Thành phố Hồ Chí
+              Minh
             </h2>
             <a href="mailto:ut-hcmc@ut.edu.vn">ut-hcmc@ut.edu.vn</a>
-            <a href="tel:02835128986">Tuyển sinh · 028 3512 8986</a>
-            <a href="tel:02838992862">Đào tạo · 028 3899 2862</a>
-            <a href="tel:02838991373">Văn thư · 028 3899 1373</a>
+            <Phones />
           </section>
           <nav aria-label="Chuyên mục UTH">
             {mainLinks.map(([label, href]) => (
@@ -85,25 +107,33 @@ export function Contacts() {
           </nav>
         </div>
         <details className="portal-address">
-          <summary>Địa chỉ các cơ sở</summary>
-          <div>
+          <summary>
+            <span className="footer-wide">Địa chỉ các cơ sở</span>
+            <span className="footer-compact">
+              Điện thoại và địa chỉ <ChevronDown size={17} aria-hidden="true" />
+            </span>
+          </summary>
+          <div className="footer-compact footer-phones">
+            <Phones />
+          </div>
+          <div className="footer-sites">
             {addresses.map((address) => (
               <p key={address}>{address}</p>
             ))}
           </div>
+          <div className="footer-compact footer-socials">
+            <Socials />
+          </div>
         </details>
         <div className="portal-base">
           <span>
-            Bản thiết kế tham khảo. Website chính thức tại{" "}
+            <span className="footer-wide">
+              Bản thiết kế tham khảo. Website chính thức tại
+            </span>
+            <span className="footer-compact">Bản tham khảo ·</span>{" "}
             <a href="https://ut.edu.vn/">ut.edu.vn ↗</a>
           </span>
-          <a href="https://www.facebook.com/TruongDHGiaothongvantaiTPHCM">
-            Facebook ↗
-          </a>
-          <a href="https://www.youtube.com/TruongDHGiaothongvantaiTPHCM">
-            YouTube ↗
-          </a>
-          <a href="https://ut.edu.vn/rss.php">RSS ↗</a>
+          <Socials />
         </div>
       </div>
     </footer>
