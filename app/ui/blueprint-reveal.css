@@ -1,0 +1,47 @@
+#hub-transition-curtain[data-blueprint] {
+  background: transparent;
+  opacity: 1 !important;
+  clip-path: none !important;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+#hub-transition-curtain[data-blueprint] > :not(.plan-screen) {
+  display: none;
+}
+.plan-screen,
+.plan-wash {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.plan-screen {
+  display: grid;
+  place-items: center;
+}
+.plan-wash {
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    #095554,
+    #073b40 57%,
+    #062e34
+  );
+}
+.plan-front {
+  position: relative;
+  width: min(76vw, 134svh);
+  color: #a2d8cf;
+}
+.plan-front .drawing {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.plan-front text {
+  font-family: var(--font-display);
+  font-weight: 550;
+}
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .plan-front {
+    width: 91vw;
+  }
+}

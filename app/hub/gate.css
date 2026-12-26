@@ -306,55 +306,47 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
 .dark .gate:not([data-scene="news"]) .gate-model {
   filter: invert(1) hue-rotate(180deg);
 }
-.gate-compass {
-  position: absolute;
-  top: clamp(25px, 4.6svh, 64px);
-  left: 50%;
-  transform: translateX(-50%);
+.gate-replay,
+.gate-contact {
   display: flex;
   align-items: center;
-  background: var(--low);
-  color: var(--signal);
-  border: 1px solid var(--line);
-  height: clamp(34px, 2.6vw, 46px);
-  border-radius: 3px;
-  box-shadow: 0 4px 12px #0664690d;
+  gap: 7px;
+  padding-block: 10px;
+  font-weight: 500;
+  color: var(--brand);
+  font-size: 14px;
 }
-.gate-compass button {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  aspect-ratio: 1;
-}
-.gate-compass button:hover {
-  background: var(--tint);
-}
-.gate-compass .gate-ruler {
-  position: relative;
-  display: flex;
-  gap: 9px;
-  width: clamp(168px, 18vw, 376px);
-  padding-inline: 4px 10px;
-}
-.gate-ruler span {
-  flex: 1;
-  height: 28%;
-  background: repeating-linear-gradient(
-      90deg,
-      var(--rule-strong) 0 1px,
-      transparent 1px 10px
-    )
-    var(--heading, 0) 0/200% 100%;
-}
-.gate-ruler span:after {
-  content: "";
+.gate-contact {
   position: absolute;
-  left: calc(50% - 12px);
-  width: 2px;
-  height: 46%;
-  top: 27%;
-  background: var(--mark);
-  box-shadow: 0 0 0 2px var(--low);
+  left: var(--gutter);
+  bottom: calc(var(--dock) + 2.5svh);
+}
+.gate-replay:hover,
+.gate-contact:hover {
+  color: var(--ink);
+}
+.gate-replay svg {
+  transition: transform 0.5s;
+}
+.gate-replay:hover svg {
+  transform: rotate(-115deg);
+}
+@media (max-width: 1100px) {
+  .gate-replay span {
+    display: none;
+  }
+}
+@media (max-height: 670px), (max-aspect-ratio: 1/1), (max-width: 767px) {
+  .gate-contact {
+    display: none;
+  }
+}
+@media (max-width: 767px),
+  (max-aspect-ratio: 1/1),
+  (prefers-reduced-motion: reduce) {
+  .gate-replay {
+    display: none;
+  }
 }
 .gate-hint {
   font: 500 clamp(11px, 0.84vw, 16px) var(--font-mono);
@@ -562,16 +554,6 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
   .gate-model {
     inset: 0 0 50px;
   }
-  .gate-compass {
-    top: auto;
-    bottom: 7px;
-    left: var(--gutter);
-    transform: none;
-    height: 33px;
-  }
-  .gate-compass .gate-ruler {
-    width: clamp(78px, 23vw, 176px);
-  }
   .gate-hint {
     right: var(--gutter);
     bottom: 13px;
@@ -666,15 +648,6 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
   .gate-hint {
     display: none;
   }
-  .gate-compass {
-    top: 11px;
-    left: 50%;
-    transform: translateX(-50%);
-    height: 28px;
-  }
-  .gate-compass .gate-ruler {
-    width: 18vw;
-  }
   .gate-sections {
     position: absolute;
     display: flex;
@@ -695,7 +668,6 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
 }
 @media (any-pointer: coarse), (hover: none), (max-width: 767px) {
   .gate-search kbd,
-  .gate .gate-compass,
   .gate .gate-hint {
     display: none;
   }

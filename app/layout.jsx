@@ -31,8 +31,7 @@ export default function Layout({ children }) {
       </head>
       <body className="font-body antialiased selection:bg-accent selection:text-light-on-tertiary-container">
         <div id="top" tabIndex={-1} />
-        {children}
-        <Curtain />
+        <Curtain>{children}</Curtain>
         <Overlays />
         <Motion />
       </body>

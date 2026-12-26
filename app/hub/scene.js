@@ -16,7 +16,7 @@ const tau = Math.PI * 2;
 const homeAngle = 0.71;
 
 // Only the portal downloads WebGL. Keep the poster visible until a real frame is ready.
-export function mountScene(canvas, controls, onReady, single) {
+export function mountScene(canvas, onReady, single) {
   const context = canvas.getContext("webgl2", {
     antialias: true,
     alpha: true,
@@ -52,7 +52,8 @@ export function mountScene(canvas, controls, onReady, single) {
     pitch = 0.305,
     tilt = pitch,
     drag = null;
-  let manual = false,
+  let held = false,
+    manual = false,
     active = true;
 
   function get(id) {
@@ -126,14 +127,10 @@ export function mountScene(canvas, controls, onReady, single) {
       render(current);
       renderer.setScissorTest(false);
     } else render(current);
-    controls.style.setProperty(
-      "--heading",
-      ((angle - homeAngle) / tau) * 100 + "%",
-    );
   }
   function tick(t) {
     frame = 0;
-    if (!active || document.hidden || paused || offscreen) return;
+    if (!active || held || document.hidden || paused || offscreen) return;
     const dt = Math.min(0.066, (t - start) / 1000);
     start = t;
     if (!reduced.matches) {
@@ -179,7 +176,7 @@ export function mountScene(canvas, controls, onReady, single) {
     paint();
   }
   function preview(next, fromRight = false) {
-    if (current === next) return;
+    if (held || current === next) return;
     tween?.kill();
     last = wipe.progress > 0.5 ? current : last;
     current = next;
@@ -201,6 +198,24 @@ export function mountScene(canvas, controls, onReady, single) {
     }
     invalidate();
   }
+  // Keep the front elevation aligned with the drawing during the entrance.
+  function holdFront(hold) {
+    if (single || held === hold) return;
+    held = hold;
+    if (!held) {
+      invalidate();
+      return;
+    }
+    tween?.kill();
+    last = drag = null;
+    wipe.progress = 1;
+    current = gallery[0][2];
+    angle = goal = homeAngle;
+    pitch = tilt = 0.305;
+    manual = false;
+    elapsed = 0;
+    paint();
+  }
   function steer(amount) {
     manual = true;
     if (amount === 0) {
@@ -212,9 +227,19 @@ export function mountScene(canvas, controls, onReady, single) {
     } else goal += amount;
     invalidate();
   }
+  function keydown(e) {
+    if (held || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const step = Math.PI / (single ? 9 : 8);
+    if (e.key === "ArrowLeft") steer(-step);
+    else if (e.key === "ArrowRight") steer(step);
+    else if (e.key === "Home") steer(0);
+    else return;
+    e.preventDefault();
+  }
   function grab(e) {
     // The hub uses touch swipes to browse. A detail page always rotates its own model.
     if (
+      held ||
       !e.isPrimary ||
       e.button !== 0 ||
       (!single && e.pointerType === "touch")
@@ -251,6 +276,7 @@ export function mountScene(canvas, controls, onReady, single) {
     onReady(true);
   }
   const events = [
+    [canvas, "keydown", keydown],
     [canvas, "pointerdown", grab],
     [canvas, "pointermove", turn],
     [canvas, "lostpointercapture", release],
@@ -286,7 +312,7 @@ export function mountScene(canvas, controls, onReady, single) {
 
   return {
     preview,
-    steer,
+    holdFront,
     dispose() {
       active = false;
       events.forEach(([node, event, fn]) =>

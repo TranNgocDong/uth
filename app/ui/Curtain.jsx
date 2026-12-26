@@ -1,10 +1,24 @@
 "use client";
 import { Brand } from "./Brand";
-import { useLayoutEffect, useEffect, useRef } from "react";
+import {
+  createContext,
+  useCallback,
+  useLayoutEffect,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { gsap } from "gsap";
 
-export function Curtain() {
+import BlueprintReveal from "./BlueprintReveal";
+
+export const HubTransition = createContext(null);
+
+export function Curtain({ children }) {
+  const [drawing, setDrawing] = useState(null);
+  const finish = useCallback(() => setDrawing(null), []);
+  const replay = useCallback(() => setDrawing({ href: null }), []);
   const router = useRouter();
   const path = usePathname();
   const cover = useRef(null);
@@ -26,6 +40,7 @@ export function Curtain() {
       pending.current?.timeline.kill();
       pending.current = null;
       el.hidden = true;
+      el.removeAttribute("data-section");
     }
     function navigate(e) {
       const a = e.target.closest(
@@ -45,7 +60,11 @@ export function Curtain() {
         return;
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       e.preventDefault();
-      if (pending.current) return;
+      if (pending.current || !el.hidden) return;
+      if (a.hasAttribute("data-launch-hub") && a.pathname === "/hub") {
+        setDrawing({ href: a.pathname + a.search + a.hash });
+        return;
+      }
       const to = a.pathname;
       el.hidden = false;
       const page = a.hasAttribute("data-portal-page");
@@ -119,24 +138,29 @@ export function Curtain() {
     };
   }, [router]);
   return (
-    <div
-      ref={cover}
-      aria-hidden="true"
-      className="fixed inset-0 z-[100] bg-light-primary-container text-light-on-primary flex flex-col items-center justify-center gap-gutter-md"
-      hidden
-      id="hub-transition-curtain"
-    >
-      <div id="curtain-crest">
-        <Brand />
+    <HubTransition.Provider value={{ drawing: !!drawing, replay }}>
+      {children}
+      <div
+        ref={cover}
+        aria-hidden="true"
+        className="fixed inset-0 z-[100] bg-light-primary-container text-light-on-primary flex flex-col items-center justify-center gap-gutter-md"
+        hidden={!drawing}
+        data-blueprint={drawing ? "" : undefined}
+        id="hub-transition-curtain"
+      >
+        {drawing && <BlueprintReveal href={drawing.href} finish={finish} />}
+        <div id="curtain-crest">
+          <Brand />
+        </div>
+        <div className="flex flex-col items-center gap-gutter-xs text-center px-6">
+          <p
+            className="font-headline text-headline-lg text-light-on-primary"
+            id="curtain-title"
+          >
+            Đang mở cổng thông tin
+          </p>
+        </div>
       </div>
-      <div className="flex flex-col items-center gap-gutter-xs text-center px-6">
-        <p
-          className="font-headline text-headline-lg text-light-on-primary"
-          id="curtain-title"
-        >
-          Đang mở cổng thông tin
-        </p>
-      </div>
-    </div>
+    </HubTransition.Provider>
   );
 }

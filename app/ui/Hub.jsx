@@ -1,7 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import {
+  ArrowDown,
   ArrowLeft,
   ArrowUpRight,
   ChevronLeft,
@@ -11,6 +19,8 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { gsap } from "gsap";
+import BlueprintFooter from "./BlueprintFooter";
+import { HubTransition } from "./Curtain";
 import { Brand } from "./Brand";
 
 import { descriptions } from "../hub/modelLabels";
@@ -20,8 +30,9 @@ export default function Hub() {
   const root = useRef(null),
     search = useRef(null),
     scene = useRef(null);
-  const canvas = useRef(null),
-    dial = useRef(null);
+  const canvas = useRef(null);
+  const { drawing, replay } = useContext(HubTransition);
+  const startedWithDrawing = useRef(drawing);
   const [ready, setReady] = useState(false);
   const surface = useRef(null);
   const [{ index, direction }, setSelection] = useState({
@@ -85,8 +96,8 @@ export default function Hub() {
         className={id === "certificate" ? "gate-extra" : undefined}
         href={url}
         data-portal-page=""
-        onPointerEnter={(e) => {
-          if (e.pointerType === "mouse") setHover(link);
+        onPointerMove={(e) => {
+          if (e.pointerType === "mouse" && hover !== link) setHover(link);
         }}
         onPointerLeave={(e) => {
           if (e.pointerType === "mouse") setHover(null);
@@ -106,14 +117,14 @@ export default function Hub() {
     let live = true;
     import("../hub/scene")
       .then(({ mountScene }) => {
-        if (live)
-          scene.current = mountScene(canvas.current, dial.current, setReady);
+        if (live) scene.current = mountScene(canvas.current, setReady);
       })
       .catch(() => {
         if (live) setReady(false);
       });
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
+      if (startedWithDrawing.current) return;
       const q = gsap.utils.selector(root.current);
       gsap.from(q(".gate-heading span"), {
         yPercent: 30,
@@ -134,6 +145,7 @@ export default function Hub() {
     });
     function shortcuts(e) {
       if (
+        !root.current?.inert &&
         e.key === "/" &&
         !e.ctrlKey &&
         !e.metaKey &&
@@ -154,142 +166,142 @@ export default function Hub() {
       scene.current = null;
     };
   }, []);
+  useLayoutEffect(() => {
+    if (ready) scene.current?.holdFront(drawing);
+  }, [drawing, ready]);
+
   useEffect(() => {
-    if (ready) scene.current?.preview(preview, !hover && direction > 0);
-  }, [ready, preview, direction, hover]);
-  const turn = (step) => {
-    scene.current?.steer((step * Math.PI) / 8);
-  };
+    if (ready && !drawing)
+      scene.current?.preview(preview, !hover && direction > 0);
+  }, [ready, preview, direction, hover, drawing]);
+  function playAgain() {
+    setHover(null);
+    setSelection({ index: 0, direction: 0 });
+    if (location.hash === "#lien-he") {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+    document.getElementById("top")?.focus({ preventScroll: true });
+    replay();
+  }
   return (
-    <main
-      id="uth-hub"
-      aria-label="Cổng thông tin UTH"
-      className="gate"
-      ref={root}
-      data-live={ready}
-      data-scene={preview}
-    >
-      <header className="gate-top">
-        <a href="/" data-back-experience="" aria-label="Trang chủ UTH">
-          <Brand />
-        </a>
-        <a className="gate-back" href="/" data-back-experience="">
-          <ArrowLeft size={15} />
-          Trang chủ
-        </a>
-      </header>
-      <PortalMenu />
-      <div className="gate-intro">
-        <h1 className="gate-heading">
-          <span>Cổng</span>{" "}
-          <span>
-            thông tin
-            <i />
-          </span>
-        </h1>
-        <button
-          ref={search}
-          className="gate-search"
-          data-open-search=""
-          aria-label="Tìm kiếm thông tin UTH"
-          aria-keyshortcuts="/"
-        >
-          <Search size={19} aria-hidden="true" />
-          Tìm kiếm<kbd>/</kbd>
-        </button>
-        <nav className="gate-quick" aria-label="Truy cập nhanh">
-          {gallery.slice(mainLinks.length).map(previewLink)}
-        </nav>
-      </div>
-      <div className="gate-stage">
-        <div className="gate-model" ref={surface}>
-          <img
-            className="gate-poster"
-            src={"/models/" + preview + ".webp"}
-            draggable={false}
-            aria-hidden="true"
-            alt=""
-            fetchPriority="high"
-          />
-          <canvas
-            ref={canvas}
-            role="img"
-            aria-label={(ready ? "Mô hình 3D · " : "") + descriptions[preview]}
-          />
-        </div>
-        <div
-          className="gate-compass"
-          role="group"
-          aria-label="Xoay mô hình"
-          ref={dial}
-          hidden={!ready}
-        >
-          <button
-            type="button"
-            aria-label="Xoay mô hình sang trái"
-            onClick={() => turn(-1)}
-          >
-            <ChevronLeft size={16} />
-          </button>
-          <button
-            type="button"
-            className="gate-ruler"
-            aria-label="Đặt lại góc nhìn"
-            title="Đặt lại góc nhìn"
-            onClick={() => turn(0)}
-          >
-            <span />
-            <RotateCcw size={13} />
-          </button>
-          <button
-            type="button"
-            aria-label="Xoay mô hình sang phải"
-            onClick={() => turn(1)}
-          >
-            <ChevronRight size={16} />
-          </button>
-        </div>
-        {ready && (
-          <span className="gate-hint">
-            <Rotate3D size={19} />
-            Kéo để xoay
-          </span>
-        )}
-        <div
-          className="gate-gallery"
-          role="group"
-          aria-label="Xem mô hình theo chuyên mục"
-        >
-          <span className="gate-gesture">Vuốt ngang để đổi mô hình</span>
-          <button
-            type="button"
-            aria-label="Mô hình trước"
-            onClick={() => step(-1)}
-          >
-            <ChevronLeft size={20} />
-          </button>
-          <a
-            href={href}
-            aria-live="polite"
-            aria-atomic="true"
-            data-portal-page=""
-          >
-            {label}
-            <ArrowUpRight size={16} />
+    <>
+      <main
+        inert={drawing}
+        id="uth-hub"
+        aria-label="Cổng thông tin UTH"
+        className="gate"
+        ref={root}
+        data-live={ready}
+        data-scene={preview}
+      >
+        <header className="gate-top">
+          <a href="/" data-back-experience="" aria-label="Trang chủ UTH">
+            <Brand />
+          </a>
+          <a className="gate-back" href="/" data-back-experience="">
+            <ArrowLeft size={15} />
+            Trang chủ
           </a>
           <button
             type="button"
-            aria-label="Mô hình tiếp theo"
-            onClick={() => step(1)}
+            className="gate-replay"
+            aria-label="Xem lại chuyển cảnh"
+            onClick={playAgain}
           >
-            <ChevronRight size={20} />
+            <RotateCcw size={16} /> <span>Xem lại</span>
           </button>
+        </header>
+        <PortalMenu />
+        <div className="gate-intro">
+          <h1 className="gate-heading">
+            <span>Cổng</span>{" "}
+            <span>
+              thông tin
+              <i />
+            </span>
+          </h1>
+          <button
+            ref={search}
+            className="gate-search"
+            data-open-search=""
+            aria-label="Tìm kiếm thông tin UTH"
+            aria-keyshortcuts="/"
+          >
+            <Search size={19} aria-hidden="true" />
+            Tìm kiếm<kbd>/</kbd>
+          </button>
+          <nav className="gate-quick" aria-label="Truy cập nhanh">
+            {gallery.slice(mainLinks.length).map(previewLink)}
+          </nav>
         </div>
-      </div>
+        <div className="gate-stage">
+          <div className="gate-model" ref={surface}>
+            <img
+              className="gate-poster"
+              src={"/models/" + preview + ".webp"}
+              draggable={false}
+              aria-hidden="true"
+              alt=""
+              fetchPriority="high"
+            />
+            <canvas
+              ref={canvas}
+              role="img"
+              tabIndex={ready ? 0 : undefined}
+              aria-keyshortcuts={
+                ready ? "ArrowLeft ArrowRight Home" : undefined
+              }
+              aria-label={
+                (ready ? "Mô hình 3D · " : "") + descriptions[preview]
+              }
+            />
+          </div>
+          {ready && (
+            <span className="gate-hint">
+              <Rotate3D size={19} />
+              Kéo để xoay
+            </span>
+          )}
+          <div
+            className="gate-gallery"
+            role="group"
+            aria-label="Xem mô hình theo chuyên mục"
+          >
+            <span className="gate-gesture">Vuốt ngang để đổi mô hình</span>
+            <button
+              type="button"
+              aria-label="Mô hình trước"
+              onClick={() => step(-1)}
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <a
+              href={href}
+              aria-live="polite"
+              aria-atomic="true"
+              data-portal-page=""
+            >
+              {label}
+              <ArrowUpRight size={16} />
+            </a>
+            <button
+              type="button"
+              aria-label="Mô hình tiếp theo"
+              onClick={() => step(1)}
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+        </div>
 
-      <nav aria-label="Chuyên mục" className="gate-sections">
-        {mainLinks.map(previewLink)}
-      </nav>
-    </main>
+        <nav aria-label="Chuyên mục" className="gate-sections">
+          {mainLinks.map(previewLink)}
+        </nav>
+        <a href="#lien-he" className="gate-contact">
+          Liên hệ <ArrowDown size={16} />
+        </a>
+      </main>
+      <BlueprintFooter onReplay={playAgain} />
+    </>
   );
 }

@@ -353,22 +353,6 @@
 .portal-stage canvas:active {
   cursor: grabbing;
 }
-.portal-object .gate-compass {
-  position: relative;
-  top: auto;
-  left: auto;
-  transform: none;
-  height: 32px;
-  margin-top: clamp(6px, 1.2vw, 20px);
-  box-shadow: 0 4px 12px #0664690d;
-  border-radius: 2px;
-}
-.portal-object .gate-compass .gate-ruler {
-  width: clamp(136px, 12vw, 200px);
-}
-.portal-object .gate-compass button:focus-visible {
-  outline-offset: -2px;
-}
 .portal-compact {
   grid-template-columns: 1.18fr 1fr;
   min-height: 0;
@@ -987,9 +971,6 @@ body:has(.detail) .overlay h3 {
   .portal-compact .portal-stage {
     max-height: clamp(172px, 43vw, 265px);
   }
-  .portal-object .gate-compass {
-    margin-top: 5px;
-  }
   .portal-visual::before {
     inset: 0;
   }
@@ -1148,9 +1129,6 @@ body:has(.detail) .overlay h3 {
 .paper.detail .portal-domain {
   text-transform: none;
 }
-.paper.detail .portal-object[data-live="false"] .portal-stage {
-  margin-bottom: 44px;
-}
 @media (max-width: 767px) {
   .paper.detail .portal-intro .eyebrow {
     margin-bottom: 0.25em;
@@ -1219,18 +1197,6 @@ body:has(.detail) .overlay h3 {
     align-self: center;
     font-size: clamp(11px, 3.2vw, 14px);
     text-align: center;
-  }
-  .portal-object .gate-compass {
-    width: 100%;
-    height: 46px;
-    margin-top: 8px;
-  }
-  .portal-object .gate-compass .gate-ruler {
-    flex: 1;
-    aspect-ratio: auto;
-  }
-  .portal-object .gate-compass button {
-    min-width: 44px;
   }
   .paper.detail .other-links > div:has(.directory-tab) {
     display: grid;
