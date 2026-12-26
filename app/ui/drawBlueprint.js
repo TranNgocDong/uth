@@ -1,39 +1,46 @@
-import { gsap } from "gsap";
-
-// Both the route change and the footer draw the same façade, at different speeds.
-export function drawBlueprint(svg) {
-  const q = gsap.utils.selector(svg);
-  const lines = q(".blueprint-lines path");
-  const lengths = lines.map((path) => Math.ceil(path.getTotalLength()));
-  return gsap
-    .timeline({ paused: true })
-    .from(q(".blueprint-grid"), { opacity: 0, duration: 0.46 }, 0)
-    .fromTo(
-      q("circle"),
-      { strokeDasharray: "1530 1530", strokeDashoffset: 1530 },
+// Explicit keyframes let the browser advance the traces without JS writing to
+// every path on each frame. Measure the static geometry in one read pass.
+export function drawBlueprint(svg, delay = 0) {
+  const paths = [...svg.querySelectorAll(".blueprint-center path")];
+  const lengths = paths.map((path) => Math.ceil(path.getTotalLength()));
+  const effects = [];
+  function play(node, keyframes, start, duration) {
+    effects.push(
+      node.animate(keyframes, {
+        duration,
+        delay: delay + start,
+        fill: "backwards",
+        easing: "cubic-bezier(.32,0,.28,1)",
+      }),
+    );
+  }
+  function trace(node, length, start, duration) {
+    play(
+      node,
       {
-        strokeDashoffset: 0,
-        duration: 0.83,
-        stagger: 0.06,
-        ease: "power2.out",
+        strokeDasharray: [String(length), String(length)],
+        strokeDashoffset: [length, 0],
       },
-      0.02,
-    )
-    .from(q(".blueprint-guides"), { opacity: 0, duration: 0.6 }, 0.05)
-    .from(q(".blueprint-lines"), { fillOpacity: 0, duration: 0.37 }, 0.18)
-    .fromTo(
-      lines,
-      {
-        strokeDasharray: (i) => `${lengths[i]} ${lengths[i]}`,
-        strokeDashoffset: (i) => lengths[i],
-      },
-      {
-        strokeDashoffset: 0,
-        duration: 0.49,
-        stagger: { amount: 0.43, from: "end" },
-        ease: "power2.out",
-      },
-      0.05,
-    )
-    .from(q("text"), { opacity: 0, duration: 0.22 }, 0.73);
+      start,
+      duration,
+    );
+  }
+  play(svg.querySelector(".blueprint-grid"), { opacity: [0, 0.12] }, 0, 620);
+  svg
+    .querySelectorAll("circle")
+    .forEach((ring, i) => trace(ring, 1530, 30 + i * 90, 1090));
+  play(svg.querySelector(".blueprint-guides"), { opacity: [0, 0.68] }, 80, 790);
+  play(
+    svg.querySelector(".blueprint-lines"),
+    { fillOpacity: [0, 1] },
+    210,
+    490,
+  );
+  // Both wings inherit the same normalized dash from their common parent.
+  trace(svg.querySelector(".blueprint-wings"), 1, 425, 810);
+  paths.forEach((path, i) =>
+    trace(path, lengths[i], 55 + 420 * (1 - i / paths.length), 685),
+  );
+  play(svg.querySelector("text"), { opacity: [0, 1] }, 900, 320);
+  return () => effects.forEach((effect) => effect.cancel());
 }

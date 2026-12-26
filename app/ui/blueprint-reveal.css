@@ -19,6 +19,7 @@
   place-items: center;
 }
 .plan-wash {
+  will-change: opacity;
   background: radial-gradient(
     ellipse at 50% 60%,
     #095554,
@@ -30,6 +31,7 @@
   position: relative;
   width: min(76vw, 134svh);
   color: #a2d8cf;
+  will-change: transform;
 }
 .plan-front .drawing {
   width: 100%;

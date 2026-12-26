@@ -42,6 +42,21 @@ export function Curtain({ children }) {
       el.hidden = true;
       el.removeAttribute("data-section");
     }
+    let warmed = false;
+    function warmHub(e) {
+      if (
+        warmed ||
+        !e.target.closest?.("a[data-launch-hub]") ||
+        navigator.connection?.saveData
+      )
+        return;
+      warmed = true;
+      router.prefetch("/hub");
+      // Only fetch the 3D module on intent, never create a second renderer.
+      import("../hub/scene").catch(() => {
+        warmed = false;
+      });
+    }
     function navigate(e) {
       const a = e.target.closest(
         "a[data-launch-hub],a[data-back-experience],a[data-portal-page]",
@@ -62,6 +77,7 @@ export function Curtain({ children }) {
       e.preventDefault();
       if (pending.current || !el.hidden) return;
       if (a.hasAttribute("data-launch-hub") && a.pathname === "/hub") {
+        warmHub(e);
         setDrawing({ href: a.pathname + a.search + a.hash });
         return;
       }
@@ -129,10 +145,14 @@ export function Curtain({ children }) {
             .to(el, { opacity: 0, ease: "power2.inOut", duration: 0.41 }, 0.62);
       pending.current = { timeline, to, timeout: setTimeout(clear, 6000) };
     }
+    document.addEventListener("pointerover", warmHub);
+    document.addEventListener("focusin", warmHub);
     document.addEventListener("click", navigate);
     window.addEventListener("popstate", clear);
     return () => {
       clear();
+      document.removeEventListener("pointerover", warmHub);
+      document.removeEventListener("focusin", warmHub);
       document.removeEventListener("click", navigate);
       window.removeEventListener("popstate", clear);
     };

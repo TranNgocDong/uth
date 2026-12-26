@@ -114,10 +114,26 @@ export default function Hub() {
   }
 
   useEffect(() => {
-    let live = true;
+    let live = true,
+      mountFrame;
     import("../hub/scene")
       .then(({ mountScene }) => {
-        if (live) scene.current = mountScene(canvas.current, setReady);
+        if (!live) return;
+        // Commit the route before allocating the WebGL context. A cached
+        // dynamic import would otherwise do both jobs in one large task.
+        mountFrame = requestAnimationFrame(() => {
+          if (!live) return;
+          try {
+            scene.current = mountScene(
+              canvas.current,
+              setReady,
+              null,
+              root.current.inert,
+            );
+          } catch {
+            setReady(false);
+          }
+        });
       })
       .catch(() => {
         if (live) setReady(false);
@@ -160,6 +176,7 @@ export default function Hub() {
     document.addEventListener("keydown", shortcuts);
     return () => {
       live = false;
+      cancelAnimationFrame(mountFrame);
       media.revert();
       document.removeEventListener("keydown", shortcuts);
       scene.current?.dispose();
@@ -238,7 +255,7 @@ export default function Hub() {
           <div className="gate-model" ref={surface}>
             <img
               className="gate-poster"
-              src={"/models/" + preview + ".webp"}
+              src={"/models/" + (ready ? "admission" : preview) + ".webp"}
               draggable={false}
               aria-hidden="true"
               alt=""

@@ -131,9 +131,13 @@ export function createStory(root, jump) {
       for (const { section, copy, photo, image, tween } of frames) {
         section.inert = false;
         tween?.kill();
-        gsap.set([copy, photo, image], {
-          clearProps: "opacity,visibility,transform",
-        });
+        // During a route change these elements are about to be detached.
+        // Clear inline overrides without reading computed transforms.
+        for (const node of [copy, photo, image]) {
+          node.style.removeProperty("opacity");
+          node.style.removeProperty("visibility");
+          node.style.removeProperty("transform");
+        }
       }
     },
   };

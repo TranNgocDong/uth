@@ -8,15 +8,24 @@ function lines(count, segment) {
 function WindowBay({ x }) {
   return (
     <g transform={`translate(${x} 0)`}>
-      <path fill="#08484a" d="M0 0h47v170H0z" />
-      <path d="M3 0v170m41 0V0" />
-      <path d="M10 39V17a13.5 13.5 0 0 1 27 0v22zM13 39V18a10.5 10.5 0 0 1 21 0v21zM13 21h21m-11-13v31M8 43h31" />
-      <path d="M10 101V70a13.5 13.5 0 0 1 27 0v31zM13 101V71a10.5 10.5 0 0 1 21 0v30zM13 77h21m-11-16v40" />
-      <path d="M10 169v-46h27v46m-24 0v-43h21v43m-11 0v-43M13 138h21" />
+      <path pathLength={1} fill="#08484a" d="M0 0h47v170H0z" />
+      <path pathLength={1} d="M3 0v170m41 0V0" />
+      <path
+        pathLength={1}
+        d="M10 39V17a13.5 13.5 0 0 1 27 0v22zM13 39V18a10.5 10.5 0 0 1 21 0v21zM13 21h21m-11-13v31M8 43h31"
+      />
+      <path
+        pathLength={1}
+        d="M10 101V70a13.5 13.5 0 0 1 27 0v31zM13 101V71a10.5 10.5 0 0 1 21 0v30zM13 77h21m-11-16v40"
+      />
+      <path
+        pathLength={1}
+        d="M10 169v-46h27v46m-24 0v-43h21v43m-11 0v-43M13 138h21"
+      />
       {[44, 104].map((y) => (
         <g key={y} transform={`translate(0 ${y})`}>
-          <path d="M2 0h43v10H2zM2 12h43" />
-          <path d={lines(10, (i) => `M${5 + 4 * i} 2v7`)} />
+          <path pathLength={1} d="M2 0h43v10H2zM2 12h43" />
+          <path pathLength={1} d={lines(10, (i) => `M${5 + 4 * i} 2v7`)} />
         </g>
       ))}
     </g>
@@ -55,21 +64,24 @@ function Blueprint() {
       </g>
       <g className="blueprint-lines">
         <path stroke="#ebc480" d="M395 25h10m-5-5v10M392 42l8-14 8 14" />
-        <g id={wing}>
-          <path d="M47 146H256V207H12Z" fill="#09474a" />
-          <path d="M12 207H260V212H12Z" />
-          <path
-            opacity=".56"
-            d={lines(32, (i) => `M${49 + i * 6.5} 148l-30 56`)}
-          />
-          <g transform="translate(31 212)">
-            {[0, 49, 98, 147].map((x) => (
-              <WindowBay x={x} key={x} />
-            ))}
+        <g className="blueprint-wings">
+          <g id={wing}>
+            <path pathLength={1} d="M47 146H256V207H12Z" fill="#09474a" />
+            <path pathLength={1} d="M12 207H260V212H12Z" />
+            <path
+              pathLength={1}
+              opacity=".56"
+              d={lines(32, (i) => `M${49 + i * 6.5} 148l-30 56`)}
+            />
+            <g transform="translate(31 212)">
+              {[0, 49, 98, 147].map((x) => (
+                <WindowBay x={x} key={x} />
+              ))}
+            </g>
           </g>
+          <use href={`#${wing}`} transform="translate(800 0) scale(-1 1)" />
         </g>
-        <use href={`#${wing}`} transform="translate(800 0) scale(-1 1)" />
-        <g fill="#084548">
+        <g className="blueprint-center" fill="#084548">
           <path d="M329 137q8-48 71-56q63 8 71 56Z" />
           <path d="M353 130q10-40 47-49q37 9 47 49M380 130q4-36 20-49q16 13 20 49M400 81v44" />
           <path

@@ -22,25 +22,28 @@ export default function BlueprintFooter({ onReplay }) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!svg || reduced.matches || !window.IntersectionObserver) return;
 
-    const motion = drawBlueprint(svg);
+    // Do not initialize a second drawing during the portal entrance.
+    let cancel;
+    svg.style.visibility = "hidden";
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.intersectionRatio < 0.12) return;
+        if (!entry.isIntersecting) return;
         observer.disconnect();
-        motion.timeScale(0.72).play();
+        svg.style.visibility = "";
+        if (!reduced.matches) cancel = drawBlueprint(svg);
       },
-      { threshold: 0.12 },
+      { threshold: 0 },
     );
     observer.observe(illustration.current);
     function finish() {
       observer.disconnect();
-      motion.progress(1).pause();
+      svg.style.visibility = "";
+      cancel?.();
     }
     reduced.addEventListener("change", finish);
     return () => {
-      observer.disconnect();
       reduced.removeEventListener("change", finish);
-      motion.revert();
+      finish();
     };
   }, []);
 

@@ -16,7 +16,7 @@ const tau = Math.PI * 2;
 const homeAngle = 0.71;
 
 // Only the portal downloads WebGL. Keep the poster visible until a real frame is ready.
-export function mountScene(canvas, onReady, single) {
+export function mountScene(canvas, onReady, single, holdAtStart = false) {
   const context = canvas.getContext("webgl2", {
     antialias: true,
     alpha: true,
@@ -52,7 +52,7 @@ export function mountScene(canvas, onReady, single) {
     pitch = 0.305,
     tilt = pitch,
     drag = null;
-  let held = false,
+  let held = holdAtStart,
     manual = false,
     active = true;
 
@@ -139,8 +139,8 @@ export function mountScene(canvas, onReady, single) {
         goal =
           homeAngle +
           (single
-            ? Math.sin(elapsed * 0.4) * 0.21
-            : Math.sin(elapsed * 0.47) * 0.24);
+            ? Math.sin(elapsed * 0.34) * 0.21
+            : Math.sin(elapsed * 0.38) * 0.24);
     }
     if (current === "news" || current === "certificate")
       goal = T.MathUtils.clamp(goal, homeAngle - 0.9, homeAngle + 0.9);
@@ -159,20 +159,30 @@ export function mountScene(canvas, onReady, single) {
       frame = requestAnimationFrame(tick);
   }
   function invalidate() {
-    if (!frame && active && !paused && !document.hidden)
+    if (!frame && active && !held && !paused && !document.hidden)
       frame = requestAnimationFrame(tick);
   }
-  function size() {
-    w = canvas.clientWidth;
-    h = canvas.clientHeight;
-    renderer.setPixelRatio(
-      Math.min(
-        devicePixelRatio,
-        w < 650 ? 2 : 1.65,
-        Math.sqrt(2100000 / Math.max(1, w * h)),
-      ),
+  function size(force = false) {
+    const width = canvas.clientWidth,
+      height = canvas.clientHeight;
+    if (!width || !height) return;
+    const ratio = Math.min(
+      devicePixelRatio,
+      width < 650 ? 1.8 : 1.5,
+      Math.sqrt(1650000 / (width * height)),
     );
-    renderer.setSize(w, h, false);
+    // ResizeObserver fires once after observing, even if the initial size
+    // was already painted. Avoid reallocating the buffer and drawing twice.
+    if (
+      !force &&
+      width === w &&
+      height === h &&
+      ratio === renderer.getPixelRatio()
+    )
+      return;
+    w = width;
+    h = height;
+    renderer.setDrawingBufferSize(w, h, ratio);
     paint();
   }
   function preview(next, fromRight = false) {
@@ -189,8 +199,8 @@ export function mountScene(canvas, onReady, single) {
     if (wipe.progress === 0) {
       tween = gsap.to(wipe, {
         progress: 1,
-        duration: 0.46,
-        ease: "power3.inOut",
+        duration: 0.62,
+        ease: "power2.inOut",
         onComplete: () => {
           last = null;
         },
@@ -271,7 +281,7 @@ export function mountScene(canvas, onReady, single) {
   }
   function restored() {
     active = true;
-    size();
+    size(true);
     invalidate();
     onReady(true);
   }
@@ -304,11 +314,26 @@ export function mountScene(canvas, onReady, single) {
       attributeFilter: ["open"],
     }),
   );
-  const observer = new ResizeObserver(size);
-  observer.observe(canvas);
-  size();
-  invalidate();
-  onReady(true);
+  const observer = new ResizeObserver(() => size());
+
+  function startRendering() {
+    if (!active) return;
+    observer.observe(canvas);
+    size();
+    invalidate();
+    onReady(true);
+  }
+
+  // During the entrance the aligned poster covers shader compilation. Leave
+  // the main thread free while supported GPUs build the initial programs.
+  if (holdAtStart) {
+    get(current);
+    renderer
+      .compileAsync(world, perspective)
+      .then(startRendering, startRendering);
+  } else {
+    startRendering();
+  }
 
   return {
     preview,

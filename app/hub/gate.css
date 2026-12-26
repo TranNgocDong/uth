@@ -281,6 +281,7 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
   opacity: 0.19;
 }
 .gate-model {
+  container-type: size;
   position: absolute;
   inset: 10.5% 0 2.5%;
   touch-action: pan-y pinch-zoom;
@@ -293,6 +294,19 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+/* Keep the fallback at the same scale as the first WebGL frame. */
+.gate[data-scene="admission"] .gate-poster {
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: min(88.5cqw, 153cqh);
+  max-width: none;
+  height: auto;
+}
+@container (width < 520px) {
+  .gate[data-scene="admission"] .gate-poster {
+    width: min(99.6cqw, 173cqh);
+  }
 }
 .gate[data-live="true"] .gate-poster {
   visibility: hidden;
