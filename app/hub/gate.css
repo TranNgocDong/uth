@@ -63,7 +63,8 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
 }
 .gate {
   --gutter: clamp(28px, 4vw, 90px);
-  --edge: clamp(42px, 3.45vw, 62px);
+  --head-top: clamp(24px, 4.6svh, 64px);
+  --action-height: clamp(44px, 2.8vw, 52px);
   --dock: clamp(78px, 11svh, 136px);
   --cut: polygon(
     0 0,
@@ -103,7 +104,8 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
 }
 .gate-top {
   position: absolute;
-  top: clamp(24px, 4.6svh, 64px);
+  top: var(--head-top);
+  min-height: var(--action-height);
   left: var(--gutter);
   display: flex;
   align-items: center;
@@ -132,27 +134,36 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
   color: var(--signal);
 }
 .gate-flags {
-  position: absolute;
-  top: 0;
-  right: 0;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+}
+.gate > .gate-flags {
+  position: absolute;
+  top: var(--head-top);
+  right: var(--gutter);
+  gap: clamp(8px, 0.65vw, 14px);
   z-index: 4;
 }
 .gate-flags > * {
-  font: 500 clamp(14px, 1vw, 18px) var(--font-body);
-  letter-spacing: -0.015em;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  width: var(--edge);
-  padding: 22px 0 clamp(30px, 4vh, 60px);
-  gap: 17px;
   background: var(--low);
   color: var(--signal);
-  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 0 100%);
 }
-.gate-flags svg {
-  transform: rotate(180deg);
+.gate > .gate-flags > * {
+  justify-content: center;
+  height: var(--action-height);
+  padding-inline: clamp(14px, 1.15vw, 22px);
+  gap: 9px;
+  font: 500 clamp(14px, 0.92vw, 16px) / 1.25 var(--font-body);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  clip-path: var(--cut);
+}
+.gate > .gate-flags button svg {
+  order: -1;
+}
+.gate > .gate-flags > :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
 }
 .gate-flags a {
   background: var(--brand);
@@ -494,7 +505,6 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
 @media (max-width: 1023px) {
   .gate {
     --gutter: 3vw;
-    --edge: 40px;
   }
   .gate-top {
     gap: 16px;
@@ -516,10 +526,10 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
 }
 @media (max-width: 767px), (max-aspect-ratio: 1/1) {
   .gate {
-    --edge: 38px;
     --gutter: 5vw;
     --dock: clamp(140px, 20svh, 192px);
     --bar: clamp(68px, 9svh, 105px);
+    --head-top: calc((var(--bar) - var(--action-height)) / 2);
     --heading-size: min(12vw, 7.5svh);
     height: auto;
     min-height: 100dvh;
@@ -538,11 +548,6 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
   .gate-back {
     font-size: 12px;
     gap: 5px;
-  }
-  .gate-flags > * {
-    padding: 15px 0 16px;
-    gap: 10px;
-    font-size: 13px;
   }
   .gate-intro {
     position: static;
@@ -598,7 +603,7 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
 }
 @media (max-height: 520px) and (min-width: 568px) and (orientation: landscape) {
   .gate {
-    --edge: 34px;
+    --head-top: 6px;
     --gutter: 3vw;
     --dock: 52px;
     min-height: 320px;
@@ -608,8 +613,7 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
   }
   .gate-top {
     position: absolute;
-    top: 14px;
-    min-height: 0;
+    min-height: var(--action-height);
     gap: 14px;
   }
   .gate-top .uth-logo {
@@ -619,10 +623,10 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
     font-size: 11px;
     padding: 4px 0;
   }
-  .gate-flags > * {
-    font-size: 12px;
-    padding: 12px 0 14px;
-    gap: 8px;
+  .gate > .gate-flags > * {
+    font-size: 13px;
+    padding-inline: 12px;
+    gap: 6px;
   }
   .gate-intro {
     display: block;
@@ -737,15 +741,24 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
     font: 500 11px/1.25 var(--font-mono);
     pointer-events: none;
   }
-  @media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  /* Leave the masthead free for both actions on touch laptops and tablets. */
+  @media (max-width: 1460px), (max-aspect-ratio: 1/1) {
     .gate-gallery {
       top: auto;
-      bottom: 0;
-      width: min(100vw - 2 * var(--gutter), 360px);
+      bottom: 6px;
     }
     .gate-gesture {
       top: auto;
       bottom: calc(100% + 10px);
+    }
+    .gate-model {
+      bottom: 80px;
+    }
+  }
+  @media (max-width: 767px), (max-aspect-ratio: 1/1) {
+    .gate-gallery {
+      bottom: 0;
+      width: min(100vw - 2 * var(--gutter), 360px);
     }
     .gate-model {
       inset: 0 0 76px;
@@ -764,7 +777,7 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
   }
   @media (max-height: 520px) and (min-width: 568px) and (orientation: landscape) {
     .gate-gallery {
-      inset: 6px auto auto 50%;
+      inset: auto auto 4px 50%;
       width: min(300px, 44vw);
       font-size: clamp(11px, 1.75vw, 14px);
     }
@@ -772,7 +785,7 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
       min-height: 0;
     }
     .gate-model {
-      inset: 52px 0 0;
+      inset: 50px 0 54px;
     }
   }
 }
@@ -806,32 +819,17 @@ body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
   #uth-hub :is(.gate-top, .portal-head) .uth-logo {
     width: clamp(90px, 29vw, 154px);
   }
-  #uth-hub .gate-flags {
-    position: absolute;
-    right: 5vw;
+  #uth-hub.gate .gate-flags {
     top: calc(var(--phone-cap) / 2 - 22px);
     gap: 5px;
   }
-  #uth-hub .gate-flags > * {
-    flex-direction: row;
-    writing-mode: horizontal-tb;
-    width: auto;
-    height: 44px;
+  #uth-hub.gate .gate-flags > * {
     padding: 0 clamp(8px, 2.5vw, 14px);
     font-size: var(--phone-type);
     gap: 5px;
-    transform: none;
-    clip-path: none;
-  }
-  #uth-hub .gate-flags a {
-    clip-path: var(--cut);
   }
   #uth-hub .gate-flags svg {
-    transform: none;
     width: 15px;
-  }
-  #uth-hub .gate-flags button svg {
-    order: -1;
   }
   #uth-hub :is(.gate-back, .crumbs a, .portal-find, .gate-search) {
     display: inline-flex;
