@@ -1,7 +1,6 @@
 import topics from "../topics.json";
 import Reading from "../ui/Reading";
-import { Tuition } from "../ui/Tuition";
-import { campuses } from "../ui/campuses";
+import TopicContent from "./TopicContent";
 import { services } from "../content";
 import { notFound } from "next/navigation";
 const actions = {
@@ -11,9 +10,10 @@ const actions = {
 };
 const photos = {
   "gioi-thieu": ["7.webp", "Khuôn viên UTH"],
-  "lich-su": ["1.webp", "Tư liệu lễ khai giảng của trường"],
+  "ban-giam-hieu": ["7.webp", "Mặt tiền giảng đường UTH"],
   "su-menh": ["3.webp", "Sinh viên thực hành trên hệ thống mô phỏng hàng hải"],
-  "co-so-vat-chat": ["6.webp", "Một góc cơ sở đào tạo của UTH"],
+  "co-so-vat-chat": ["2.webp", "Mặt tiền giảng đường UTH"],
+  "phu-huynh": ["5.webp", "Sinh viên UTH tại hành lang giảng đường"],
   "dao-tao": ["4.webp", "Giờ thực hành của sinh viên UTH"],
   "nghien-cuu": ["lab.avif", "Hoạt động tại phòng mô phỏng đường sắt"],
   "hop-tac-quoc-te": [
@@ -83,31 +83,10 @@ export default async function Page({ params }) {
         ["Tra ngành và điểm chuẩn", "/tuyen-sinh"],
         ...(related[slug] || []).map((s) => [topics[s].title, "/" + s]),
         ["Danh bạ đơn vị", "/don-vi"],
-        ["Hướng dẫn sinh viên", "/dich-vu#huong-dan"],
+        ["Hướng dẫn sinh viên", "/huong-dan"],
       ]}
     >
-      {slug === "hoc-phi" && <Tuition />}
-      {topic.sections.map(({ heading, text }) => (
-        <div key={heading}>
-          <h2>{heading}</h2>
-          <p>{text}</p>
-        </div>
-      ))}
-      {slug === "co-so-vat-chat" && (
-        <div className="campuses" id="chi-duong">
-          <h2>Chỉ đường đến các cơ sở</h2>
-          {campuses.map(({ address, href }) => (
-            <a
-              key={address}
-              href={href}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              {address} ↗
-            </a>
-          ))}
-        </div>
-      )}
+      <TopicContent slug={slug} />
     </Reading>
   );
 }

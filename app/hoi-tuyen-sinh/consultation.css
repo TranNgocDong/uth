@@ -1,0 +1,97 @@
+.v2 .question-draft {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(38px, 6vw, 100px);
+}
+.v2 .question-fields {
+  display: grid;
+  gap: 20px;
+}
+.v2 .question-fields h2 {
+  margin-bottom: 6px;
+}
+.v2 .question-fields label,
+.v2 .question-preview button {
+  font-weight: 500;
+  font-size: 15px;
+}
+.v2 .question-fields label span,
+.v2 .question-draft p,
+.v2 .question-preview dt {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.v2 .question-fields .field {
+  display: block;
+  margin-top: 8px;
+  width: 100%;
+}
+.v2 .question-draft textarea {
+  line-height: 1.65;
+  resize: vertical;
+  min-height: 118px;
+}
+.v2 .question-fields button {
+  justify-self: start;
+}
+.v2 .question-preview {
+  position: relative;
+  padding: clamp(24px, 3vw, 44px);
+  background: var(--low);
+  clip-path: var(--cut);
+  font-size: 15px;
+}
+.v2 .question-preview dl {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: auto 1fr;
+  gap: 9px 18px;
+  padding-block: 22px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.v2 .question-preview a,
+.v2 .question-preview button {
+  color: var(--signal);
+}
+.v2 .question-preview textarea {
+  display: block;
+  width: 100%;
+  font-size: 16px;
+  background: transparent;
+}
+.v2 .question-preview button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+}
+.v2 .question-preview button:disabled {
+  cursor: default;
+  color: var(--muted);
+}
+.v2 .question-preview a:hover,
+.v2 .question-preview button:enabled:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 800px) {
+  .v2 .question-draft {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .v2 .question-preview {
+    padding: 22px 18px;
+  }
+  .v2 .question-preview dl {
+    gap: 8px 12px;
+  }
+  .v2 .question-fields button {
+    justify-self: stretch;
+  }
+}

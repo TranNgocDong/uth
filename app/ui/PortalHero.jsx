@@ -1,4 +1,5 @@
 import Model from "./Model";
+import Blueprint from "./Blueprint";
 
 export default function PortalHero({
   title,
@@ -9,18 +10,35 @@ export default function PortalHero({
   compact = false,
   photo,
   alt,
+  visual,
 }) {
-  const length = title.length;
+  const length = typeof title === "string" ? title.length : 0;
+  const type = visual ? "map" : photo ? "photo" : "technical";
   return (
     <section
       className={"portal-hero" + (compact ? " portal-compact" : "")}
+      data-style={type}
       data-art={model}
     >
+      {photo && (
+        <figure key={photo} className="v2-photo">
+          <img src={photo} alt={alt || ""} fetchPriority="high" />
+        </figure>
+      )}
+      {model === "admission" && photo && (
+        <div className="v2-watermark" aria-hidden="true">
+          <Blueprint />
+        </div>
+      )}
       <div className="portal-intro">
         {eyebrow && <span className="eyebrow">{eyebrow}</span>}
         <h1
           className={
-            length > 60 ? "portal-long" : length > 33 ? "portal-middle" : ""
+            length > 60
+              ? "portal-long"
+              : length > 33
+                ? "portal-middle"
+                : undefined
           }
         >
           {title}
@@ -28,13 +46,7 @@ export default function PortalHero({
         {lead && <p>{lead}</p>}
         {children && <div className="portal-actions">{children}</div>}
       </div>
-      {photo ? (
-        <figure className="portal-visual portal-photo">
-          <img src={photo} alt={alt || ""} fetchPriority="high" />
-        </figure>
-      ) : (
-        <Model key={model} id={model} />
-      )}
+      {visual || (!photo && <Model id={model} />)}
     </section>
   );
 }

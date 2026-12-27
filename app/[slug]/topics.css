@@ -1,0 +1,439 @@
+/* Topic controls share the same rails, labels, and action treatment. */
+.detail.v2 .portal-reading :is(.topic-choices, .fee-step, .fee-title) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.detail.v2 .portal-reading .topic-choices {
+  margin-block: 19px 24px;
+}
+.detail.v2 .portal-reading :is(.topic-choices, .fee-step) :is(button, a) {
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  padding: 10px 15px;
+  margin: 0;
+  min-height: 42px;
+  font: 500 14px/1.4 var(--font-body);
+}
+.detail.v2 .portal-reading :is(.topic-choices, .fee-step) :is(button, a):hover {
+  border-color: var(--signal);
+}
+.detail.v2
+  .portal-reading
+  :is(.topic-choices, .fee-step)
+  [aria-pressed="true"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on);
+}
+.detail.v2 .portal-reading .topic-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  min-height: 36px;
+  color: var(--signal);
+  font: 500 15px/1.5 var(--font-body);
+  text-decoration: none;
+}
+.detail.v2 .portal-reading .topic-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.detail.v2
+  .portal-reading
+  :is(.topic-action, .campus-places, .course-exhibit, .topic-questions)
+  svg {
+  flex-shrink: 0;
+}
+.detail.v2 .topic-chapter figure {
+  margin: 28px 0 0;
+}
+.detail.v2 .topic-chapter figure img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  clip-path: var(--cut);
+}
+.detail.v2 .portal-reading :is(.topic-chapter, .milestone) figcaption {
+  font: 400 13px/1.6 var(--font-body);
+  color: var(--muted);
+  margin-top: 10px;
+}
+.detail.v2 .topic-questions {
+  border-top: 1px solid var(--line);
+}
+.detail.v2 .topic-questions details {
+  border-bottom: 1px solid var(--line);
+}
+.detail.v2 .topic-questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font: 500 clamp(16px, 1.33vw, 20px)/1.45 var(--font-body);
+  cursor: pointer;
+  list-style: none;
+  padding: 20px 0;
+}
+.detail.v2 .topic-questions summary::-webkit-details-marker {
+  display: none;
+}
+.detail.v2 .topic-questions summary:hover,
+.detail.v2 .topic-questions details[open] summary {
+  color: var(--signal);
+}
+.detail.v2 .topic-questions details[open] summary > svg {
+  transform: rotate(45deg);
+}
+.detail.v2 .topic-questions details > div {
+  padding: 0 0 24px;
+}
+
+/* Credits and fees */
+.detail.v2 .portal-reading .fee-title {
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.detail.v2 .portal-reading article .fee-title h2 {
+  margin: 0;
+}
+.detail.v2 .fee-title button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 42px;
+}
+.detail.v2 .fee-tool {
+  container-type: inline-size;
+}
+.detail.v2 .fee-tool fieldset {
+  min-inline-size: 0;
+}
+.detail.v2 .fee-tool :is(legend, label) {
+  display: block;
+  font: 500 15px/1.55 var(--font-body);
+}
+.detail.v2 .fee-options,
+.detail.v2 .fee-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.detail.v2 .fee-options button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  position: relative;
+  text-align: left;
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  font-size: 15px;
+  line-height: 1.45;
+  background: var(--panel);
+  border-radius: 8px;
+}
+.detail.v2 .fee-options button:hover {
+  border-color: var(--signal);
+}
+.detail.v2 .fee-options [aria-pressed="true"] {
+  background: var(--low);
+  border-color: var(--brand);
+}
+.detail.v2 .fee-options button svg {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  color: var(--signal);
+}
+.detail.v2 .fee-options button span {
+  padding-right: 19px;
+}
+.detail.v2 .fee-options small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.detail.v2 .fee-options b {
+  margin-top: auto;
+  font: 500 17px/1.4 var(--font-mono);
+  color: var(--signal);
+}
+.detail.v2 .fee-inputs {
+  align-items: center;
+  gap: 22px;
+  margin-top: 22px;
+}
+.detail.v2 .fee-tool input[type="number"] {
+  min-width: 0;
+  height: 46px;
+  width: 100%;
+  font: 500 16px var(--font-body);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.detail.v2 .fee-tool .fee-step input {
+  flex: 1 1 72px;
+}
+.detail.v2 .portal-reading .fee-step button {
+  padding-inline: 10px;
+  min-width: 44px;
+}
+.detail.v2 .fee-step,
+.detail.v2 .fee-tool label input[type="number"] {
+  margin-top: 10px;
+}
+.detail.v2 .fee-tool .fee-combine {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 14px 0 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.detail.v2 .fee-combine input {
+  accent-color: var(--brand);
+  width: 17px;
+  height: 17px;
+}
+.detail.v2 .fee-tool output {
+  display: grid;
+  gap: 7px;
+  padding: 20px;
+  clip-path: var(--cut);
+  background: radial-gradient(ellipse at bottom right, #0d5b5b, #073b40 70%);
+  color: #f8fcfb;
+  font: 400 14px/1.5 var(--font-body);
+}
+.detail.v2 .fee-tool output strong {
+  color: #f5d397;
+  font: 550 clamp(24px, 4.8cqi, 40px)/1.2 var(--font-headline);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.detail.v2 .portal-reading .fee-tool > p {
+  margin-top: 18px;
+  color: var(--muted);
+  font: 400 14px/1.6 var(--font-body);
+}
+@container (max-width: 580px) {
+  .detail.v2 .fee-inputs {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .detail.v2 .fee-options {
+    gap: 8px;
+  }
+  .detail.v2 .fee-options button {
+    padding: 12px;
+    font-size: 14px;
+  }
+  .detail.v2 .fee-options button svg {
+    right: 7px;
+    top: 13px;
+  }
+  .detail.v2 .fee-options b {
+    font-size: 15px;
+  }
+}
+@container (max-width: 340px) {
+  .detail.v2 .fee-options {
+    grid-template-columns: 1fr;
+  }
+  .detail.v2 .fee-options button {
+    gap: 1px;
+  }
+}
+
+/* Course model and direct catalog links */
+.detail.v2 .course-exhibit,
+.detail.v2 .milestone {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 50px);
+}
+.detail.v2 .course-exhibit .portal-visual {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+.detail.v2 .course-exhibit .portal-stage {
+  aspect-ratio: 1.4;
+}
+.detail.v2 .portal-reading .course-exhibit .rotate-hint {
+  position: static;
+  align-self: center;
+  margin-top: 12px;
+}
+.detail.v2 .course-exhibit ul,
+.detail.v2 .campus-places ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.detail.v2 .portal-reading :is(.course-exhibit, .campus-places) li a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  font: 400 15px/1.55 var(--font-body);
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.detail.v2 .portal-reading :is(.course-exhibit, .campus-places) li a:hover {
+  color: var(--signal);
+}
+.detail.v2 .course-exhibit li svg,
+.detail.v2 .campus-places li svg:last-child {
+  margin-left: auto;
+}
+.detail.v2 .course-exhibit small,
+.detail.v2 .report-section small {
+  display: block;
+  color: var(--signal);
+  font: 500 13px/1.4 var(--font-mono);
+  margin-bottom: 5px;
+}
+.detail.v2 .campus-places ul {
+  margin-top: 20px;
+}
+.detail.v2 .campus-places b {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.detail.v2 .campus-places .map-out {
+  color: var(--signal);
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 14px;
+}
+.detail.v2 .campus-places li .map-out + svg:last-child {
+  margin-left: 0;
+  color: var(--signal);
+}
+.detail.v2 .campus-places .topic-questions {
+  margin-top: 36px;
+}
+
+/* Date rails and reporting archive */
+.detail.v2 .portal-reading .milestone-years {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-bottom: clamp(26px, 3vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+.detail.v2 .milestone-years button {
+  color: var(--muted);
+  position: relative;
+  padding: 8px 0 16px;
+  font: 500 clamp(14px, 1.45vw, 19px)/1.5 var(--font-mono);
+}
+.detail.v2 .milestone-years button::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  background: var(--line);
+  border-radius: 50%;
+}
+.detail.v2 .milestone-years :is(button:hover, [aria-pressed="true"]) {
+  color: var(--signal);
+}
+.detail.v2 .milestone-years button[aria-pressed="true"]::after {
+  background: var(--signal);
+  box-shadow: 0 0 0 5px var(--low);
+}
+.detail.v2 .milestone-slides {
+  display: grid;
+}
+.detail.v2 .milestone {
+  align-items: start;
+  grid-area: 1 / 1;
+}
+.detail.v2 .milestone[aria-hidden="true"] {
+  visibility: hidden;
+}
+.detail.v2 .milestone figure {
+  margin: 0;
+}
+.detail.v2 .milestone img {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  object-fit: cover;
+  clip-path: var(--cut);
+}
+.detail.v2 .milestone time {
+  color: var(--signal);
+  font: 500 clamp(42px, 5vw, 72px)/1 var(--font-headline);
+  display: block;
+  letter-spacing: -0.05em;
+  margin-bottom: 10px;
+}
+.detail.v2 .portal-reading article .milestone h2,
+.detail.v2 .portal-reading article .report-section h3 {
+  margin: 0 0 10px;
+  font: 540 clamp(23px, 1.95vw, 30px)/1.22 var(--font-headline);
+  letter-spacing: -0.025em;
+}
+.detail.v2 .milestone p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+.detail.v2 .report-section {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+}
+.detail.v2 :is(.milestones, .course-groups, .campus-places) {
+  container-type: inline-size;
+}
+@container (max-width: 600px) {
+  .detail.v2 .course-exhibit,
+  .detail.v2 .milestone {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .detail.v2 .course-exhibit .portal-stage {
+    max-height: 202px;
+  }
+  .detail.v2 .milestone img {
+    max-height: 290px;
+  }
+  .detail.v2 .campus-places .map-out {
+    display: none;
+  }
+  .detail.v2 .campus-places li .map-out + svg:last-child {
+    margin-left: auto;
+  }
+}
+@media (max-width: 600px) {
+  .detail.v2 .portal-reading .topic-choices :is(button, a) {
+    font-size: 13px;
+    padding-inline: 11px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .detail.v2 .milestone[aria-hidden="false"],
+  .detail.v2 .fee-tool output strong,
+  .detail.v2 .course-exhibit ul,
+  .detail.v2 .topic-questions details[open] > div {
+    animation: uth-topic-rise 0.38s ease-out both;
+  }
+  @keyframes uth-topic-rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}

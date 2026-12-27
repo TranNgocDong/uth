@@ -1,0 +1,258 @@
+.v2 .v2-task-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(20px, 2.4vw, 42px);
+  position: relative;
+}
+.v2 .v2-task-grid .service-slot {
+  grid-column: auto;
+  align-items: stretch;
+  border-top: 1px solid var(--line);
+}
+.v2 .v2-task-grid .service-slot[data-out] {
+  display: none;
+}
+.v2 .v2-task-grid .service-card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 21px;
+  align-items: center;
+  gap: 15px;
+  min-height: 100px;
+  padding: 21px 0;
+  color: var(--ink);
+}
+.v2 .v2-task-grid .service-card:focus-visible {
+  outline-offset: -2px;
+}
+.v2 .task-symbol {
+  width: 48px;
+  height: 48px;
+  background: var(--low);
+  clip-path: var(--cut);
+  display: grid;
+  place-items: center;
+  color: var(--signal);
+}
+.v2 .task-symbol .material-symbols-outlined {
+  font-size: 23px;
+}
+.v2 .service-card .wash {
+  background: var(--low);
+}
+.v2 .v2-task-grid .service-icons {
+  color: var(--signal);
+  margin: 0;
+}
+.v2 .v2-task-grid .service-icons svg {
+  margin: 0;
+}
+.v2 .v2-task-grid .service-card:hover .task-symbol {
+  color: var(--on);
+  background: var(--brand);
+}
+.v2 .v2-task-grid .service-card h3,
+.v2 #hub-services .service-card h3 {
+  font: 530 clamp(19px, 1.56vw, 25px)/1.23 var(--font-display);
+  letter-spacing: -0.024em;
+  color: var(--v2-ink);
+}
+.v2 .v2-task-grid .service-card p,
+.v2 #hub-services .service-card p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 5px;
+  line-height: 1.55;
+}
+.v2 .v2-tasks .catalog-modes button {
+  position: relative;
+  isolation: isolate;
+}
+.v2 .v2-tasks .catalog-modes button[aria-pressed="true"] {
+  background: transparent;
+}
+.v2 .v2-tasks .catalog-modes button .filter-ink,
+.v2 #hub-services .catalog-modes button .filter-ink {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--active-tab);
+  border-radius: inherit;
+}
+.v2 .v2-no-match {
+  grid-column: 1/-1;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.v2 .v2-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 34px;
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+.v2 .v2-resources a,
+.v2 .v2-guides a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  min-height: 42px;
+  color: var(--signal);
+  font-weight: 500;
+}
+.v2 .v2-guides a:hover,
+.v2 .v2-resources a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.v2 .v2-guides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: 6vw;
+}
+.v2 .v2-guides aside {
+  display: grid;
+  justify-items: start;
+}
+.v2 .v2-guides h2 {
+  font-size: clamp(29px, 2.6vw, 43px);
+}
+.v2 .v2-guides .portal-app {
+  margin: 22px 0 8px;
+  gap: 16px;
+}
+.v2 .portal-app img {
+  padding: 5px;
+  background: white;
+}
+.v2 .portal-app svg {
+  display: inline;
+}
+.v2 .v2-guides .portal-app p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+.v2 .v2-guides .guide {
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+.v2 .v2-guides .guide:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.v2 .v2-guides summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 60px;
+  color: var(--v2-ink);
+  font-size: clamp(16px, 1.22vw, 20px);
+  font-weight: 500;
+  padding: 20px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.v2 .v2-guides summary::-webkit-details-marker {
+  display: none;
+}
+.v2 .v2-guides summary svg {
+  flex: none;
+  transition: rotate 0.3s;
+}
+.v2 .guide[open] summary svg {
+  rotate: 45deg;
+}
+.v2 .v2-guides .guide[open] summary,
+.v2 .v2-guides summary:hover {
+  color: var(--signal);
+}
+.v2 .guide p {
+  color: var(--muted);
+  line-height: 1.76;
+}
+.v2 .v2-guide-actions {
+  display: flex;
+  gap: 6px 22px;
+  flex-wrap: wrap;
+  margin: 10px 0 17px;
+}
+.v2 .v2-lookup .portal-actions {
+  width: 100%;
+}
+.v2 .v2-lookup .portal-intro .catalog-search {
+  flex-basis: 100%;
+  background: var(--panel);
+}
+.v2 .v2-lookup .portal-intro .catalog-search input {
+  color: var(--ink);
+}
+.v2 .v2-lookup .portal-hero h1 {
+  font-size: clamp(40px, 4.6vw, 74px);
+}
+.v2 .v2-hits a {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(130px, 18%) 1fr 22px;
+  gap: 12px 22px;
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.48;
+}
+.v2 .v2-hits a:is(:hover, :focus-visible) {
+  color: var(--signal);
+  background: var(--low);
+}
+.v2 .v2-hits svg {
+  color: var(--signal);
+}
+.v2 .v2-hits span {
+  font: 500 13px/1.5 var(--font-mono);
+  color: var(--signal);
+}
+@media (max-width: 1000px) {
+  .v2 .v2-task-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .v2 .v2-guides {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .v2 .v2-guides .portal-app img {
+    width: 84px;
+    height: 84px;
+  }
+  .v2 .v2-hits a {
+    grid-template-columns: 1fr 22px;
+    gap: 5px 15px;
+  }
+  .v2 .v2-hits span {
+    grid-column: 1/-1;
+  }
+  .v2 .v2-lookup .portal-hero h1 {
+    font-size: clamp(35px, 9vw, 48px);
+  }
+  .v2 .v2-task-grid .service-card {
+    grid-template-columns: 43px minmax(0, 1fr) 20px;
+    gap: 12px;
+    min-height: 84px;
+    padding: 16px 0;
+  }
+  .v2 .task-symbol {
+    width: 43px;
+    height: 43px;
+  }
+}
+@media (max-width: 650px) {
+  .v2 .v2-task-grid {
+    grid-template-columns: 1fr;
+  }
+}

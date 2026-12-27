@@ -1,35 +1,147 @@
 "use client";
+
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowDown, ArrowUpRight, RotateCcw, Search } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { courses, levels, decision, bulletin } from "../courses";
 import { matches } from "../records";
-import { useSwap } from "../motion";
+import PortalHero from "./PortalHero";
+import {
+  CatalogSearch,
+  CatalogTally,
+  selectCatalogGroup,
+} from "./CatalogTools";
 
-const levelNames = ["Đại học chính quy", "Sau đại học", "Liên kết quốc tế"];
+const admissions = {
+  daihoc: {
+    name: "Đại học chính quy",
+    photo: "/uth/7.webp",
+    alt: "Mặt tiền giảng đường UTH",
+    lead: "Tìm ngành học, đối chiếu điểm chuẩn và dự trù học phí cho hành trình tại UTH.",
+  },
+  saudaihoc: {
+    name: "Sau đại học",
+    photo: "/uth/4.webp",
+    alt: "Sinh viên UTH thực hành tại phòng thí nghiệm",
+    lead: "Khám phá chương trình thạc sĩ và tiến sĩ về công trình giao thông, vận tải và hàng hải.",
+  },
+  quocte: {
+    name: "Liên kết quốc tế",
+    photo: "/uth/uth-korea.webp",
+    alt: "UTH làm việc với Tổng Lãnh sự quán Hàn Quốc tại TP.HCM",
+    lead: "Tìm hiểu lộ trình học hai năm tại UTH và hai năm tại trường đối tác ở Hàn Quốc.",
+  },
+};
+const batch = 8;
+const empty = { term: "", track: "", campus: "", score: "" };
+const tracks = [...new Set(courses.filter((c) => c.code).map((c) => c.track))];
+const campuses = [...new Set(courses.map((c) => c.location).filter(Boolean))];
 
 export function Programs() {
   return (
-    <Suspense fallback={<Catalog initial={0} />}>
+    <Suspense fallback={<Catalog level="daihoc" />}>
       <SelectedLevel />
     </Suspense>
   );
 }
+
 function SelectedLevel() {
-  const level = useSearchParams().get("he");
-  return <Catalog key={level} initial={Math.max(0, levels.indexOf(level))} />;
+  const requested = useSearchParams().get("he");
+  return <Catalog level={levels.includes(requested) ? requested : "daihoc"} />;
 }
-function Catalog({ initial }) {
-  const [tab, set, ref] = useSwap("programs", initial);
-  const [term, query] = useState("");
-  const [track, choose] = useState("");
-  const [campus, locate] = useState("");
-  const [score, compare] = useState("");
-  const [limit, show] = useState(10);
+
+function Catalog({ level }) {
+  const { name, photo, alt, lead } = admissions[level];
+  return (
+    <>
+      <PortalHero
+        model="admission"
+        photo={photo}
+        alt={alt}
+        eyebrow={name + " · Mã trường UTH"}
+        title={
+          <>
+            Tuyển sinh <em>2026</em>
+          </>
+        }
+        lead={lead}
+      >
+        <a className="primary" href="#chuong-trinh">
+          Tra ngành học <ArrowDown size={18} aria-hidden="true" />
+        </a>
+        <Link className="index-shortcut" href="/hoi-tuyen-sinh">
+          Hỏi tuyển sinh <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
+      </PortalHero>
+      <section
+        id="chuong-trinh"
+        className="uth-index"
+        aria-labelledby="courses-title"
+      >
+        <div className="catalog-heading">
+          <h2 id="courses-title" className="font-headline">
+            Tra cứu ngành học
+          </h2>
+          <div
+            className="catalog-modes"
+            role="group"
+            aria-label="Bậc và hệ đào tạo"
+          >
+            {levels.map((id) => (
+              <button
+                key={id}
+                aria-pressed={level === id}
+                onClick={() => {
+                  if (level !== id)
+                    selectCatalogGroup("he", id, "chuong-trinh");
+                }}
+              >
+                {admissions[id].name}
+              </button>
+            ))}
+          </div>
+        </div>
+        <CourseList key={level} level={level} />
+        <nav
+          className="catalog-resources"
+          aria-label="Thông tin dành cho thí sinh"
+        >
+          <Link href="/hoc-phi">
+            Ước tính học phí <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+          <Link href="/hoc-bong">
+            Học bổng <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+          <Link href="/phu-huynh">
+            Góc phụ huynh <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+          {level === "daihoc" && (
+            <>
+              <a href={decision}>
+                Bảng điểm chuẩn gốc{" "}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <a href={bulletin}>
+                Thông tin tuyển sinh chính thức{" "}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </>
+          )}
+        </nav>
+      </section>
+    </>
+  );
+}
+
+function CourseList({ level }) {
+  const [filters, setFilters] = useState(empty);
+  const [limit, show] = useState(batch);
+  const { term, track, campus, score } = filters;
+  const bachelor = level === "daihoc";
   const list = courses.filter(
     (item) =>
-      item.level === levels[tab] &&
+      item.level === level &&
       matches(
         term,
         item.name,
@@ -38,187 +150,111 @@ function Catalog({ initial }) {
         item.description,
         item.location,
       ) &&
-      (tab !== 0 ||
-        ((!track || item.track === track) &&
-          (!campus || item.location === campus) &&
-          (score === "" || item.score <= Number(score)))),
+      (!track || item.track === track) &&
+      (!campus || item.location === campus) &&
+      (score === "" || item.score <= Number(score)),
   );
-  const clear = () => {
-    query("");
-    choose("");
-    locate("");
-    compare("");
-    show(10);
-  };
+  function update(patch) {
+    show(batch);
+    setFilters((current) => ({ ...current, ...patch }));
+  }
   return (
-    <section id="chuong-trinh" className="uth-index">
-      <div className="index-top">
-        <h2 className="font-headline">Tra cứu ngành học</h2>
-        <div
-          className="index-modes"
-          role="group"
-          aria-label="Bậc và hệ đào tạo"
-        >
-          {levelNames.map((label, i) => (
-            <button
-              key={label}
-              className="chip"
-              aria-pressed={i === tab}
-              onClick={() => {
-                if (i !== tab) {
-                  clear();
-                  set(i);
-                  window.history.replaceState(
-                    null,
-                    "",
-                    "/tuyen-sinh?he=" + levels[i] + "#chuong-trinh",
-                  );
-                }
-              }}
+    <>
+      <div className="catalog-controls">
+        <CatalogSearch
+          label={
+            bachelor
+              ? "Tên ngành hoặc mã xét tuyển"
+              : "Tên chương trình hoặc từ khóa"
+          }
+          term={term}
+          update={(term) => update({ term })}
+        />
+        {bachelor && (
+          <>
+            <select
+              aria-label="Chương trình"
+              value={track}
+              onChange={(e) => update({ track: e.target.value })}
             >
-              {label}
-            </button>
-          ))}
-        </div>
+              <option value="">Chương trình</option>
+              {tracks.map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>
+            <select
+              aria-label="Nơi học"
+              value={campus}
+              onChange={(e) => update({ campus: e.target.value })}
+            >
+              <option value="">Nơi học</option>
+              {campuses.map((place) => (
+                <option key={place}>{place}</option>
+              ))}
+            </select>
+            <input
+              type="number"
+              min="0"
+              step="any"
+              inputMode="decimal"
+              aria-label="Điểm chuẩn tối đa"
+              placeholder="Điểm chuẩn tối đa"
+              value={score}
+              onChange={(e) => update({ score: e.target.value })}
+            />
+          </>
+        )}
       </div>
-      <div className="index-body">
-        <div className="index-tools">
-          <div className="index-fields" onChange={() => show(10)}>
-            <label className="index-search">
-              <Search size={18} aria-hidden="true" />
-              <input
-                className="field"
-                aria-label="Tìm ngành học hoặc mã xét tuyển"
-                type="search"
-                placeholder="Tìm ngành hoặc mã…"
-                value={term}
-                onChange={(e) => query(e.target.value)}
-              />
-            </label>
-            {!tab && (
-              <>
-                <label>
-                  Chương trình
-                  <select
-                    className="field"
-                    value={track}
-                    onChange={(e) => choose(e.target.value)}
-                  >
-                    <option value="">Tất cả chương trình</option>
-                    {["Chuẩn", "Tiên tiến", "Tiếng Anh"].map((t) => (
-                      <option key={t}>{t}</option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Nơi học
-                  <select
-                    className="field"
-                    value={campus}
-                    onChange={(e) => locate(e.target.value)}
-                  >
-                    <option value="">Tất cả địa điểm</option>
-                    <option>TP.HCM</option>
-                    <option>Vũng Tàu</option>
-                  </select>
-                </label>
-                <label>
-                  Điểm chuẩn tối đa
-                  <input
-                    type="number"
-                    className="field"
-                    min="0"
-                    inputMode="decimal"
-                    value={score}
-                    onChange={(e) => compare(e.target.value)}
-                    placeholder="Ví dụ 900"
-                  />
-                </label>
-              </>
-            )}
-          </div>
-          <nav
-            className="index-resources"
-            aria-label="Thông tin dành cho thí sinh"
-          >
-            <Link href="/hoc-phi">
-              Tính học phí <ArrowUpRight aria-hidden="true" size={16} />
-            </Link>
-            <Link href="/hoc-bong">
-              Học bổng <ArrowUpRight aria-hidden="true" size={16} />
-            </Link>
-            <Link href="/phu-huynh">
-              Góc phụ huynh <ArrowUpRight aria-hidden="true" size={16} />
-            </Link>
-          </nav>
-        </div>
-        <div className="index-matches">
-          <div className="index-tally">
-            <span aria-live="polite">
-              {list.length} {tab ? "chương trình" : "mã xét tuyển"}
-            </span>
-            <button
-              onClick={clear}
-              disabled={!term && !track && !campus && !score}
-            >
-              <RotateCcw size={14} aria-hidden="true" /> Xóa bộ lọc
-            </button>
-          </div>
-          <p className="index-note">
-            {tab === 0
-              ? "Điểm chuẩn xét tuyển kết hợp đợt đầu năm 2026. Kiểm tra đúng mã, chương trình và nơi học."
-              : "Một số chương trình tiêu biểu tại UTH."}
+      <CatalogTally
+        filtered={term || track || campus || score}
+        clear={() => update(empty)}
+      >
+        {list.length} {bachelor ? "mã xét tuyển" : "chương trình tiêu biểu"}
+        {bachelor && (
+          <span className="catalog-note">
+            Xét tuyển kết hợp đợt đầu năm 2026
+          </span>
+        )}
+      </CatalogTally>
+      <div className="catalog-results">
+        {!list.length && (
+          <p className="catalog-empty">
+            Không có kết quả phù hợp. Hãy thử từ khóa khác hoặc bỏ bớt bộ lọc.
           </p>
-          <div className="motion-box" ref={ref}>
-            <div key={tab}>
-              {!list.length && (
-                <p className="index-empty">
-                  Không có kết quả phù hợp. Hãy thử từ khóa khác hoặc bỏ bớt bộ
-                  lọc.
-                </p>
+        )}
+        {list
+          .slice(0, limit)
+          .map(({ name, slug, track, code, location, score, description }) => (
+            <Link
+              key={slug}
+              href={"/tuyen-sinh/" + slug}
+              prefetch={false}
+              className="catalog-course"
+            >
+              <span className="catalog-code">{code || track}</span>
+              <div>
+                <h3>{name}</h3>
+                <p>{code ? track + " · " + location : description}</p>
+              </div>
+              {code && (
+                <strong>
+                  {score} <small>điểm</small>
+                </strong>
               )}
-              {list
-                .slice(0, limit)
-                .map(({ name, slug, track, code, location, score }) => (
-                  <Link
-                    key={slug}
-                    href={"/tuyen-sinh/" + slug}
-                    prefetch={false}
-                    className="index-row course-result"
-                  >
-                    <span className="index-code">{code || track}</span>
-                    <div>
-                      <h3>{name}</h3>
-                      {code && (
-                        <p>
-                          {track} · {location}
-                        </p>
-                      )}
-                    </div>
-                    {code && <strong>{score} điểm</strong>}
-                    <ArrowUpRight
-                      className="index-arrow"
-                      size={20}
-                      aria-hidden="true"
-                    />
-                  </Link>
-                ))}
-            </div>
-          </div>
-          {limit < list.length && (
-            <button className="primary" onClick={() => show(limit + 10)}>
-              Xem thêm {Math.min(list.length - limit, 10)} mã{" "}
-              <ArrowDown size={17} aria-hidden="true" />
-            </button>
-          )}
-          {!tab && (
-            <div className="index-citations">
-              <a href={decision}>Bảng điểm chuẩn UTH ↗</a>
-              <a href={bulletin}>Thông tin tuyển sinh chính thức ↗</a>
-            </div>
-          )}
-        </div>
+              <ArrowUpRight
+                className="catalog-arrow"
+                size={19}
+                aria-hidden="true"
+              />
+            </Link>
+          ))}
       </div>
-    </section>
+      {limit < list.length && (
+        <button className="catalog-more" onClick={() => show(limit + batch)}>
+          Xem thêm {Math.min(list.length - limit, batch)} mã
+          <ArrowDown size={17} aria-hidden="true" />
+        </button>
+      )}
+    </>
   );
 }

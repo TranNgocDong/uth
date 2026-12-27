@@ -1,15 +1,16 @@
 import "@fontsource/chakra-petch/700.css";
+import "@fontsource-variable/source-serif-4/wght-italic.css";
 import "../hub/gate.css";
 import "./detail.css";
-import PortalMenu from "./PortalMenu";
 import { HubHeader, Contacts } from "./HubChrome";
 
 export default function Detail({ index, children, section }) {
   return (
-    <div id="uth-hub" className="paper detail">
+    <div id="uth-hub" className="paper detail v2">
       <HubHeader index={index} section={section} />
-      <PortalMenu expanded />
-      <main className="portal-main">{children}</main>
+      <main className="portal-main" id="noi-dung-chinh" tabIndex={-1}>
+        {children}
+      </main>
       <Contacts />
     </div>
   );

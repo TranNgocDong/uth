@@ -1,31 +1,30 @@
-import { ArrowDown, Search } from "lucide-react";
 import { Archive } from "../ui/Archive";
 import { archiveEntries, posts } from "../posts";
 import Detail from "../ui/Detail";
-import PortalHero from "../ui/PortalHero";
 import { Feeds } from "../ui/Feeds";
 import "../ui/news-pages.css";
 
 export const metadata = { title: "Tin tức và sự kiện | UTH" };
 
 export default function Page() {
-  const entries = archiveEntries(false);
-  const lead = posts.find(({ slug }) => slug === entries[0]?.slug)?.lead;
+  const reports = new Map(posts.map((item) => [item.slug, item]));
+  const entries = archiveEntries(false).map((entry) => {
+    const { photo, alt } = reports.get(entry.slug);
+    return { ...entry, photo, alt };
+  });
+  // The editorial pick is independent of the chronological archive.
+  const feature =
+    entries.find((item) => item.slug === "29628" && item.photo) ||
+    entries.find((item) => item.photo) ||
+    entries[0];
   return (
     <Detail index={3}>
-      <PortalHero
-        model="news"
-        title="Tin tức & Sự kiện"
-        lead="Theo dõi các cuộc thi, công trình nghiên cứu và hoạt động hợp tác của sinh viên, giảng viên UTH."
-      >
-        <a className="primary" href="#hub-news">
-          Tin nổi bật <ArrowDown size={17} aria-hidden="true" />
-        </a>
-        <a className="press-jump" href="#kho-tin">
-          <Search size={17} aria-hidden="true" /> Tìm trong kho tin
-        </a>
-      </PortalHero>
-      <Feeds entries={entries} lead={lead} />
+      <Feeds
+        featured={
+          feature && { ...feature, lead: reports.get(feature.slug).lead }
+        }
+        entries={entries.filter((item) => item !== feature)}
+      />
       <Archive entries={entries} />
     </Detail>
   );

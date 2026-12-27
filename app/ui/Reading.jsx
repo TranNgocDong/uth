@@ -15,17 +15,17 @@ const illustrations = {
   "doi-song-sinh-vien": "student",
   "quan-tri": "directory",
   "ban-giam-hieu": "admission",
-  "hoi-dong-giao-su": "certificate",
-  "thong-tin-cong-khai": "notices",
+  "hoi-dong-giao-su": "research",
+  "thong-tin-cong-khai": "news",
   "dam-bao-chat-luong": "certificate",
-  "chuc-nang-nhiem-vu": "services",
-  "hoc-bong": "certificate",
+  "chuc-nang-nhiem-vu": "study",
+  "hoc-bong": "student",
   "hoc-phi": "study",
   "phu-huynh": "student",
 };
 const taskLinks = {
   "hoc-phi": ["Ước tính học phí", "#noi-dung"],
-  "lich-su": ["Xem dòng thời gian", "/#topic-03"],
+  "lich-su": ["Khám phá các mốc", "#moc-lich-su"],
   "nghien-cuu": ["Tra cứu kho tin", "/tin-tuc#kho-tin"],
   "hop-tac-quoc-te": [
     "Chương trình liên kết",
@@ -51,9 +51,19 @@ export default function Reading({
   related = [],
 }) {
   const press = index === 3 || index === 6;
+  const campus = slug === "co-so-vat-chat";
+  const cover =
+    index === 2 ? "/uth/2.webp" : slug === "hop-tac-quoc-te" ? null : photo;
+  const degreeArt = /xây dựng|đường|cầu|công trình|kiến trúc/i.test(title)
+    ? "bridge"
+    : /máy tính|thông tin|dữ liệu|phần mềm|điện|mạng|trí tuệ/i.test(title)
+      ? "services"
+      : /vận tải|logistics|hàng hải|kinh tế|quốc tế/i.test(title)
+        ? "global"
+        : "study";
   const model =
     illustrations[slug] ||
-    { 1: "study", 2: "directory", 3: "news", 6: "notices" }[index];
+    { 1: degreeArt, 2: "directory", 3: "news", 6: "news" }[index];
   const task = taskLinks[slug];
   const isDegree = index === 1,
     unit = index === 2;
@@ -95,8 +105,15 @@ export default function Reading({
         }
         compact={!!index}
         model={model}
-        photo={press ? photo : null}
-        alt={alt}
+        photo={cover}
+        alt={unit ? "Mặt tiền giảng đường UTH" : alt}
+        visual={
+          campus ? (
+            <div id="hanh-trinh">
+              <CampusTour />
+            </div>
+          ) : null
+        }
         lead={press ? null : lead}
       >
         <a
@@ -108,11 +125,7 @@ export default function Reading({
           {label}
           <Icon size={17} />
         </a>
-        {slug === "co-so-vat-chat" ? (
-          <a href="#hanh-trinh">
-            Hành trình 6 cơ sở <ArrowDown size={16} />
-          </a>
-        ) : slug === "dao-tao" ? (
+        {slug === "dao-tao" ? (
           <Link href="/tuyen-sinh#chuong-trinh">
             Tra ngành học <ArrowRight size={17} />
           </Link>
@@ -124,15 +137,10 @@ export default function Reading({
           )
         )}
       </PortalHero>
-      {slug === "co-so-vat-chat" && (
-        <section id="hanh-trinh" aria-label="Hành trình 6 cơ sở UTH">
-          <CampusTour />
-        </section>
-      )}
-      <section id="noi-dung" className="portal-reading">
+      <section id="noi-dung" className="portal-reading" data-topic={slug}>
         <article>
           {press && lead && <p className="portal-deck">{lead}</p>}
-          {!press && photo && (
+          {photo && !cover && (
             <figure className="portal-figure">
               <img src={photo} alt={alt || ""} loading="lazy" />
               {alt && <figcaption>{alt}</figcaption>}

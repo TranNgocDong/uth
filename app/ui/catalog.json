@@ -104,7 +104,7 @@
       "Tư vấn tuyển sinh",
       "Liên hệ tư vấn chọn ngành",
       "thisinh",
-      "/don-vi/41"
+      "/hoi-tuyen-sinh"
     ],
     [
       "family_restroom",
@@ -131,7 +131,7 @@
     ]
   ],
   "groups": [
-    ["all", "Tổng quan"],
+    ["all", "Tất cả"],
     ["sinhvien", "Sinh viên"],
     ["thisinh", "Thí sinh"],
     ["giangvien", "Giảng viên"],

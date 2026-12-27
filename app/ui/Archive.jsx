@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Search, ListFilter, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  CalendarDays,
+  Search,
+  ListFilter,
+  RotateCcw,
+} from "lucide-react";
 import { matches } from "../records";
 import { useSwap } from "../motion";
 import { Pager } from "./NewsPager";
@@ -10,25 +16,11 @@ import { Pager } from "./NewsPager";
 const pageSize = 6;
 
 function Published({ date }) {
-  if (!date)
-    return (
-      <span className="press-stamp" aria-label="Không ghi ngày">
-        —
-      </span>
-    );
+  if (!date) return <span className="press-stamp">Chưa ghi ngày</span>;
   const [day, month, year] = date.split("/");
   return (
-    <time
-      className="press-stamp"
-      dateTime={[year, month, day].join("-")}
-      aria-label={date}
-    >
-      <span>{day}</span>
-      <span>
-        Tháng {month}
-        <br />
-        {year}
-      </span>
+    <time className="press-stamp" dateTime={[year, month, day].join("-")}>
+      {date}
     </time>
   );
 }
@@ -36,18 +28,24 @@ function Published({ date }) {
 export function Archive({ entries, notices = false }) {
   const [query, search] = useState("");
   const [category, select] = useState("");
+  const [month, setMonth] = useState("");
   const [page, setPage, results] = useSwap("feed");
   const categories = [...new Set(entries.map((entry) => entry.category))].sort(
     (a, b) => a.localeCompare(b, "vi"),
   );
+  const months = [
+    ...new Set(entries.map(({ date }) => date.slice(3)).filter(Boolean)),
+  ];
   const list = entries.filter(
     (item) =>
+      (!month || item.date.slice(3) === month) &&
       (!category || item.category === category) &&
       matches(query, item.title, item.category, item.date),
   );
   const title = notices ? "Thông báo" : "Kho tin UTH";
   const reset = () => {
     select("");
+    setMonth("");
     search("");
     setPage(0);
   };
@@ -55,19 +53,19 @@ export function Archive({ entries, notices = false }) {
   return (
     <section
       id={notices ? "kho-thong-bao" : "kho-tin"}
-      className="catalog press-archive"
+      className="press-archive"
       aria-labelledby="press-index-title"
     >
       <div className="press-filters">
-        <h2 id="press-index-title" className="font-headline text-headline-lg">
-          {notices ? "Bảng thông báo" : title}
+        <h2 id="press-index-title" className="font-headline">
+          {notices ? "Tìm thông báo" : title}
         </h2>
         <div className="press-query">
           <label>
             <Search size={19} aria-hidden="true" />
             <input
               type="search"
-              placeholder="Tìm tiêu đề, chủ đề, ngày đăng…"
+              placeholder="Tiêu đề, chủ đề hoặc ngày đăng"
               aria-label={notices ? "Tìm thông báo" : "Tìm trong kho tin UTH"}
               value={query}
               onChange={(e) => {
@@ -77,7 +75,7 @@ export function Archive({ entries, notices = false }) {
             />
           </label>
           <label>
-            <ListFilter size={19} aria-hidden="true" />
+            <ListFilter size={18} aria-hidden="true" />
             <select
               value={category}
               aria-label="Lọc theo chủ đề"
@@ -92,16 +90,38 @@ export function Archive({ entries, notices = false }) {
               ))}
             </select>
           </label>
+          <label>
+            <CalendarDays size={18} aria-hidden="true" />
+            <select
+              value={month}
+              aria-label="Lọc theo tháng đăng"
+              onChange={(e) => {
+                setMonth(e.target.value);
+                setPage(0);
+              }}
+            >
+              <option value="">Tất cả các tháng</option>
+              {months.map((label) => (
+                <option key={label} value={label}>
+                  Tháng {label}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
       </div>
       <div className="press-status">
         <div>
-          <span aria-live="polite">{list.length} kết quả</span>
-          {(category || query) && (
-            <button type="button" onClick={reset}>
-              <X size={14} aria-hidden="true" /> Xóa bộ lọc
-            </button>
-          )}
+          <span aria-live="polite">
+            {list.length} {notices ? "thông báo" : "bài viết"}
+          </span>
+          <button
+            type="button"
+            onClick={reset}
+            disabled={!category && !query && !month}
+          >
+            <RotateCcw size={14} aria-hidden="true" /> Xóa lọc
+          </button>
         </div>
         {list.length > pageSize && (
           <Pager
@@ -117,14 +137,25 @@ export function Archive({ entries, notices = false }) {
           {list.slice(page * pageSize, (page + 1) * pageSize).map((item) => (
             <Link
               key={item.slug}
-              className="archive-row press-row"
+              className="press-row"
               prefetch={false}
               href={"/tin-tuc/" + item.slug}
             >
               <Published date={item.date} />
-              <span className="press-tag">{item.category}</span>
-              <h3>{item.title}</h3>
-              <ArrowUpRight size={21} aria-hidden="true" />
+              {!notices && (
+                <span className="press-thumb" aria-hidden="true">
+                  {item.photo ? (
+                    <img src={item.photo} alt="" loading="lazy" />
+                  ) : (
+                    "UTH"
+                  )}
+                </span>
+              )}
+              <div className="press-summary">
+                <span className="press-tag">{item.category}</span>
+                <h3>{item.title}</h3>
+              </div>
+              <ArrowUpRight size={20} aria-hidden="true" />
             </Link>
           ))}
           {!list.length && (

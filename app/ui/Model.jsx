@@ -1,16 +1,27 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
+import { Move3d } from "lucide-react";
 import { descriptions } from "../hub/modelLabels";
 export default function Model({ id }) {
   const [live, ready] = useState(false);
   const canvas = useRef(null),
-    instance = useRef(null);
+    instance = useRef(null),
+    selection = useRef(id);
+  useEffect(() => {
+    selection.current = id;
+    instance.current?.preview(id);
+  }, [id]);
   useEffect(() => {
     let canceled = false;
     import("../hub/scene")
       .then(({ mountScene }) => {
-        if (!canceled) instance.current = mountScene(canvas.current, ready, id);
+        if (!canceled)
+          instance.current = mountScene(
+            canvas.current,
+            ready,
+            selection.current,
+          );
       })
       .catch(() => {
         if (!canceled) ready(false);
@@ -20,7 +31,7 @@ export default function Model({ id }) {
       instance.current?.dispose();
       instance.current = null;
     };
-  }, [id]);
+  }, []);
   return (
     <div
       className="portal-visual portal-object"
@@ -41,6 +52,11 @@ export default function Model({ id }) {
           aria-label={"Mô hình 3D · " + descriptions[id]}
         />
       </div>
+      {live && (
+        <span className="rotate-hint" aria-hidden="true">
+          <Move3d size={16} /> Kéo để xoay
+        </span>
+      )}
     </div>
   );
 }

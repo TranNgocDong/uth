@@ -13,8 +13,9 @@ export default function Page() {
     <Detail index={2}>
       <PortalHero
         model="directory"
+        eyebrow="Cơ cấu tổ chức"
         title="Danh bạ đơn vị"
-        lead={`Tìm đầu mối liên hệ trong ${units.length} viện, khoa, phòng ban và tổ chức của trường theo tên hoặc việc bạn cần hỗ trợ.`}
+        lead={`Tìm nơi hỗ trợ trong ${units.length} đơn vị của UTH theo tên, công việc hoặc thông tin liên hệ.`}
       >
         <a className="primary" href="#danh-ba">
           Tìm đơn vị <ArrowDown size={18} aria-hidden="true" />

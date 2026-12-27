@@ -1,101 +1,102 @@
 "use client";
+
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
 import { Pager } from "./NewsPager";
-import { news, articlePath } from "../records";
 import { useSwap } from "../motion";
+
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const mediaByPath = new Map(
-  news.map(([, url, src, , , alt, cover]) => [
-    articlePath(url),
-    { src, alt, cover },
-  ]),
-);
+const pageSize = 3;
 
-function Photo({ href, featured }) {
+function Photo({ item, featured }) {
   const image = useRef(null);
-  const { src, alt, cover } = mediaByPath.get(href) || {};
   useGSAP(
     () => {
-      if (!image.current) return;
+      if (!image.current || !featured) return;
       const media = gsap.matchMedia();
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        const el = image.current;
-        gsap.fromTo(
-          el,
-          { yPercent: -4 },
-          {
-            yPercent: 4,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el.parentElement,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.45,
+      media.add(
+        "(prefers-reduced-motion: no-preference) and (min-width: 800px)",
+        () => {
+          const el = image.current;
+          gsap.fromTo(
+            el,
+            { yPercent: -3 },
+            {
+              yPercent: 3,
+              ease: "none",
+              scrollTrigger: {
+                trigger: el.parentElement,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.65,
+              },
             },
-          },
-        );
-      });
+          );
+        },
+      );
       return () => media.revert();
     },
-    { dependencies: [src], revertOnUpdate: true },
+    { dependencies: [item.photo, featured], revertOnUpdate: true },
   );
   return (
     <span className="news-window press-photo">
-      {src ? (
+      {item.photo ? (
         <img
           ref={image}
-          src={src}
-          alt={alt || ""}
+          src={item.photo}
+          alt={item.alt || ""}
           loading={featured ? "eager" : "lazy"}
+          fetchPriority={featured ? "high" : undefined}
         />
       ) : (
         <span className="press-cover" aria-hidden="true">
-          {cover || "UTH"}
+          {item.category}
         </span>
       )}
     </span>
   );
 }
 
-function Story({ item, lead, featured = false }) {
+function Story({ item, featured = false }) {
   const { slug, title, date, category } = item;
-  const href = "/tin-tuc/" + slug;
   const Heading = featured ? "h2" : "h3";
   return (
     <Link
-      href={href}
+      href={"/tin-tuc/" + slug}
       className={
         featured ? "lead-story press-main" : "news-card press-secondary"
       }
     >
-      <Photo href={href} featured={featured} />
+      <Photo item={item} featured={featured} />
       <div className="news-copy">
         <div className="press-dateline">
-          <span>{category}</span>
+          <span>{featured ? "Tin nổi bật · " + category : category}</span>
           {date && (
             <time dateTime={date.split("/").reverse().join("-")}>{date}</time>
           )}
         </div>
         <Heading>{title}</Heading>
-        {lead && <p>{lead}</p>}
-        <span className="press-read">
-          Đọc bài <ArrowUpRight size={16} aria-hidden="true" />
-        </span>
+        {featured && (
+          <>
+            {item.lead && <p>{item.lead}</p>}
+            <span className="press-read">
+              Đọc bài <ArrowRight size={17} aria-hidden="true" />
+            </span>
+          </>
+        )}
       </div>
     </Link>
   );
 }
 
-export function Feeds({ entries, lead }) {
+export function Feeds({ entries, featured }) {
   const [page, set, ref] = useSwap("news");
-  const [featured, ...list] = entries;
-  const count = Math.ceil(list.length / 2);
+  const count = Math.ceil(entries.length / pageSize);
   const touch = useRef(null);
   function swipe(event) {
     const start = touch.current;
@@ -109,14 +110,29 @@ export function Feeds({ entries, lead }) {
       if (next >= 0 && next < count) set(next);
     }
   }
-  if (!featured) return null;
+
   return (
-    <section id="hub-news" className="press-spread" aria-label="Tin nổi bật">
-      <Story item={featured} lead={lead} featured />
-      {list.length > 0 && (
+    <section
+      id="hub-news"
+      className="press-spread"
+      aria-labelledby="press-title"
+    >
+      <div className="press-mast">
+        <h1 id="press-title">Tin tức &amp; Sự kiện</h1>
+        <div className="press-jumps">
+          <a className="press-jump" href="#kho-tin">
+            <Search size={17} aria-hidden="true" /> Tìm trong kho tin
+          </a>
+          <Link className="press-jump" href="/thong-bao">
+            Thông báo <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+      {featured && <Story item={featured} featured />}
+      {entries.length > 0 && (
         <div className="press-rail">
           <div className="press-rail-head">
-            <h2>Tin khác</h2>
+            <h2>Tin mới</h2>
             {count > 1 && (
               <Pager
                 label="Tin tức – Sự kiện"
@@ -138,10 +154,12 @@ export function Feeds({ entries, lead }) {
             }}
             onTouchEnd={swipe}
           >
-            <div key={page}>
-              {list.slice(page * 2, page * 2 + 2).map((item) => (
-                <Story key={item.slug} item={item} />
-              ))}
+            <div key={page} className="press-cards">
+              {entries
+                .slice(page * pageSize, (page + 1) * pageSize)
+                .map((item) => (
+                  <Story key={item.slug} item={item} />
+                ))}
             </div>
           </div>
         </div>

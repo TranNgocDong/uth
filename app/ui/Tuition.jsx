@@ -1,61 +1,142 @@
 "use client";
 import { useState } from "react";
+import { Check, RotateCcw } from "lucide-react";
+
 const rates = [
-  ["Chuẩn", 515000],
-  ["Tiên tiến", 1120000],
-  ["Chương trình tiếng Anh · học phần tiếng Việt", 980000],
-  ["Chương trình tiếng Anh · học phần tiếng Anh", 1500000],
+  { name: "Chuẩn", price: 515000 },
+  { name: "Tiên tiến", price: 1120000 },
+  { name: "Chương trình tiếng Anh", language: "Việt", price: 980000 },
+  { name: "Chương trình tiếng Anh", language: "Anh", price: 1500000 },
 ];
 const vnd = (n) => n.toLocaleString("vi-VN") + " đ";
+const whole = (value) => /^\d+$/.test(value) && Number(value) > 0;
+
 export function Tuition() {
-  const [rate, select] = useState(rates[0][1]),
-    [credits, input] = useState("15");
+  const [plan, select] = useState(rates[0]);
+  const [credits, input] = useState("15");
+  const [extra, setExtra] = useState(null);
+  const paired =
+    plan.language &&
+    rates.find((r) => r.language && r.language !== plan.language);
+  const combined = paired && extra !== null;
+  const total =
+    Number(credits) * plan.price +
+    (combined ? Number(extra) * paired.price : 0);
   const valid =
-    Number.isSafeInteger(+credits) &&
-    credits > 0 &&
-    Number.isSafeInteger(credits * rate);
+    whole(credits) &&
+    (!combined || whole(extra)) &&
+    Number.isSafeInteger(total);
+
+  function changePlan(next) {
+    select(next);
+    setExtra(null);
+  }
+
   return (
-    <div className="tuition">
-      <h2>Ước tính học phí</h2>
-      <label>
-        Chương trình và loại học phần
-        <select
-          className="field"
-          value={rate}
-          onChange={(e) => select(Number(e.target.value))}
+    <section className="fee-tool" aria-labelledby="fee-heading">
+      <div className="fee-title">
+        <h2 id="fee-heading">Ước tính học phí</h2>
+        <button
+          type="button"
+          onClick={() => {
+            changePlan(rates[0]);
+            input("15");
+          }}
         >
-          {rates.map(([label, value]) => (
-            <option value={value} key={label}>
-              {label}
-            </option>
+          <RotateCcw size={15} aria-hidden="true" /> Đặt lại
+        </button>
+      </div>
+      <fieldset>
+        <legend>Chương trình và đơn giá mỗi tín chỉ</legend>
+        <div className="fee-options">
+          {rates.map((r) => (
+            <button
+              key={r.price}
+              type="button"
+              aria-pressed={plan === r}
+              onClick={() => changePlan(r)}
+            >
+              <span>{r.name}</span>
+              {r.language && <small>Học phần tiếng {r.language}</small>}
+              <b>{vnd(r.price)}</b>
+              {plan === r && <Check size={17} aria-hidden="true" />}
+            </button>
           ))}
-        </select>
-      </label>
-      <label>
-        Số tín chỉ
-        <input
-          type="number"
-          min={1}
-          step={1}
-          className="field"
-          value={credits}
-          onChange={(e) => input(e.target.value)}
-        />
-      </label>
-      <output aria-live="polite">
-        {valid ? (
-          <>
-            {credits} tín chỉ × {vnd(rate)}
-            <strong>{vnd(credits * rate)}</strong>
-          </>
-        ) : (
-          "Nhập số tín chỉ nguyên dương."
-        )}
-      </output>
-      <p>
-        Tạm tính theo một đơn giá cho khóa 2026, chưa gồm các khoản khác. Nếu
-        học phần có đơn giá khác nhau, hãy tính riêng từng nhóm.
-      </p>
-    </div>
+        </div>
+      </fieldset>
+      <div className="fee-inputs">
+        <div>
+          <label htmlFor="credit-count">
+            Số tín chỉ{plan.language && " học bằng tiếng " + plan.language}
+          </label>
+          <div className="fee-step">
+            <input
+              id="credit-count"
+              type="number"
+              min="1"
+              step="1"
+              inputMode="numeric"
+              aria-invalid={!whole(credits)}
+              value={credits}
+              onChange={(e) => input(e.target.value)}
+            />
+            {[12, 15, 18].map((amount) => (
+              <button
+                key={amount}
+                type="button"
+                aria-label={amount + " tín chỉ"}
+                aria-pressed={Number(credits) === amount}
+                onClick={() => input(String(amount))}
+              >
+                {amount}
+              </button>
+            ))}
+          </div>
+          {paired && (
+            <label className="fee-combine">
+              <input
+                type="checkbox"
+                checked={combined}
+                onChange={(e) => setExtra(e.target.checked ? "" : null)}
+              />
+              Tính thêm học phần tiếng {paired.language}
+            </label>
+          )}
+          {combined && (
+            <label>
+              Số tín chỉ học bằng tiếng {paired.language}
+              <input
+                type="number"
+                inputMode="numeric"
+                min="1"
+                step="1"
+                aria-invalid={!whole(extra)}
+                value={extra}
+                onChange={(e) => setExtra(e.target.value)}
+              />
+            </label>
+          )}
+        </div>
+        <output aria-live="polite" aria-atomic="true">
+          <span>Học phí tạm tính</span>
+          {valid ? (
+            <>
+              <strong key={total}>{vnd(total)}</strong>
+              <span>
+                {Number(credits)} × {vnd(plan.price)}
+                {combined && " + " + Number(extra) + " × " + vnd(paired.price)}
+              </span>
+            </>
+          ) : (
+            <span>
+              {Number.isSafeInteger(total)
+                ? "Nhập số tín chỉ nguyên dương cho mỗi nhóm."
+                : "Kiểm tra lại số tín chỉ."}
+            </span>
+          )}
+        </output>
+      </div>
+      <p>Đơn giá ban đầu cho khóa 2026. Kết quả chưa gồm các khoản thu khác.</p>
+    </section>
   );
 }
