@@ -1,0 +1,222 @@
+.v2 .programme-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--section-gap);
+  border-block-start: 1px solid var(--line);
+  padding-block: var(--section-gap);
+}
+.v2 .press-programme h2 {
+  font: 530 var(--v2-h2)/1.14 var(--font-display);
+  letter-spacing: -0.037em;
+  color: var(--v2-ink);
+}
+.v2 .press-agenda,
+.v2 .press-bulletins {
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 800px) {
+  .v2 .programme-columns {
+    grid-template-rows: auto repeat(3, auto);
+    row-gap: 0;
+  }
+  .v2 .programme-columns > section {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+}
+.v2 .press-agenda h2,
+.v2 .press-bulletins .press-rail-head {
+  margin-bottom: clamp(16px, 2vw, 30px);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.v2 :is(.agenda-event, .bulletin-link) {
+  padding-block: 19px;
+  border-top: 1px solid var(--line);
+  flex: 1;
+  display: grid;
+  align-items: center;
+}
+.v2 .agenda-event {
+  grid-template-columns: 26% 1fr auto;
+  gap: 18px;
+}
+.v2 .agenda-event svg {
+  width: 20px;
+  color: var(--signal);
+}
+.v2 .agenda-date,
+.v2 :is(.bulletin-link, .press-tv) time {
+  font: 470 13px/1.4 var(--font-mono);
+  color: var(--signal);
+}
+.v2 .agenda-date > span {
+  display: block;
+  font: 470 clamp(34px, 3.1vw, 47px)/1 var(--font-display);
+  letter-spacing: -0.055em;
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+.v2 .agenda-date {
+  white-space: nowrap;
+}
+.v2 .agenda-event h3,
+.v2 .press-tv h3 {
+  font: 500 clamp(18px, 1.45vw, 23px)/1.42 var(--font-body);
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+.v2 .agenda-event p {
+  font-size: 14px;
+  margin-top: 7px;
+  color: var(--muted);
+}
+.v2 .bulletin-link {
+  align-content: center;
+  gap: 8px;
+}
+.v2 .bulletin-link h3 {
+  font: 460 clamp(16px, 1.2vw, 18px)/1.53 var(--font-body);
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.v2 :is(.agenda-event, .bulletin-link):is(:hover, :focus-visible) h3 {
+  color: var(--signal);
+}
+
+/* Video covers link to the broadcast. The headlines open the local stories. */
+.v2 .press-tv {
+  background: #06373a;
+  color: #fcf8ee;
+  margin-inline: calc(-1 * var(--v2-gutter));
+  padding: clamp(36px, 4vw, 64px) var(--v2-gutter);
+}
+.v2 .press-tv h2 {
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: clamp(22px, 2.2vw, 36px);
+}
+.v2 .press-tv h2::after {
+  content: "";
+  flex: 1;
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    #a8ded750 0px 1px,
+    transparent 1px 9px
+  );
+}
+.v2 .tv-editions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+}
+.v2 .tv-poster {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #04292c;
+}
+.v2 .tv-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.v2 .tv-poster > span {
+  position: absolute;
+  inset: auto auto 6% 4%;
+  display: grid;
+  place-items: center;
+  padding-left: 3px;
+  width: clamp(46px, 4vw, 62px);
+  aspect-ratio: 1;
+  color: #06373a;
+  background: var(--v2-gold);
+  border-radius: 50%;
+}
+.v2 .tv-editions a + a {
+  display: block;
+  padding-top: 18px;
+}
+.v2 .press-tv time {
+  display: block;
+  color: var(--v2-gold);
+  margin-bottom: 6px;
+}
+.v2 .press-tv h3 svg {
+  display: inline;
+}
+.v2 .press-tv a:is(:hover, :focus-visible) h3 {
+  color: var(--v2-gold);
+}
+.v2 .press-tv a:focus-visible {
+  outline-color: var(--v2-gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v2 .press-programme :is(img, svg),
+  .v2 .press-programme .tv-poster > span {
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v2 .tv-poster:is(:hover, :focus-visible) img {
+    transform: scale(1.045);
+  }
+  .v2 .tv-poster:is(:hover, :focus-visible) span {
+    transform: scale(1.08);
+  }
+  .v2 .agenda-event:is(:hover, :focus-visible) svg {
+    transform: translateX(4px);
+  }
+}
+@media (max-width: 1000px) {
+  .v2 .agenda-event {
+    grid-template-columns: 104px 1fr;
+    gap: 12px;
+  }
+  .v2 .agenda-event svg {
+    display: none;
+  }
+  .v2 .agenda-date {
+    font-size: 12px;
+  }
+}
+@media (max-width: 799px) {
+  .v2 .programme-columns {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding-block: 32px;
+  }
+  .v2 .tv-editions {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .v2 .tv-editions a + a {
+    padding-top: 12px;
+  }
+  .v2 .agenda-event {
+    grid-template-columns: clamp(92px, 26vw, 118px) 1fr;
+  }
+  .v2 .agenda-date > span {
+    font-size: clamp(29px, 7.6vw, 34px);
+  }
+  .v2 .agenda-date {
+    font-size: 11px;
+  }
+  .v2 .agenda-event h3 {
+    font-size: 16px;
+  }
+  .v2 .agenda-event p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 375px) {
+  .v2 .press-bulletins .press-rail-head {
+    gap: 8px;
+  }
+}

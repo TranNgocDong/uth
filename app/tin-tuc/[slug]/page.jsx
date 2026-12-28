@@ -2,11 +2,15 @@ import Reading from "../../ui/Reading";
 import { posts } from "../../posts";
 import { articlePath } from "../../records";
 import { notFound } from "next/navigation";
+import { events } from "../events";
+import NewsArticle from "./NewsArticle";
+import { exam } from "./exam";
 export const dynamicParams = false;
+const articles = [...posts, exam];
 export function generateStaticParams() {
-  return posts.map(({ slug }) => ({ slug }));
+  return articles.map(({ slug }) => ({ slug }));
 }
-const getPost = (slug) => posts.find((p) => p.slug === slug);
+const getPost = (slug) => articles.find((p) => p.slug === slug);
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   return { title: getPost(slug)?.title + " | UTH" };
@@ -34,29 +38,45 @@ export default async function Page({ params }) {
         Number(b.category === category) - Number(a.category === category),
     )
     .slice(0, 3);
+  const sources = [
+    [
+      url.endsWith(".pdf")
+        ? "Văn bản gốc của UTH (PDF)"
+        : "Bản gốc trên website UTH",
+      url,
+    ],
+    [
+      post.sourceLabel ||
+        (category === "UTH-TV"
+          ? "Xem trên YouTube"
+          : "Tài liệu bổ sung của UTH"),
+      source,
+    ],
+  ];
+  const schedule = events.filter((item) => item.slug === slug);
+  if (!isNotice || schedule.length > 0) {
+    return (
+      <NewsArticle
+        post={post}
+        schedule={schedule}
+        sources={sources}
+        related={group}
+      />
+    );
+  }
   return (
     <Reading
-      index={isNotice ? 6 : 3}
+      index={6}
       section={category}
       title={title}
       eyebrow={[category, date].filter(Boolean).join(" · ")}
       lead={lead}
       photo={photo}
       alt={alt}
-      sources={[
-        [
-          url.endsWith(".pdf")
-            ? "Văn bản gốc của UTH (PDF)"
-            : "Bản gốc trên website UTH",
-          url,
-        ],
-        ["Tài liệu bổ sung của UTH", source],
-      ]}
+      sources={sources}
       related={[
         ...group.map((p) => [p.title, articlePath(p.url)]),
-        isNotice
-          ? ["Tất cả thông báo", "/thong-bao"]
-          : ["Tin tức và sự kiện", "/tin-tuc"],
+        ["Tất cả thông báo", "/thong-bao"],
       ]}
     >
       {paragraphs.map((paragraph, i) => (

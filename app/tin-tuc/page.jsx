@@ -2,7 +2,11 @@ import { Archive } from "../ui/Archive";
 import { archiveEntries, posts } from "../posts";
 import Detail from "../ui/Detail";
 import { Feeds } from "../ui/Feeds";
+import { Programme } from "./Programme";
+import { campusDay } from "./events";
 import "../ui/news-pages.css";
+import "./programme.css";
+import "./front.css";
 
 export const metadata = { title: "Tin tức và sự kiện | UTH" };
 
@@ -17,6 +21,9 @@ export default function Page() {
     entries.find((item) => item.slug === "29628" && item.photo) ||
     entries.find((item) => item.photo) ||
     entries[0];
+  const videos = entries
+    .filter(({ category }) => category === "UTH-TV")
+    .map((item) => ({ ...item, source: reports.get(item.slug).source }));
   return (
     <Detail index={3}>
       <Feeds
@@ -24,6 +31,11 @@ export default function Page() {
           feature && { ...feature, lead: reports.get(feature.slug).lead }
         }
         entries={entries.filter((item) => item !== feature)}
+      />
+      <Programme
+        videos={videos}
+        notices={archiveEntries(true).slice(0, 3)}
+        initialDay={campusDay()}
       />
       <Archive entries={entries} />
     </Detail>

@@ -92,8 +92,7 @@ export function useSwap(kind, initial = 0) {
       box.style.height = "";
       box.classList.remove("switching");
       running.current = null;
-      if (height !== prev.height || kind === "news")
-        ScrollTrigger.refresh(true);
+      if (height !== prev.height) ScrollTrigger.refresh(true);
     };
     box.classList.add("switching");
     const tl = gsap.timeline({
@@ -108,81 +107,27 @@ export function useSwap(kind, initial = 0) {
         { height, duration: mobile ? 0.32 : 0.48, ease: "power2.inOut" },
         0,
       );
-    if (kind === "news") {
-      const movingRight = prev.dir < 0;
-      const closed = movingRight
-        ? "inset(0 0 0 100% round 20px)"
-        : "inset(0 100% 0 0 round 20px)";
-      const open = "inset(0 0% 0 0% round 20px)";
-      const photos = content.querySelectorAll(".news-window");
-      tl.to(
-        prev.old,
-        {
-          xPercent: prev.dir * -9,
-          opacity: 0,
-          scale: 0.96,
-          duration: 0.33,
-          ease: "power2.inOut",
-        },
-        0,
-      )
-        .fromTo(
-          items,
-          { clipPath: closed, x: prev.dir * (mobile ? 12 : 32) },
-          {
-            clipPath: open,
-            x: 0,
-            stagger: 0.075,
-            duration: 0.57,
-            ease: "power3.inOut",
-            clearProps: "clipPath,transform",
-          },
-          0.06,
-        )
-        .from(
-          content.querySelectorAll(".news-copy"),
-          {
-            y: 20,
-            opacity: 0,
-            duration: 0.41,
-            stagger: 0.08,
-            clearProps: "opacity,transform",
-          },
-          0.26,
-        );
-      if (photos.length)
-        tl.from(
-          photos,
-          {
-            scale: 1.14,
-            duration: 0.68,
-            ease: "power3.out",
-            clearProps: "transform",
-          },
-          0.16,
-        );
-    } else
-      tl.to(
-        prev.old,
-        {
-          opacity: 0,
-          x: -travel,
-          duration: mobile ? 0.18 : feed ? 0.3 : 0.2,
-          ease: "power2.inOut",
-        },
-        0,
-      ).from(
-        items.length ? items : content,
-        {
-          opacity: 0,
-          x: travel,
-          y: feed ? 0 : 14,
-          stagger: mobile ? 0.017 : 0.032,
-          duration: mobile ? 0.32 : feed ? 0.54 : 0.38,
-          clearProps: "transform,opacity",
-        },
-        mobile ? 0.1 : feed ? 0.18 : 0.12,
-      );
+    tl.to(
+      prev.old,
+      {
+        opacity: 0,
+        x: -travel,
+        duration: mobile ? 0.18 : feed ? 0.3 : 0.2,
+        ease: "power2.inOut",
+      },
+      0,
+    ).from(
+      items.length ? items : content,
+      {
+        opacity: 0,
+        x: travel,
+        y: feed ? 0 : 14,
+        stagger: mobile ? 0.017 : 0.032,
+        duration: mobile ? 0.32 : feed ? 0.54 : 0.38,
+        clearProps: "transform,opacity",
+      },
+      mobile ? 0.1 : feed ? 0.18 : 0.12,
+    );
     return () => {
       tl.kill();
       prev.old.remove();

@@ -61,11 +61,15 @@ export function Archive({ entries, notices = false }) {
           {notices ? "Tìm thông báo" : title}
         </h2>
         <div className="press-query">
-          <label>
+          <label data-active={query ? "" : undefined}>
             <Search size={19} aria-hidden="true" />
             <input
               type="search"
-              placeholder="Tiêu đề, chủ đề hoặc ngày đăng"
+              placeholder={
+                notices
+                  ? "Tiêu đề, chủ đề hoặc ngày đăng"
+                  : "Tiêu đề, chủ đề, ngày đăng"
+              }
               aria-label={notices ? "Tìm thông báo" : "Tìm trong kho tin UTH"}
               value={query}
               onChange={(e) => {
@@ -74,7 +78,7 @@ export function Archive({ entries, notices = false }) {
               }}
             />
           </label>
-          <label>
+          <label data-active={category ? "" : undefined}>
             <ListFilter size={18} aria-hidden="true" />
             <select
               value={category}
@@ -90,7 +94,7 @@ export function Archive({ entries, notices = false }) {
               ))}
             </select>
           </label>
-          <label>
+          <label data-active={month ? "" : undefined}>
             <CalendarDays size={18} aria-hidden="true" />
             <select
               value={month}
@@ -133,7 +137,10 @@ export function Archive({ entries, notices = false }) {
         )}
       </div>
       <div className="motion-box" ref={results}>
-        <div className="press-rows" key={page}>
+        <div
+          className="press-rows"
+          key={notices ? page : [page, category, month].join(":")}
+        >
           {list.slice(page * pageSize, (page + 1) * pageSize).map((item) => (
             <Link
               key={item.slug}
