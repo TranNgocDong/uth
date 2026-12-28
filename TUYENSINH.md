@@ -1,6 +1,6 @@
 # Tra cứu ngành học UTH
 
-[Danh mục 64 mã chính quy](MAJORS.md) được kết hợp với 6 chương trình sau đại học và liên kết quốc tế trong `app/ui/programs.json`. Mỗi chương trình có một trang đọc nội bộ và nguồn đối chiếu. Cần kiểm tra hạn, điều kiện và học phí theo từng thông báo của trường.
+[Danh mục 64 mã chính quy](MAJORS.md) được kết hợp với 6 chương trình sau đại học và liên kết quốc tế trong `features/admissions/data/programs.json`. Mỗi chương trình có một trang đọc nội bộ và nguồn đối chiếu. Cần kiểm tra hạn, điều kiện và học phí theo từng thông báo của trường.
 
 ## Đại học chính quy
 

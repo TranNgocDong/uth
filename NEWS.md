@@ -1,6 +1,6 @@
 # Ảnh và ngày đăng tin UTH
 
-`app/news-images.json` dùng đường dẫn bài trên [trang trường](https://ut.edu.vn/) làm khóa. Các tệp trong `public/news/` dùng mã bài viết. Ảnh được lưu cục bộ dưới dạng WebP, giữ nguyên tỷ lệ gốc.
+`features/news/data/news-images.json` dùng đường dẫn bài trên [trang trường](https://ut.edu.vn/) làm khóa. Các tệp trong `public/news/` dùng mã bài viết. Ảnh được lưu cục bộ dưới dạng WebP, giữ nguyên tỷ lệ gốc.
 
 Bốn ảnh `uth0.webp` đến `uth3.webp` có sẵn trong dự án lần lượt minh họa Đại hội Thể thao Sinh viên Đông Nam Á, Olympic Tin học và ICPC, chuyên đề hàng hải và giải Euréka. Ngày cập nhật của bốn tin và bản tin số 48 được đối chiếu với [trang chủ UTH](https://ut.edu.vn/).
 

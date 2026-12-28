@@ -1,6 +1,6 @@
 # UTH · Trang con Stitch V2
 
-Bản Next.js này giữ trang chủ ở `/` và Cổng thông tin 3D ở `/hub`. Phần giao diện mới dùng chung khung `app/ui/Detail.jsx`, thanh điều hướng và chân trang trong `app/ui/HubChrome.jsx`, ảnh hoặc mô hình trong `app/ui/PortalHero.jsx`. CSS khung chính nằm trong `app/ui/detail.css`. Các tệp giao diện riêng đi cùng trang hoặc thành phần tương ứng.
+Bản Next.js này giữ trang chủ ở `/` và Cổng thông tin 3D ở `/hub`. Phần giao diện mới dùng chung khung `components/layout/Detail.jsx`, thanh điều hướng và chân trang trong `components/layout/HubChrome.jsx`, ảnh hoặc mô hình trong `components/layout/PortalHero.jsx`. CSS khung chính nằm trong `styles/detail.css`. Các tệp giao diện riêng đi cùng trang hoặc thành phần tương ứng.
 
 ## Chạy trên máy
 

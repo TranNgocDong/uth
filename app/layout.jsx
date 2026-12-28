@@ -5,11 +5,12 @@ import "@fontsource/be-vietnam-pro/500.css";
 import "@fontsource-variable/source-serif-4";
 import "@fontsource-variable/spline-sans-mono";
 import "material-symbols/outlined.css";
-import Motion from "./ui/Motion";
-import { Curtain } from "./ui/Curtain";
-import { Overlays } from "./ui/Navigation";
+import Motion from "@/animations/Motion";
+import { Curtain } from "@/animations/Curtain";
+import { Overlays } from "@/components/navigation/Overlays";
+import { searchIndex } from "@/features/search/searchIndex";
 import "./globals.css";
-import "./editorial.css";
+import "@/styles/editorial.css";
 
 export const metadata = {
   title: "UTH | Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh",
@@ -32,7 +33,7 @@ export default function Layout({ children }) {
       <body className="font-body antialiased selection:bg-accent selection:text-light-on-tertiary-container">
         <div id="top" tabIndex={-1} />
         <Curtain>{children}</Curtain>
-        <Overlays />
+        <Overlays searchIndex={searchIndex} />
         <Motion />
       </body>
     </html>

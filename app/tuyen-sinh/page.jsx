@@ -1,10 +1,11 @@
+import { CONTACTS } from "@/config/contacts";
 import Link from "next/link";
 import { ArrowUpRight, Mail, Phone, Send } from "lucide-react";
-import Detail from "../ui/Detail";
-import { Programs } from "../ui/Programs";
-import CampusStories from "../ui/CampusStories";
-import { Hero } from "../ui/Media";
-import "../ui/catalog-pages.css";
+import Detail from "@/components/layout/Detail";
+import { Programs } from "@/features/admissions/Programs";
+import CampusStories from "@/features/campuses/CampusStories";
+import { AdmissionsBanner } from "@/features/admissions/AdmissionsBanner";
+import "@/styles/catalog-pages.css";
 
 export const metadata = { title: "Tra ngành và điểm chuẩn 2026 | UTH" };
 export default function Page() {
@@ -17,13 +18,13 @@ export default function Page() {
           <p>Phòng E.002, cổng 3, số 2 Võ Oanh, phường Thạnh Mỹ Tây, TP.HCM.</p>
         </div>
         <div>
-          <a href="tel:02835128986">
+          <a href={CONTACTS.admissions.href}>
             <Phone size={16} aria-hidden="true" />
-            028 3512 8986
+            {CONTACTS.admissions.number}
           </a>
-          <a href="mailto:tuyensinh@ut.edu.vn">
+          <a href={"mailto:" + CONTACTS.admissionsEmail}>
             <Mail size={16} aria-hidden="true" />
-            tuyensinh@ut.edu.vn
+            {CONTACTS.admissionsEmail}
           </a>
         </div>
         <div>
@@ -36,7 +37,7 @@ export default function Page() {
         </div>
       </section>
       <CampusStories />
-      <Hero />
+      <AdmissionsBanner />
     </Detail>
   );
 }

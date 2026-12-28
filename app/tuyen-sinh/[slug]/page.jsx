@@ -1,5 +1,5 @@
-import Reading from "../../ui/Reading";
-import { courses, bulletin } from "../../courses";
+import Reading from "@/components/layout/Reading";
+import { courses, bulletin } from "@/features/admissions/data/courses";
 import { notFound } from "next/navigation";
 export const dynamicParams = false;
 export function generateStaticParams() {

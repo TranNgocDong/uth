@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import PortalHero from "../ui/PortalHero";
-import Detail from "../ui/Detail";
-import Guides from "../ui/Guides";
+import PortalHero from "@/components/layout/PortalHero";
+import Detail from "@/components/layout/Detail";
+import Guides from "@/features/services/Guides";
 
 export const metadata = { title: "Hướng dẫn sử dụng dịch vụ | UTH" };
 export default function Page() {

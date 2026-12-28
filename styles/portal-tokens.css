@@ -1,0 +1,36 @@
+/* The portal and its dialogs share the UTH logo hues. Keep the intro independent. */
+body:has(#uth-hub) {
+  --paper: #f8fcfb;
+  --panel: #fff;
+  --low: #e4f5f3;
+  --tint: #d1eeeb;
+  --ink: #204348;
+  --muted: #4b686b;
+  --line: #bad9d7;
+  --rule-strong: #609493;
+  --title: #008689;
+  --mark: #ed1b24;
+  --brand: #007a7d;
+  --brand-hover: #006569;
+  --on: #fff;
+  --signal: #007478;
+  --gold: var(--signal);
+  background: var(--paper);
+  color: var(--ink);
+}
+.dark body:has(#uth-hub) {
+  --paper: #12363b;
+  --panel: #1a4247;
+  --low: #204d51;
+  --tint: #285c60;
+  --ink: #eefaf9;
+  --muted: #c2dddc;
+  --line: #416e71;
+  --rule-strong: #659699;
+  --title: #6de1da;
+  --mark: #ff727b;
+  --brand: #77ded6;
+  --brand-hover: #aaeee8;
+  --on: #10393d;
+  --signal: #86e2db;
+}

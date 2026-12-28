@@ -1,55 +1,9 @@
-import topics from "../topics.json";
-import Reading from "../ui/Reading";
-import TopicContent from "./TopicContent";
-import { services } from "../content";
+import topics from "@/features/topics/topics.json";
+import Reading from "@/components/layout/Reading";
+import TopicContent from "@/features/topics/TopicContent";
+import { actions, photos, relatedTopics } from "@/features/topics/topicConfig";
 import { notFound } from "next/navigation";
-const actions = {
-  "dao-tao": ["Mở cổng Đào tạo", services[2][1]],
-  "hoc-bong": ["Mở cổng đăng ký học bổng", services[3][1]],
-  "hoi-dong-giao-su": ["Tra hồ sơ tại UTH", services[5][1]],
-};
-const photos = {
-  "gioi-thieu": ["7.webp", "Khuôn viên UTH"],
-  "ban-giam-hieu": ["7.webp", "Mặt tiền giảng đường UTH"],
-  "su-menh": ["3.webp", "Sinh viên thực hành trên hệ thống mô phỏng hàng hải"],
-  "co-so-vat-chat": ["2.webp", "Mặt tiền giảng đường UTH"],
-  "phu-huynh": ["5.webp", "Sinh viên UTH tại hành lang giảng đường"],
-  "dao-tao": ["4.webp", "Giờ thực hành của sinh viên UTH"],
-  "nghien-cuu": ["lab.avif", "Hoạt động tại phòng mô phỏng đường sắt"],
-  "hop-tac-quoc-te": [
-    "uth-korea.webp",
-    "Buổi làm việc của UTH với Tổng Lãnh sự quán Hàn Quốc",
-  ],
-  "doi-song-sinh-vien": [
-    "uth-students.webp",
-    "Sinh viên trong ngày khai mạc giải bóng đá UTH",
-  ],
-};
-const related = {
-  "gioi-thieu": ["lich-su", "su-menh", "co-so-vat-chat", "doi-song-sinh-vien"],
-  "lich-su": ["gioi-thieu", "su-menh", "quan-tri"],
-  "su-menh": ["gioi-thieu", "dao-tao", "nghien-cuu"],
-  "co-so-vat-chat": ["dao-tao", "doi-song-sinh-vien", "phu-huynh"],
-  "doi-song-sinh-vien": ["hoc-bong", "co-so-vat-chat", "dao-tao"],
-  "dao-tao": ["hoc-phi", "hoc-bong", "hop-tac-quoc-te"],
-  "nghien-cuu": ["dao-tao", "hop-tac-quoc-te", "co-so-vat-chat"],
-  "hop-tac-quoc-te": ["dao-tao", "nghien-cuu", "doi-song-sinh-vien"],
-  "quan-tri": [
-    "thong-tin-cong-khai",
-    "dam-bao-chat-luong",
-    "chuc-nang-nhiem-vu",
-    "ban-giam-hieu",
-    "hoi-dong-giao-su",
-  ],
-  "ban-giam-hieu": ["quan-tri", "chuc-nang-nhiem-vu", "hop-tac-quoc-te"],
-  "hoi-dong-giao-su": ["nghien-cuu", "quan-tri", "thong-tin-cong-khai"],
-  "thong-tin-cong-khai": ["quan-tri", "dam-bao-chat-luong", "phu-huynh"],
-  "dam-bao-chat-luong": ["quan-tri", "dao-tao", "thong-tin-cong-khai"],
-  "chuc-nang-nhiem-vu": ["gioi-thieu", "quan-tri", "ban-giam-hieu"],
-  "hoc-bong": ["hoc-phi", "phu-huynh", "doi-song-sinh-vien"],
-  "hoc-phi": ["hoc-bong", "phu-huynh", "dao-tao"],
-  "phu-huynh": ["hoc-phi", "hoc-bong", "co-so-vat-chat"],
-};
+
 export const dynamicParams = false;
 export function generateStaticParams() {
   return Object.keys(topics).map((slug) => ({ slug }));
@@ -73,18 +27,7 @@ export default async function Page({ params }) {
       photo={image && "/uth/" + image}
       alt={alt}
       sources={topic.sources}
-      related={[
-        ...(slug === "lich-su"
-          ? [
-              ["Xem dòng thời gian", "/#topic-03"],
-              ["UTH tại AMFUF 2026", "/tin-tuc/29682"],
-            ]
-          : []),
-        ["Tra ngành và điểm chuẩn", "/tuyen-sinh"],
-        ...(related[slug] || []).map((s) => [topics[s].title, "/" + s]),
-        ["Danh bạ đơn vị", "/don-vi"],
-        ["Hướng dẫn sinh viên", "/huong-dan"],
-      ]}
+      related={relatedTopics(slug)}
     >
       <TopicContent slug={slug} />
     </Reading>

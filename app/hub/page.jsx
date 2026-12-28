@@ -1,6 +1,6 @@
 import "@fontsource/chakra-petch/700.css";
-import "./gate.css";
-import Hub from "../ui/Hub";
+import "@/features/portal/gate.css";
+import Hub from "@/features/portal/Hub";
 export const metadata = {
   title: "Cổng thông tin UTH",
   description:

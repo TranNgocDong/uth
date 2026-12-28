@@ -1,4 +1,4 @@
-import { DesktopIntro, MobileIntro } from "./ui/Intro";
+import { DesktopIntro, MobileIntro } from "@/features/homepage/Intro";
 export default function Home() {
   return (
     <>

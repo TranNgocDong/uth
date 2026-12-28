@@ -1,10 +1,10 @@
-import Reading from "../../ui/Reading";
-import { posts } from "../../posts";
-import { articlePath } from "../../records";
+import Reading from "@/components/layout/Reading";
+import { posts } from "@/features/news/data/posts";
+import { articlePath } from "@/features/news/data/headlines";
 import { notFound } from "next/navigation";
-import { events } from "../events";
-import NewsArticle from "./NewsArticle";
-import { exam } from "./exam";
+import { events } from "@/features/news/data/events";
+import NewsArticle from "@/features/news/NewsArticle";
+import { exam } from "@/features/news/data/exam";
 export const dynamicParams = false;
 const articles = [...posts, exam];
 export function generateStaticParams() {

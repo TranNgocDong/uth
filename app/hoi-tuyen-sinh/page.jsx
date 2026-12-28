@@ -1,8 +1,9 @@
+import { CONTACTS } from "@/config/contacts";
 import { ArrowDown, Phone } from "lucide-react";
-import Detail from "../ui/Detail";
-import PortalHero from "../ui/PortalHero";
-import QuestionDraft from "./QuestionDraft";
-import "./consultation.css";
+import Detail from "@/components/layout/Detail";
+import PortalHero from "@/components/layout/PortalHero";
+import QuestionDraft from "@/features/admissions/QuestionDraft";
+import "@/features/admissions/consultation.css";
 
 export const metadata = { title: "Hỏi tuyển sinh | UTH" };
 
@@ -20,8 +21,9 @@ export default function Page() {
         <a className="primary" href="#soan-thu">
           Soạn thư <ArrowDown size={17} aria-hidden="true" />
         </a>
-        <a href="tel:02835128986">
-          <Phone size={16} aria-hidden="true" /> 028 3512 8986
+        <a href={CONTACTS.admissions.href}>
+          <Phone size={16} aria-hidden="true" />
+          {" " + CONTACTS.admissions.number}
         </a>
       </PortalHero>
       <QuestionDraft />

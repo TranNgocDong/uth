@@ -1,6 +1,6 @@
 # Tư liệu cho UTH Hub
 
-Các chỉ dẫn trong [trang dịch vụ](app/dich-vu/page.jsx) và [dữ liệu hướng dẫn](app/guides.js) dùng thông tin công khai của UTH. Người học đăng nhập, nộp hồ sơ và tra kết quả tại cổng tương ứng của trường.
+Các chỉ dẫn trong [trang dịch vụ](app/dich-vu/page.jsx) và [dữ liệu hướng dẫn](features/services/data/guides.js) dùng thông tin công khai của UTH. Người học đăng nhập, nộp hồ sơ và tra kết quả tại cổng tương ứng của trường.
 
 | Nhu cầu | Nguồn đối chiếu |
 | --- | --- |
@@ -15,6 +15,6 @@ Các chỉ dẫn trong [trang dịch vụ](app/dich-vu/page.jsx) và [dữ liệ
 
 ## Danh bạ và liên hệ
 
-[Danh bạ](app/unit-info.json) dùng 31 đầu mối có trong menu của [trang trường](https://ut.edu.vn/). Trường `source` ghi nguồn cho từng mục. Chỉ hiển thị số điện thoại và email có thể đối chiếu được. Một số viện và phòng ban chỉ có tên trên [sơ đồ tổ chức](https://ut.edu.vn/articles/co-cau-to-chuc-15.html) nên phần mô tả giới hạn ở lĩnh vực hoạt động.
+[Danh bạ](features/departments/data/unit-info.json) dùng 31 đầu mối có trong menu của [trang trường](https://ut.edu.vn/). Trường `source` ghi nguồn cho từng mục. Chỉ hiển thị số điện thoại và email có thể đối chiếu được. Một số viện và phòng ban chỉ có tên trên [sơ đồ tổ chức](https://ut.edu.vn/articles/co-cau-to-chuc-15.html) nên phần mô tả giới hạn ở lĩnh vực hoạt động.
 
 [Thông tin liên hệ của trường](https://erp.ut.edu.vn/contactus) và [cổng xác minh văn bằng](https://verify.uth.edu.vn/tracuu) cùng ghi địa chỉ chung `ut-hcmc@ut.edu.vn`. Riêng [tư vấn tuyển sinh](https://tuyensinh.ut.edu.vn/) dùng `tuyensinh@ut.edu.vn`. Nút soạn email tạo bản nháp trên thiết bị của người dùng.

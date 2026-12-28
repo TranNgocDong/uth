@@ -1,6 +1,6 @@
 # Nguồn nội dung trang giới thiệu UTH
 
-Các đoạn trong `app/ui/Intro.jsx` được biên soạn theo chủ đề trên trang giới thiệu. Bản di động gộp chủ đề 04–05 và 06–07. Chủ đề 08 có mục riêng trong menu trên cả điện thoại và máy tính. [Ghi chú ảnh và phim](PHOTOS.md) trình bày nguồn hình và giới hạn xác minh riêng.
+Các đoạn trong `features/homepage/Intro.jsx` được biên soạn theo chủ đề trên trang giới thiệu. Bản di động gộp chủ đề 04–05 và 06–07. Chủ đề 08 có mục riêng trong menu trên cả điện thoại và máy tính. [Ghi chú ảnh và phim](PHOTOS.md) trình bày nguồn hình và giới hạn xác minh riêng.
 
 | Chủ đề | Dữ kiện và nguồn đối chiếu |
 | --- | --- |
@@ -19,7 +19,7 @@ Các đoạn trong `app/ui/Intro.jsx` được biên soạn theo chủ đề tr�
 
 Bản đồ hiển thị trực tiếp ở [trang giới thiệu](https://uth-chi.vercel.app/#topic-08) và [trang cơ sở vật chất](https://uth-chi.vercel.app/co-so-vat-chat). Hành trình tự chạy khi mục này xuất hiện và tạm dừng khi người xem cuộn qua. Nếu thiết bị bật giảm chuyển động, người xem tự bấm phát.
 
-Tên và địa chỉ theo [danh sách của UTH](https://tuyensinh.ut.edu.vn/tong-quan/) và [trang cơ sở vật chất](https://ut.edu.vn/articles/co-so-vat-chat-17.html). Các điểm đại diện cho khuôn viên, có thể khác vị trí cổng vào. Danh sách `stops` trong `app/ui/campuses.js` xếp theo hành trình minh họa, độc lập với số thứ tự giảng đường của trường.
+Tên và địa chỉ theo [danh sách của UTH](https://tuyensinh.ut.edu.vn/tong-quan/) và [trang cơ sở vật chất](https://ut.edu.vn/articles/co-so-vat-chat-17.html). Các điểm đại diện cho khuôn viên, có thể khác vị trí cổng vào. Danh sách `stops` trong `features/campuses/campuses.js` xếp theo hành trình minh họa, độc lập với số thứ tự giảng đường của trường.
 
 | Điểm | Nguồn đối chiếu vị trí |
 | --- | --- |
@@ -30,4 +30,4 @@ Tên và địa chỉ theo [danh sách của UTH](https://tuyensinh.ut.edu.vn/to
 | Bình An | [Google Maps](https://www.google.com/maps?cid=15934381802609870087) |
 | Phước Thắng | [Google Maps](https://maps.google.com/?cid=17307382876852419580) ghi số 17A, trang cơ sở vật chất UTH ghi số 17. |
 
-[OpenLayers](https://openlayers.org/en/latest/examples/feature-move-animation.html) hiển thị đường đi và điểm di chuyển. Dữ liệu đường © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), theo ODbL. Năm chặng trong `app/ui/campusRoute.json` được tính trước bằng [OSRM Route](https://project-osrm.org/docs/v5.24.0/api/#route-service), chế độ driving, overview=full, geometries=geojson. Tách đường tại các waypoint, dùng LineString.simplify(0.000085) trên tọa độ kinh vĩ độ và làm tròn 5 chữ số thập phân. Khi đổi điểm, cập nhật lại cả dữ liệu tuyến. Thời lượng phát chỉ để minh họa. Khi di chuyển thực tế, mở Google Maps để chọn đường phù hợp.
+[OpenLayers](https://openlayers.org/en/latest/examples/feature-move-animation.html) hiển thị đường đi và điểm di chuyển. Dữ liệu đường © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), theo ODbL. Năm chặng trong `graphics/map/campusRoute.json` được tính trước bằng [OSRM Route](https://project-osrm.org/docs/v5.24.0/api/#route-service), chế độ driving, overview=full, geometries=geojson. Tách đường tại các waypoint, dùng LineString.simplify(0.000085) trên tọa độ kinh vĩ độ và làm tròn 5 chữ số thập phân. Khi đổi điểm, cập nhật lại cả dữ liệu tuyến. Thời lượng phát chỉ để minh họa. Khi di chuyển thực tế, mở Google Maps để chọn đường phù hợp.

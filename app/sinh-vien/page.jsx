@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import PortalHero from "../ui/PortalHero";
-import Detail from "../ui/Detail";
-import { portal } from "../content";
-import { Services } from "../ui/Services";
-import CampusStories from "../ui/CampusStories";
+import PortalHero from "@/components/layout/PortalHero";
+import Detail from "@/components/layout/Detail";
+import { portal } from "@/config/endpoints";
+import { Services } from "@/features/services/Services";
+import CampusStories from "@/features/campuses/CampusStories";
 
 export const metadata = {
   title: "Sinh viên | UTH",

@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import Detail from "../ui/Detail";
-import PortalHero from "../ui/PortalHero";
-import { Units } from "../ui/Lists";
-import { Directory } from "../ui/Media";
-import { units } from "../records";
-import "../ui/catalog-pages.css";
+import Detail from "@/components/layout/Detail";
+import PortalHero from "@/components/layout/PortalHero";
+import { Units } from "@/features/departments/DepartmentList";
+import { PartnerDirectory } from "@/features/departments/PartnerDirectory";
+import { units } from "@/features/departments/data/units";
+import "@/styles/catalog-pages.css";
 
 export const metadata = { title: "Danh bạ đơn vị | UTH" };
 export default function Page() {
@@ -25,7 +25,7 @@ export default function Page() {
         </Link>
       </PortalHero>
       <Units />
-      <Directory />
+      <PartnerDirectory />
     </Detail>
   );
 }

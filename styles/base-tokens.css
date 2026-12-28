@@ -1,0 +1,34 @@
+/* Bind semantic roles at the document root, before route-specific overrides. */
+:root {
+  --paper: var(--color-light-background);
+  --ink: var(--color-light-on-background);
+  --muted: var(--color-light-on-surface-variant);
+  --brand: var(--color-light-primary);
+  --on: var(--color-light-on-primary);
+  --gold: var(--color-light-secondary);
+  --panel: var(--color-light-surface-container-lowest);
+  --low: var(--color-light-surface-container-low);
+  --line: var(--color-light-outline-variant);
+}
+.dark {
+  --paper: var(--color-dark-background);
+  --ink: var(--color-dark-on-background);
+  --muted: var(--color-dark-on-surface-variant);
+  --brand: var(--color-dark-primary);
+  --on: var(--color-dark-on-primary);
+  --gold: var(--color-dark-secondary);
+  --panel: var(--color-dark-surface-container-low);
+  --low: var(--color-dark-surface-container);
+  --line: var(--color-dark-outline-variant);
+}
+
+:root {
+  --weight-ui: 500;
+  --radius-panel: 8px;
+  --shadow-submenu: 0 10px 26px #07161b18;
+  --z-submenu: 55;
+  --z-return-top: 36;
+  --duration-control: 0.2s;
+  --duration-return: 0.22s;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}

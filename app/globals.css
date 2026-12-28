@@ -1,35 +1,9 @@
-@import "./tokens.css";
-@import "./media.css";
-@import "./story.css";
-@import "./history.css";
-@import "./hub.css";
-:root {
-  --paper: #f8f5ed;
-  --ink: #07161b;
-  --muted: #37474f;
-  --brand: #103744;
-  --on: #fcf6e9;
-  --gold: #8c5a16;
-  --panel: #fff;
-  --low: #f3efe4;
-  --line: #c7cfc9;
-}
-.dark {
-  --paper: #07161b;
-  --ink: #fcf6e9;
-  --muted: #c5d4d9;
-  --brand: #efcf98;
-  --on: #07161b;
-  --gold: #d8b376;
-  --panel: #091e22;
-  --low: #0d272e;
-  --line: #1e3a44;
-}
-@media (max-width: 1023px) {
-  .detail header .experience-link {
-    display: none;
-  }
-}
+@import "../styles/tokens.css";
+@import "../styles/media.css";
+@import "../features/homepage/story.css";
+@import "../features/homepage/history.css";
+@import "../styles/hub.css";
+@import "../styles/base-tokens.css";
 @media (max-width: 404px) {
   #uth-hub header.mobile-only {
     gap: 6px;
@@ -48,11 +22,11 @@ a {
   cursor: pointer;
   touch-action: manipulation;
   transition:
-    background-color 0.2s,
-    color 0.2s,
+    background-color var(--duration-control),
+    color var(--duration-control),
     translate 0.24s,
-    scale 0.2s,
-    border-color 0.2s;
+    scale var(--duration-control),
+    border-color var(--duration-control);
 }
 button:active,
 a.rounded-full:active {
@@ -98,9 +72,6 @@ a.rounded-full:active {
 .field {
   background: var(--panel);
 }
-.surface-low {
-  background: var(--low);
-}
 .ink,
 .service-card .material-symbols-outlined {
   color: var(--brand);
@@ -115,9 +86,7 @@ a.rounded-full:active {
 .card,
 .panel,
 .field,
-.chip,
 .circle,
-.page-number,
 .pager {
   border: 1px solid var(--line);
   border-radius: 24px;
@@ -129,8 +98,6 @@ a.rounded-full:active {
   font-size: 15px;
 }
 .primary,
-.chip,
-.page-number,
 .circle,
 .pager,
 .row {
@@ -139,8 +106,6 @@ a.rounded-full:active {
   gap: 8px;
 }
 .primary,
-.chip,
-.page-number,
 .circle,
 .pager {
   justify-content: center;
@@ -153,8 +118,7 @@ a.rounded-full:active {
   height: 40px;
 }
 .circle span,
-.primary span.material-symbols-outlined,
-.chip span.material-symbols-outlined {
+.primary span.material-symbols-outlined {
   font-size: 20px;
 }
 .primary {
@@ -162,9 +126,7 @@ a.rounded-full:active {
   @apply text-label-lg;
 }
 .primary,
-.selected,
-.chip[aria-pressed="true"],
-.page-number[aria-pressed="true"] {
+.selected {
   color: var(--on);
   background: var(--brand);
   border-color: transparent;
@@ -172,15 +134,6 @@ a.rounded-full:active {
 .primary.portal {
   background: var(--gold);
   color: var(--panel);
-}
-.chip {
-  padding: 8px 16px;
-  @apply text-label-sm;
-}
-.page-number {
-  width: 36px;
-  height: 36px;
-  @apply font-mono text-mono-md;
 }
 #exp-hero {
   min-height: 100svh;
@@ -205,10 +158,6 @@ a.rounded-full:active {
 #uth-hub {
   min-height: 100svh;
 }
-.hub-body {
-  padding: 48px 24px;
-  gap: 64px;
-}
 .hub-nav li > :is(a, button) {
   padding: 8px 12px;
   border-radius: 12px;
@@ -229,12 +178,12 @@ a.rounded-full:active {
 .submenu {
   position: absolute;
   top: 100%;
-  z-index: 55;
+  z-index: var(--z-submenu);
   width: 288px;
   padding-top: 4px;
 }
 .submenu ul {
-  box-shadow: 0 10px 26px #07161b18;
+  box-shadow: var(--shadow-submenu);
   padding: 8px;
   max-height: 60dvh;
   overscroll-behavior: contain;
@@ -324,7 +273,7 @@ a.rounded-full:active {
   bottom: calc(16px + env(safe-area-inset-bottom));
   width: 44px;
   height: 44px;
-  z-index: 36;
+  z-index: var(--z-return-top);
   border-radius: 100%;
   background: #103744;
   color: #fcf6e9;
@@ -332,9 +281,9 @@ a.rounded-full:active {
   place-items: center;
   border: 1px solid #fcf6e98c;
   transition:
-    opacity 0.22s,
-    scale 0.22s,
-    visibility 0.22s;
+    opacity var(--duration-return),
+    scale var(--duration-return),
+    visibility var(--duration-return);
 }
 .return-top:not([data-active]) {
   opacity: 0;
@@ -364,7 +313,7 @@ a.rounded-full:active {
 .partner-logo,
 .directory-logo {
   background: white;
-  border-radius: 8px;
+  border-radius: var(--radius-panel);
 }
 .partner-logo img {
   transition: scale 0.25s;
@@ -403,8 +352,7 @@ a.rounded-full:active {
   }
   button.rounded-full:hover,
   a.rounded-full:hover,
-  .primary:hover,
-  .chip:hover {
+  .primary:hover {
     translate: 0 -2px;
   }
   .return-top:hover {
@@ -449,7 +397,6 @@ a.rounded-full:active {
   .desktop-only {
     display: none !important;
   }
-  .hub-body,
   .detail main {
     padding: 24px 16px;
     gap: 28px;
@@ -470,20 +417,17 @@ a.rounded-full:active {
     padding: 9px 12px;
     font-size: 12px;
   }
-  .detail :is(.text-display-md, .text-headline-lg),
-  .hub-body .text-headline-lg {
+  .detail :is(.text-display-md, .text-headline-lg) {
     font-size: 28px;
     line-height: 1.22;
   }
   .detail .p-8 {
     padding: 18px;
   }
-  .detail main,
-  .hub-body {
+  .detail main {
     overflow-wrap: anywhere;
   }
-  .detail .grid > *,
-  .hub-body .grid > * {
+  .detail .grid > * {
     min-width: 0;
   }
   .service-card {
@@ -491,15 +435,6 @@ a.rounded-full:active {
   }
   #hub-services h2 {
     text-wrap: balance;
-  }
-  .service-filters {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: 100%;
-    gap: 6px;
-  }
-  .service-filters .chip {
-    padding-inline: 4px;
   }
 
   .partners h2 {

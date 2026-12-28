@@ -1,10 +1,10 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import Detail from "../ui/Detail";
-import { Archive } from "../ui/Archive";
-import PortalHero from "../ui/PortalHero";
-import { archiveEntries } from "../posts";
-import "../ui/news-pages.css";
+import Detail from "@/components/layout/Detail";
+import { NewsArchive } from "@/features/news/NewsArchive";
+import PortalHero from "@/components/layout/PortalHero";
+import { archiveEntries } from "@/features/news/data/posts";
+import "@/features/news/news-pages.css";
 
 export const metadata = { title: "Thông báo | UTH" };
 
@@ -24,7 +24,7 @@ export default function Page() {
           Tin tức & Sự kiện <ArrowUpRight size={17} aria-hidden="true" />
         </Link>
       </PortalHero>
-      <Archive notices entries={archiveEntries(true)} />
+      <NewsArchive notices entries={archiveEntries(true)} />
     </Detail>
   );
 }

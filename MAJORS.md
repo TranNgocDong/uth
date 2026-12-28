@@ -1,6 +1,6 @@
 # Tra cứu mã xét tuyển UTH năm 2026
 
-[`app/majors.json`](app/majors.json) có 64 mã đại học chính quy, xếp theo thứ tự trong [bảng điểm chuẩn do Phòng Đào tạo UTH công bố ngày 09/08/2026](https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/). Đây là điểm trúng tuyển theo phương thức xét tuyển kết hợp của đợt đầu. Một ngành có thể có nhiều mã và một mã có thể gồm nhiều chuyên ngành.
+[`features/admissions/data/majors.json`](features/admissions/data/majors.json) có 64 mã đại học chính quy, xếp theo thứ tự trong [bảng điểm chuẩn do Phòng Đào tạo UTH công bố ngày 09/08/2026](https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/). Đây là điểm trúng tuyển theo phương thức xét tuyển kết hợp của đợt đầu. Một ngành có thể có nhiều mã và một mã có thể gồm nhiều chuyên ngành.
 
 ## Nguồn và kết quả đối chiếu
 

@@ -4,9 +4,9 @@ import {
   FileSearch,
   ShieldCheck,
 } from "lucide-react";
-import Detail from "../ui/Detail";
-import PortalHero from "../ui/PortalHero";
-import { services } from "../content";
+import Detail from "@/components/layout/Detail";
+import PortalHero from "@/components/layout/PortalHero";
+import { services } from "@/features/services/data/servicePaths";
 export const metadata = { title: "Tra cứu văn bằng và chứng chỉ | UTH" };
 const steps = [
   [

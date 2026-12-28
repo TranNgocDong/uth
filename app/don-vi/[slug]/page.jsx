@@ -1,6 +1,11 @@
-import Reading from "../../ui/Reading";
-import { units, unitPath, directoryLabels } from "../../records";
-import help from "../../unit-help.json";
+import { CONTACTS } from "@/config/contacts";
+import Reading from "@/components/layout/Reading";
+import {
+  units,
+  unitPath,
+  directoryLabels,
+} from "@/features/departments/data/units";
+import help from "@/features/departments/data/unit-help.json";
 import { notFound } from "next/navigation";
 export const dynamicParams = false;
 const getUnit = (slug) =>
@@ -51,8 +56,8 @@ export default async function Page({ params }) {
         {!phone && !email && (
           <>
             <p>Nhờ Văn thư UTH chuyển yêu cầu đến {title}.</p>
-            <a href="tel:02838991373">
-              Văn thư trường <span>028 3899 1373</span>
+            <a href={CONTACTS.administration.href}>
+              Văn thư trường <span>{CONTACTS.administration.number}</span>
             </a>
           </>
         )}
